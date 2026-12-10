@@ -55,6 +55,12 @@ h2{font:200 clamp(34px,4.6vw,48px)/1.05 "Josefin Sans",sans-serif;text-transform
 .vid .th::after{content:"▶";position:absolute;left:50%;top:50%;translate:-50% -50%;width:54px;height:54px;border-radius:50%;background:var(--vi);color:var(--page);display:grid;place-items:center;font-size:18px;padding-left:4px}
 .vid b{display:block;margin-top:14px;font-weight:500}.vid small{color:var(--mute)}
 .arrow{display:block;width:120px;height:60px;margin:6px 0 0 auto;color:var(--vi)}
+.pa-h{font:300 22px/1.1 "Josefin Sans",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--vi);margin:34px 0 10px}
+.pa{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}
+.pa li{padding:10px 0 10px 22px;border-bottom:1px solid var(--line);position:relative}
+.pa li::before{content:"✦";position:absolute;left:0;top:10px;color:var(--n);font-size:13px}
+.pa b{display:block;font-weight:500}.pa span{display:block;font-size:14px;color:var(--mute)}
+@media(max-width:700px){.pa{grid-template-columns:1fr}}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .card{background:var(--bg);border-radius:8px;padding:24px;position:relative}
 .card h3{font:300 21px/1.2 "Josefin Sans",sans-serif;text-transform:uppercase;letter-spacing:.05em;margin:0 0 10px;color:var(--vi)}
@@ -69,17 +75,42 @@ h2{font:200 clamp(34px,4.6vw,48px)/1.05 "Josefin Sans",sans-serif;text-transform
 table{width:100%;border-collapse:collapse}th{font-weight:500;color:var(--mute);text-align:left}th,td{padding:11px 8px 11px 0;border-bottom:1px solid var(--line);text-align:left}
 ul.clean{list-style:none;padding:0;margin:14px 0 0}ul.clean li{padding:8px 0;border-bottom:1px solid var(--line)}
 .blank{color:var(--mute);font-style:italic}
-.contact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.contact a:first-child{grid-column:1/-1}
 .contact div,.contact a{background:var(--bg);border-radius:8px;padding:18px;text-decoration:none;color:var(--ink)}
+.contact a,.contact div{overflow-wrap:break-word}
 .contact b{display:block;color:var(--vi);font-weight:500;margin-bottom:4px}
 .sign{font:700 clamp(30px,3.4vw,40px) Caveat,cursive;color:var(--n);margin:26px 0 0;text-align:right}
 :focus-visible{outline:2px solid var(--vi);outline-offset:3px}
+
+/* margins: scrapbook notes in the side gutters, wide screens only */
+body{position:relative}
+.margins{display:none}
+@media(min-width:1400px){
+.margins{display:block;position:absolute;inset:0;pointer-events:none;z-index:0;color:#4a0f1f}
+.mg{position:absolute;width:165px;font:700 25px/1.1 Caveat,cursive}
+.mg.l{left:clamp(12px,calc((100vw - 1140px)/2 - 190px),90px)}
+.mg.r{right:clamp(12px,calc((100vw - 1140px)/2 - 190px),90px);text-align:right}
+.mg small{display:block;font:600 11px/1.4 "Josefin Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-top:6px;opacity:.75}
+.mg svg{display:block;width:84px;height:55px;margin:8px 0 0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mg.r svg{margin-left:auto}
+.mg .star{font-size:26px;line-height:1}
+.mg .tp{display:block;width:64px;height:18px;background:color-mix(in srgb,#6e1f33 22%,transparent);margin:0 0 10px}
+.band,.hero{position:relative;z-index:1}
+}
 @media(max-width:900px){.two{grid-template-columns:1fr}.cards,.vids{grid-template-columns:1fr}.contact,.facts,.listen{grid-template-columns:1fr 1fr}.fan .pol:nth-child(1),.fan .pol:nth-child(5){display:none}.fan .pol:nth-child(2){left:4%}.fan .pol:nth-child(4){right:4%}}
 @media(max-width:600px){.contact{grid-template-columns:1fr}.fan{height:300px}.pol{width:150px}.st thead{display:none}.st tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.st td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.st td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
 @media(prefers-reduced-motion:no-preference){.fan .pol{animation:drop .9s cubic-bezier(.2,.8,.2,1) both}.fan .pol:nth-child(2){animation-delay:.1s}.fan .pol:nth-child(3){animation-delay:.2s}.fan .pol:nth-child(4){animation-delay:.3s}.fan .pol:nth-child(5){animation-delay:.4s}@keyframes drop{from{margin-bottom:40px}}}
 </style>
 </head>
 <body>
+<div class="margins" aria-hidden="true" style="display:none">
+  <div class="mg l" style="top:520px;rotate:-5deg"><span class="tp"></span>verá o céu interior<small>Mensageiro</small><svg viewBox="0 0 70 46"><path d="M6 6c18 4 34 14 44 32"/><path d="M41 33l9 6 2-11"/></svg></div>
+  <div class="mg r" style="top:760px;rotate:4deg"><span class="star">✦</span> fecha os olhos para ver<small>Coragem</small><svg viewBox="0 0 70 46"><path d="M64 6C46 9 28 18 18 36"/><path d="M28 34l-10 4-1-11"/></svg></div>
+  <div class="mg l" style="top:1260px;rotate:3deg">a tua voz me faz dançar<small>A tua voz</small><svg viewBox="0 0 70 46"><path d="M4 30c10-22 26-22 22-6s-12 10-6-4 26-16 44-4"/><path d="M56 10l8 6-10 4"/></svg></div>
+  <div class="mg r" style="top:1620px;rotate:-4deg"><span class="tp" style="margin-left:auto"></span>danço na fogueira a noite inteira sem queimar<small>Recriar</small></div>
+  <div class="mg l" style="top:2080px;rotate:-3deg">te chamei pra dançar, você veio<small>Ágape</small><svg viewBox="0 0 70 46"><path d="M6 6c18 4 34 14 44 32"/><path d="M41 33l9 6 2-11"/></svg></div>
+  <div class="mg r" style="top:2520px;rotate:5deg"><span class="star">✦</span> corre o vento, corre a dor<small>Corta Vento</small><svg viewBox="0 0 70 46"><path d="M64 6C46 9 28 18 18 36"/><path d="M28 34l-10 4-1-11"/></svg></div>
+</div>
 <header class="band hero">
   <h1>Gabriel Falcão</h1>
   <p class="tag">Brazilian roots singer-songwriter</p>
@@ -136,11 +167,26 @@ ul.clean{list-style:none;padding:0;margin:14px 0 0}ul.clean li{padding:8px 0;bor
     <h2>Shows</h2>
     <p class="note">three ways to bring the music to your stage</p>
     <div class="cards">
-      <div class="card"><h3>Original concert</h3><p>An intimate journey through his own songs, for listening rooms and cultural venues.</p><small>45 min → 2 h</small></div>
-      <div class="card"><h3>Festival set</h3><p>Groove-led set for world, reggae and sunset stages. Dance and, by agreement, fire.</p><small>45 → 90 min</small></div>
-      <div class="card"><h3>Breath of Sound</h3><p>Guided breathing, voice and live acoustic loops, for deep relaxation.</p><small>60 → 90 min</small></div>
+      <div class="card"><h3>Voice &amp; guitar</h3><p>Just his voice and the nylon guitar. An intimate journey through his own songs, for listening rooms and cultural venues.</p><small>45 min → 2 h</small></div>
+      <div class="card"><h3>Voice, guitar &amp; loops</h3><p>The full solo setup: loop station and electronics build the rhythm, the bass and the voices live. For festivals and dance floors; dance and, by agreement, fire.</p><small>45 min → 2 h</small></div>
+      <div class="card"><h3>With band</h3><p>The songs with a band, for bigger stages and festivals.</p><small>on request</small></div>
     </div>
-    <p style="margin:24px 0 0"><b>Played at:</b> Les Jouissives festival (Château de Villette, Orléans, France, 2025) · Sacred Soul Fest (PT, 2025, same lineup as Alex Serra) · Surf Farm Festival (PT, 2024–25, 3×) · Coração de Cacau festival (Lisbon, 2026) · Time for Humanity (Ericeira, 2025) · Sofar Sounds Algarve (2026) · Secret Sundown Session at Shareland (2025) · 1399, Lisbon (release concerts for “Ágape” and “Mensageiro”, 2025) · BOTA, Casa do Comum, Isolab, Honey Sessions and Inner Spaces at Biblioteca de Alcântara (Lisbon) · NECA cave concerts (4×, 2024–26)</p>
+    <p style="margin:18px 0 0;color:var(--mute)">Also available: <b style="color:var(--vi);font-weight:500">Breath of Sound</b>, guided breathing, voice and live acoustic loops for deep relaxation (60 → 90 min).</p>
+    <h3 class="pa-h">Played at</h3>
+    <ul class="pa">
+      <li><b>Opened for Paul Isaac</b><span>Ericeira, 2026</span></li>
+      <li><b>Les Jouissives festival</b><span>Château de Villette, Orléans, France, 2025</span></li>
+      <li><b>Sacred Soul Fest</b><span>Portugal, 2025 · same lineup as Alex Serra</span></li>
+      <li><b>Surf Farm Festival</b><span>Portugal, 2024–25 · 3×</span></li>
+      <li><b>Coração de Cacau festival</b><span>Lisbon, 2026</span></li>
+      <li><b>Time for Humanity</b><span>Ericeira, 2025</span></li>
+      <li><b>Sofar Sounds</b><span>Algarve, 2026</span></li>
+      <li><b>Secret Sundown Session</b><span>Shareland, 2025</span></li>
+      <li><b>1399</b><span>Lisbon, 2025 · release concerts for “Ágape” and “Mensageiro”</span></li>
+      <li><b>Inner Spaces</b><span>Biblioteca de Alcântara, Lisbon</span></li>
+      <li><b>BOTA · Casa do Comum · Isolab · Honey Sessions</b><span>Lisbon</span></li>
+      <li><b>NECA cave concerts</b><span>2024–26 · 4×</span></li>
+    </ul>
   </div>
 </section>
 
@@ -158,21 +204,21 @@ ul.clean{list-style:none;padding:0;margin:14px 0 0}ul.clean li{padding:8px 0;bor
         </tbody>
       </table>
       <ul class="clean">
-        <li><b>Artist brings:</b> guitar, BOSS RC-600, pedals, own DI</li>
-        <li><b>Venue:</b> 1 wedge, armless chair, 230 V on stage, 2 × 2 m</li>
-        <li><b>Sound check:</b> 30 min</li>
+        <li><b>Artist brings:</b> guitar, BOSS RC-600, Mooer GE1000, Maschine MK3, pedals, own DI</li>
+        <li><b>Venue:</b> 1 wedge, armless chair, a small table for the gear (full setup), 230 V on stage, 2 × 2 m</li>
+        <li><b>Sound check:</b> 1 h</li>
       </ul>
     </div>
     <div id="booking">
       <h2>Booking</h2>
       <p class="note">let's make it happen</p>
-      <div class="contact" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-        <a href="mailto:gabrielfalcaomusic@gmail.com"><b>Email</b>gabrielfalcaomusic@gmail.com</a>
+      <div class="contact">
+        <a href="mailto:gabrielfalcaomusic@gmail.com"><b>Email</b>gabrielfalcaomusic<wbr>@gmail.com</a>
         <a href="https://drive.google.com/drive/folders/1EukIVmKevo2VK7CjyG4Lf76ua8T052v8"><b>Press photos</b>High-res download</a>
         <a href="GabrielFalcao-OneSheet.pdf"><b>One-sheet</b>1-page PDF</a>
       </div>
       <p class="sign">with music, Gabriel</p>
-      <p style="margin:18px 0 0;font-size:14px;color:var(--mute)">Photo at Good Company, Lisbon: Lauren.</p>
+      <p style="margin:18px 0 0;font-size:14px;color:var(--mute)">Photo at Good Company, Lisbon: Lauren. “From the heart” photo at BOTA, Lisbon: Douglas Cestari.</p>
     </div>
   </div>
 </section>
