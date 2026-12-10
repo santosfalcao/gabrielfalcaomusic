@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gabriel Falcão — Press kit</title>
+<meta name="claude:search" content="Electronic press kit for a Brazilian singer-songwriter, made like a personal photo album. Soft pastel pages, a fan of polaroid photos under a thin spaced name, handwritten notes and arrows, show formats, rider and booking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@200;300;600&family=Jost:wght@400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: personal and handmade, like a letter from the artist, but every booking fact in its place
+   IDEA: the tour scrapbook: polaroids, handwritten notes and drawn arrows on lilac paper
+   PICTURE: a fan of five polaroids from the stage under the name
+   COLOUR and TYPE: rosa antigo paper (darker dusty rose + bordô), deep accent ink, pastel tape, white polaroids; Josefin Sans thin + Jost, Caveat for notes
+   LAYOUT: centred title with the polaroid fan, then pages that alternate photo and text, notes in the margins */
+:root{color-scheme:light;--bg:#e2c2cb;--page:#fff8f9;--ink:#3a1520;--mute:#674650;--vi:#6e1f33;--n:#8a3a4f;--y:#c9dccd;--line:#e6ccd3;--sh:58 21 32}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--vi)}
+.band{padding:clamp(44px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:1140px;margin:auto}
+h2{font:200 clamp(34px,4.6vw,48px)/1.05 "Josefin Sans",sans-serif;text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px}
+.note{font:500 clamp(22px,2.4vw,28px)/1.15 Caveat,cursive;color:var(--n);margin:0 0 26px}
+.hero{text-align:center;padding-top:clamp(40px,6vw,80px)}
+.hero h1{font:200 clamp(50px,10vw,128px)/1 "Josefin Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;margin:0;color:var(--vi)}
+.hero .tag{font:300 clamp(14px,1.6vw,18px) "Josefin Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase;margin:16px 0 0}
+.fan{position:relative;height:clamp(260px,36vw,430px);max-width:1000px;margin:clamp(28px,4vw,52px) auto 10px}
+.pol{position:absolute;bottom:0;width:clamp(130px,21vw,230px);background:#fff;padding:9px 9px 34px;box-shadow:0 16px 30px rgb(var(--sh) / .22);margin:0;transition:transform .4s}
+.pol img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.pol figcaption{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:500 19px Caveat,cursive;color:var(--n)}
+.pol:hover{transform:translateY(-12px) rotate(0)!important;z-index:9}
+.fan .pol:nth-child(1){left:2%;transform:rotate(-12deg);bottom:4%}
+.fan .pol:nth-child(2){left:20%;transform:rotate(-5deg);bottom:12%}
+.fan .pol:nth-child(3){left:50%;translate:-50% 0;transform:rotate(1deg);bottom:18%;z-index:3}
+.fan .pol:nth-child(4){right:20%;transform:rotate(6deg);bottom:12%}
+.fan .pol:nth-child(5){right:2%;transform:rotate(12deg);bottom:4%}
+.tape{position:absolute;top:-12px;left:50%;translate:-50% 0;width:70px;height:22px;background:color-mix(in srgb,var(--y) 85%,transparent);rotate:-4deg}
+.ctas{margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 26px;border-radius:99px;background:var(--vi);color:var(--page);font-weight:500;text-decoration:none;margin:4px}
+.btn.o{background:transparent;color:var(--vi);border:1.5px solid var(--vi)}
+.page{background:var(--page);border-radius:10px;padding:clamp(26px,4vw,54px);box-shadow:0 2px 0 var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.two p{margin:0 0 16px;max-width:60ch}
+.single{position:relative;max-width:420px;margin:auto}
+.single .pol{position:relative;width:100%;transform:rotate(-3deg)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:8px}
+.facts div{border:1.5px dashed var(--line);border-radius:8px;padding:16px;text-align:center}
+.facts b{display:block;font:300 clamp(26px,3vw,34px)/1.1 "Josefin Sans",sans-serif;color:var(--vi)}
+.facts span{font-size:14px;color:var(--mute)}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.vid{text-decoration:none;color:var(--ink);display:block}
+.vid .th{position:relative;background:#fff;padding:8px 8px 8px;box-shadow:0 10px 22px rgb(var(--sh) / .16)}
+.vid:nth-child(1) .th{rotate:-1.5deg}.vid:nth-child(3) .th{rotate:1.5deg}
+.vid img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.vid .th::after{content:"▶";position:absolute;left:50%;top:50%;translate:-50% -50%;width:54px;height:54px;border-radius:50%;background:var(--vi);color:var(--page);display:grid;place-items:center;font-size:18px;padding-left:4px}
+.vid b{display:block;margin-top:14px;font-weight:500}.vid small{color:var(--mute)}
+.arrow{display:block;width:120px;height:60px;margin:6px 0 0 auto;color:var(--vi)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--bg);border-radius:8px;padding:24px;position:relative}
+.card h3{font:300 21px/1.2 "Josefin Sans",sans-serif;text-transform:uppercase;letter-spacing:.05em;margin:0 0 10px;color:var(--vi)}
+.card p{margin:0 0 8px;font-size:16px}.card small{font:500 20px Caveat,cursive;color:var(--n)}
+.listen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px}
+.listen a{background:var(--page);border:1.5px solid var(--line);border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);min-height:48px}
+.listen a:hover{border-color:var(--vi)}
+.listen b{display:block;color:var(--vi);font-weight:500}.listen span{font-size:14px;color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.links a{min-height:48px;display:inline-flex;align-items:center;padding:0 22px;border:1.5px solid var(--vi);border-radius:99px;text-decoration:none}
+.links a:hover{background:var(--vi);color:var(--page)}
+table{width:100%;border-collapse:collapse}th{font-weight:500;color:var(--mute);text-align:left}th,td{padding:11px 8px 11px 0;border-bottom:1px solid var(--line);text-align:left}
+ul.clean{list-style:none;padding:0;margin:14px 0 0}ul.clean li{padding:8px 0;border-bottom:1px solid var(--line)}
+.blank{color:var(--mute);font-style:italic}
+.contact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.contact div,.contact a{background:var(--bg);border-radius:8px;padding:18px;text-decoration:none;color:var(--ink)}
+.contact b{display:block;color:var(--vi);font-weight:500;margin-bottom:4px}
+.sign{font:700 clamp(30px,3.4vw,40px) Caveat,cursive;color:var(--n);margin:26px 0 0;text-align:right}
+:focus-visible{outline:2px solid var(--vi);outline-offset:3px}
+@media(max-width:900px){.two{grid-template-columns:1fr}.cards,.vids{grid-template-columns:1fr}.contact,.facts,.listen{grid-template-columns:1fr 1fr}.fan .pol:nth-child(1),.fan .pol:nth-child(5){display:none}.fan .pol:nth-child(2){left:4%}.fan .pol:nth-child(4){right:4%}}
+@media(max-width:600px){.contact{grid-template-columns:1fr}.fan{height:300px}.pol{width:150px}.st thead{display:none}.st tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.st td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.st td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
+@media(prefers-reduced-motion:no-preference){.fan .pol{animation:drop .9s cubic-bezier(.2,.8,.2,1) both}.fan .pol:nth-child(2){animation-delay:.1s}.fan .pol:nth-child(3){animation-delay:.2s}.fan .pol:nth-child(4){animation-delay:.3s}.fan .pol:nth-child(5){animation-delay:.4s}@keyframes drop{from{margin-bottom:40px}}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <h1>Gabriel Falcão</h1>
+  <p class="tag">Reggae · forró · baião — Brasília → Lisbon</p>
+  <div class="fan">
+    <figure class="pol"><img src="pb.jpg" alt="Black-and-white, playing guitar"><figcaption>quiet rooms</figcaption></figure>
+    <figure class="pol"><img src="palmas.jpg" alt="Clapping on stage"><figcaption>groove</figcaption></figure>
+    <figure class="pol"><span class="tape"></span><img src="live-riso.jpg" alt="Laughing on stage with guitar" style="object-position:40% 50%"><figcaption>inner sky</figcaption></figure>
+    <figure class="pol"><img src="ceu-interior-0602.jpg" alt="Singing with eyes closed, nylon guitar, Céu Interior show at BOTA, Lisbon" style="object-position:42% 30%"><figcaption>from the heart</figcaption></figure>
+    <figure class="pol"><img src="good-company.jpg" alt="Smiling at the mic with guitar, Good Company, Lisbon" style="object-position:50% 30%"><figcaption>good company</figcaption></figure>
+  </div>
+  <div class="ctas"><a class="btn" href="https://www.youtube.com/watch?v=lCI3Y_tTMHk">▶ Watch live</a><a class="btn o" href="#booking">Book a show</a></div>
+</header>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap page">
+    <div class="two">
+      <div>
+        <h2>Hello</h2>
+        <p class="note">welcome to my inner sky ✦</p>
+        <p>I'm Gabriel, a singer-songwriter from Brasília living in Lisbon. I grew up on percussion and sang in choirs for more than 15 years, then trained as an aerospace engineer before music pulled me back for good.</p>
+        <p>On stage I'm alone with a nylon guitar and a loop station. I build the rhythm, the bass and the voices live, until the room hears a full band. Reggae meets forró, baião and Brazilian roots, with songs about love, the collective and the world we share. Dance and fire are part of it.</p>
+      </div>
+      <div class="single"><figure class="pol"><span class="tape"></span><img src="azul.jpg" alt="Singing in blue light" style="aspect-ratio:1"><figcaption>live, Lisbon</figcaption></figure></div>
+    </div>
+    <div class="facts">
+      <div><b>30+</b><span>original songs</span></div>
+      <div><b>2 h</b><span>of originals</span></div>
+      <div><b>1 + loops</b><span>sounds like a band</span></div>
+      <div><b>PT · FR</b><span>stages played</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="watch">
+  <div class="wrap">
+    <h2>Watch &amp; listen</h2>
+    <p class="note">start with the first video, it's the whole show in 4 minutes</p>
+    <div class="vids">
+      <a class="vid" href="https://www.youtube.com/watch?v=lCI3Y_tTMHk"><div class="th"><img src="live-canto.jpg" alt=""></div><b>Ágape — release concert</b><br><small>Live · 4:22</small></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=sbFgXCAFQzE"><div class="th"><img src="live-banda.jpg" alt=""></div><b>Ágape — live at BOTA, Lisbon</b><br><small>Live · 4:08</small></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=eTuzyPM6Owo"><div class="th"><img src="natureza.jpg" alt="" style="object-position:50% 25%"></div><b>A tua voz</b><br><small>Session · short</small></a>
+    </div>
+    <div class="listen">
+      <a href="https://open.spotify.com/artist/5NsGzDu4CmYGCzJfWEt3hy"><b>Spotify</b><span>Ágape · Mensageiro</span></a>
+      <a href="https://www.youtube.com/@GabrielFalcaoMusic"><b>YouTube</b><span>@GabrielFalcaoMusic</span></a>
+      <a href="https://www.instagram.com/gabrielfalcaomusic/"><b>Instagram</b><span>@gabrielfalcaomusic</span></a>
+      <a href="https://www.tiktok.com/@gabrielfalcaomusic"><b>TikTok</b><span>@gabrielfalcaomusic</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="shows">
+  <div class="wrap page">
+    <h2>Shows</h2>
+    <p class="note">three ways to bring the music to your stage</p>
+    <div class="cards">
+      <div class="card"><h3>Original concert</h3><p>An intimate journey through my own songs, for listening rooms and cultural venues.</p><small>45 min → 2 h</small></div>
+      <div class="card"><h3>Festival set</h3><p>Groove-led set for world, reggae and sunset stages. Dance and, by agreement, fire.</p><small>45 → 90 min</small></div>
+      <div class="card"><h3>Breath of Sound</h3><p>Guided breathing, voice and live acoustic loops, for deep relaxation.</p><small>60 → 90 min</small></div>
+    </div>
+    <p style="margin:24px 0 0"><b>Played at:</b> Les Jouissives festival (Château de Villette, Orléans, France, 2025) · Sacred Soul Fest (PT, 2025, same lineup as Alex Serra) · Surf Farm Festival (PT, 2024–25, 3×) · Coração de Cacau festival (Lisbon, 2026) · Time for Humanity (Ericeira, 2025) · Sofar Sounds Algarve (2026) · Secret Sundown Session at Shareland (2025) · 1399, Lisbon (release concerts for “Ágape” and “Mensageiro”, 2025) · BOTA, Casa do Comum, Isolab, Honey Sessions and Inner Spaces at Biblioteca de Alcântara (Lisbon) · NECA cave concerts (4×, 2024–26)</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="rider">
+  <div class="wrap page two" style="align-items:start">
+    <div>
+      <h2>Rider</h2>
+      <p class="note">simple: 3 channels and a chair</p>
+      <table class="st">
+        <thead><tr><th>Ch</th><th>Source</th><th>Connection</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Lead vocal</td><td>SM58 or similar, boom stand</td></tr>
+          <tr><td>2</td><td>Loop station L</td><td>DI / balanced line</td></tr>
+          <tr><td>3</td><td>Loop station R</td><td>DI / balanced line</td></tr>
+        </tbody>
+      </table>
+      <ul class="clean">
+        <li><b>I bring:</b> guitar, BOSS RC-600, pedals, own DI</li>
+        <li><b>Venue:</b> 1 wedge, armless chair, 230 V on stage, 2 × 2 m</li>
+        <li><b>Sound check:</b> 30 min</li>
+      </ul>
+    </div>
+    <div id="booking">
+      <h2>Booking</h2>
+      <p class="note">let's make it happen</p>
+      <div class="contact" style="grid-template-columns:1fr 1fr">
+        <a href="mailto:gabrielfalcaomusic@gmail.com"><b>Email</b>gabrielfalcaomusic@gmail.com</a>
+        <a href="https://drive.google.com/drive/folders/1EukIVmKevo2VK7CjyG4Lf76ua8T052v8"><b>Press photos</b>High-res download</a>
+      </div>
+      <p class="sign">with music, Gabriel</p>
+      <p style="margin:18px 0 0;font-size:14px;color:var(--mute)">Photo at Good Company, Lisbon: Lauren.</p>
+    </div>
+  </div>
+</section>
+<script>{for(const t of document.querySelectorAll('.st')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i])}}</script>
+</body>
+</html>
