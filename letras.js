@@ -25,7 +25,8 @@ function setup(){
  lines=[];
  for(var i=1;i<cur.length;i++){var c=cur[i],prev=cur[i-1],L=c.s[c.s.length-1];c.h=[];
   for(var d=0;d<=L+STEP;d+=STEP){var q=at(c,d);c.h.push(Math.min(maxH,ray(q[0],q[1],Math.sin(q[2]),-Math.cos(q[2]),prev.p)));}
-  var txt="",f=(i*5)%FR.length;for(var r=0;r<FR.length;r++){txt+=FR[(f+r)%FR.length].toUpperCase()+" \u2022 ";}
+  var hh=c.h,G=0.3*STEP;for(var a1=1;a1<hh.length;a1++)hh[a1]=Math.min(hh[a1],hh[a1-1]+G);for(var a2=hh.length-2;a2>=0;a2--)hh[a2]=Math.min(hh[a2],hh[a2+1]+G);
+  var f=(i*2)%FR.length,txt=FR[f].toUpperCase()+" \u2022 "+FR[(f+1)%FR.length].toUpperCase()+" \u2022 ";
   lines.push({c:c,L:L,txt:txt,n0:0,p0:-((i*53)%140),v:(i%2?1:-1)*(mob?9:12),col:COLS[i%3]});}
  return true;}
 function ch(l,n){var m=l.txt.length;return l.txt[((n%m)+m)%m];}
