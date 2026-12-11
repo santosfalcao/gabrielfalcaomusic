@@ -102,10 +102,10 @@ body{position:relative}
 @media(prefers-reduced-motion:no-preference){.fan .pol{animation:drop .9s cubic-bezier(.2,.8,.2,1) both}.fan .pol:nth-child(2){animation-delay:.1s}.fan .pol:nth-child(3){animation-delay:.2s}.fan .pol:nth-child(4){animation-delay:.3s}.fan .pol:nth-child(5){animation-delay:.4s}@keyframes drop{from{margin-bottom:40px}}}
 .letras{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;font-family:'Sue Ellen Francisco',cursive;font-weight:400;letter-spacing:0;text-transform:uppercase;opacity:.4}.letras.d{display:none}@media (min-width:760px){.letras.m{display:none}.letras.d{display:block}}
 body>*:not(.letras){position:relative;z-index:1}
-</style>
+.letras{-webkit-mask-image:url(giz.png);mask-image:url(giz.png);-webkit-mask-size:256px;mask-size:256px}</style>
 </head>
 <body>
-<svg class="letras" aria-hidden="true"><defs><filter id="giz" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="5" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.45" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></defs><g id="letras-g" filter="url(#giz)"></g></svg><script src="letras.js" defer></script>
+<svg class="letras" aria-hidden="true"><g id="letras-g"></g></svg><script src="letras.js" defer></script>
 
 <div class="margins" aria-hidden="true" style="display:none">
   <div class="mg l" style="top:520px;rotate:-5deg"><span class="tp"></span>verá o céu interior<small>Mensageiro</small><svg viewBox="0 0 70 46"><path d="M6 6c18 4 34 14 44 32"/><path d="M41 33l9 6 2-11"/></svg></div>
