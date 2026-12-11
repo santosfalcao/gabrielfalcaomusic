@@ -15,7 +15,7 @@ function at(c,d){var s=c.s,p=c.p,lo=0,hi=s.length-1;if(d<0)d=0;if(d>=s[hi])d=s[h
 function ray(x,y,dx,dy,poly){var best=Infinity;for(var i=1;i<poly.length;i++){var ax=poly[i-1][0],ay=poly[i-1][1],sx=poly[i][0]-ax,sy=poly[i][1]-ay;
  var den=dx*sy-dy*sx;if(Math.abs(den)<1e-9)continue;var qx=ax-x,qy=ay-y,t=(qx*sy-qy*sx)/den,u=(qx*dy-qy*dx)/den;if(t>0&&u>=0&&u<=1&&t<best)best=t;}return best;}
 function hAt(c,d){var k=Math.round(d/STEP);if(k<0)k=0;if(k>=c.h.length)k=c.h.length-1;return c.h[k];}
-function size(c,d,ch){var h0=hAt(c,d),w=aw(ch)*0.9*h0/cap*ASP;var h=Math.min(h0,hAt(c,d+w/2),hAt(c,d+w));if(h<6)h=6;var sy=0.9*h/cap;return [sy*ASP,sy,aw(ch)*sy*ASP+0.03*h];}
+function size(c,d,ch){var h0=hAt(c,d),w=aw(ch)*0.9*h0/cap*ASP;var h=Math.min(h0,hAt(c,d+w/2),hAt(c,d+w));if(h<6)h=6;var sy=0.9*h/cap;if(ch==="\u2022"){var u=sy*0.75;return [u,u,aw(ch)*u+0.03*h];}return [sy*ASP,sy,aw(ch)*sy*ASP+0.03*h];}
 function setup(){
  W=innerWidth;H=innerHeight;if(W===lastW)return false;lastW=W;
  cap=cv.measureText("H").actualBoundingBoxAscent||FS*0.7;
@@ -25,7 +25,7 @@ function setup(){
  lines=[];
  for(var i=1;i<cur.length;i++){var c=cur[i],prev=cur[i-1],L=c.s[c.s.length-1];c.h=[];
   for(var d=0;d<=L+STEP;d+=STEP){var q=at(c,d);c.h.push(Math.min(maxH,ray(q[0],q[1],Math.sin(q[2]),-Math.cos(q[2]),prev.p)));}
-  var txt="",f=(i*5)%FR.length;for(var r=0;r<FR.length;r++){txt+=FR[(f+r)%FR.length].toUpperCase()+"  ";}
+  var txt="",f=(i*5)%FR.length;for(var r=0;r<FR.length;r++){txt+=FR[(f+r)%FR.length].toUpperCase()+" \u2022 ";}
   lines.push({c:c,L:L,txt:txt,n0:0,p0:-((i*53)%140),v:(i%2?1:-1)*(mob?9:12),col:COLS[i%3]});}
  return true;}
 function ch(l,n){var m=l.txt.length;return l.txt[((n%m)+m)%m];}
