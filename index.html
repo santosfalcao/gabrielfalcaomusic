@@ -102,7 +102,13 @@ body{position:relative}
 @media(prefers-reduced-motion:no-preference){.fan .pol{animation:drop .9s cubic-bezier(.2,.8,.2,1) both}.fan .pol:nth-child(2){animation-delay:.1s}.fan .pol:nth-child(3){animation-delay:.2s}.fan .pol:nth-child(4){animation-delay:.3s}.fan .pol:nth-child(5){animation-delay:.4s}@keyframes drop{from{margin-bottom:40px}}}
 .letras{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;font-family:'Sue Ellen Francisco',cursive;font-weight:400;letter-spacing:0;text-transform:uppercase;opacity:.4}.letras.d{display:none}@media (min-width:760px){.letras.m{display:none}.letras.d{display:block}}
 body>*:not(.letras){position:relative;z-index:1}
-.letras{-webkit-mask-image:url(giz.png);mask-image:url(giz.png);-webkit-mask-size:256px;mask-size:256px}</style>
+.letras{-webkit-mask-image:url(giz.png);mask-image:url(giz.png);-webkit-mask-size:256px;mask-size:256px}.redes{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;margin-top:26px}
+.redes a{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--vi);text-decoration:none}
+.redes .o{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--page);box-shadow:0 2px 0 var(--line);transition:transform .15s}
+.redes a:hover .o,.redes a:focus-visible .o{transform:translateY(-2px)}
+.redes svg{width:26px;height:26px}
+.redes b{font-weight:500;font-size:14px}
+</style>
 </head>
 <body>
 <svg class="letras" aria-hidden="true"><g id="letras-g"></g></svg><script src="letras.js?v=6" defer></script>
@@ -126,6 +132,7 @@ body>*:not(.letras){position:relative;z-index:1}
     <figure class="pol"><img src="good-company.jpg" alt="Smiling at the mic with guitar, Good Company, Lisbon" style="object-position:50% 30%"><figcaption>good company</figcaption></figure>
   </div>
   <div class="ctas"><a class="btn" href="https://www.youtube.com/watch?v=lCI3Y_tTMHk" data-goatcounter-click="epk-watch-live">▶ Watch live</a><a class="btn o" href="#booking" data-goatcounter-click="epk-book-a-show">Book a show</a></div>
+  <nav class="redes" aria-label="Listen and follow"><a href="https://open.spotify.com/artist/5NsGzDu4CmYGCzJfWEt3hy" data-goatcounter-click="epk-spotify"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M6.5 9.3c3.8-1.1 7.8-.8 11 1M7.2 12.6c3.1-.8 6.3-.5 8.9.9M7.9 15.6c2.4-.6 4.7-.4 6.7.7" fill="none" stroke="var(--page)" stroke-width="1.7" stroke-linecap="round"/></svg></span><b>Spotify</b></a><a href="https://www.youtube.com/@GabrielFalcaoMusic" data-goatcounter-click="epk-youtube"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="currentColor"/><path d="M10 9l5.2 3-5.2 3z" fill="var(--page)"/></svg></span><b>YouTube</b></a><a href="https://www.instagram.com/gabrielfalcaomusic/" data-goatcounter-click="epk-instagram"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg></span><b>Instagram</b></a><a href="https://www.tiktok.com/@gabrielfalcaomusic" data-goatcounter-click="epk-tiktok"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3h3c.3 2.2 1.7 3.6 3.8 3.8v3c-1.4 0-2.7-.4-3.8-1.1v6.1a5.3 5.3 0 1 1-5.3-5.3c.3 0 .6 0 .9.1v3.1a2.3 2.3 0 1 0 1.4 2.1z" fill="currentColor"/></svg></span><b>TikTok</b></a></nav>
 </header>
 
 <section class="band" style="padding-top:0">
@@ -156,12 +163,6 @@ body>*:not(.letras){position:relative;z-index:1}
       <a class="vid" href="https://www.youtube.com/watch?v=lCI3Y_tTMHk"><div class="th"><img src="live-canto.jpg" alt=""></div><b>Ágape — release concert</b><br><small>Live · 4:22</small></a>
       <a class="vid" href="https://www.youtube.com/watch?v=sbFgXCAFQzE"><div class="th"><img src="live-banda.jpg" alt=""></div><b>Ágape — live at BOTA, Lisbon</b><br><small>Live · 4:08</small></a>
       <a class="vid" href="https://www.youtube.com/watch?v=eTuzyPM6Owo"><div class="th"><img src="palmas.jpg" alt=""></div><b>A tua voz</b><br><small>Session · short</small></a>
-    </div>
-    <div class="listen">
-      <a href="https://open.spotify.com/artist/5NsGzDu4CmYGCzJfWEt3hy"><b>Spotify</b><span>Ágape · Mensageiro</span></a>
-      <a href="https://www.youtube.com/@GabrielFalcaoMusic"><b>YouTube</b><span>@GabrielFalcaoMusic</span></a>
-      <a href="https://www.instagram.com/gabrielfalcaomusic/"><b>Instagram</b><span>@gabrielfalcaomusic</span></a>
-      <a href="https://www.tiktok.com/@gabrielfalcaomusic"><b>TikTok</b><span>@gabrielfalcaomusic</span></a>
     </div>
   </div>
 </section>
