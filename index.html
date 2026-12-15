@@ -108,6 +108,25 @@ body>*:not(.letras){position:relative;z-index:1}
 .redes a:hover .o,.redes a:focus-visible .o{transform:translateY(-2px)}
 .redes svg{width:26px;height:26px}
 .redes b{font-weight:500;font-size:14px}
+@media(max-width:600px){.redes{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;column-gap:26px;row-gap:14px}}
+.sub-h{font:300 22px/1.1 "Josefin Sans",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--vi);margin:46px 0 4px}
+.sub-h+.note{margin-bottom:18px}
+.player{background:var(--page);border-radius:10px;padding:12px;box-shadow:0 2px 0 var(--line)}
+.player iframe{display:block;width:100%;height:352px;border:0;border-radius:12px}
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;max-width:720px;margin:auto}
+.reel{text-decoration:none;color:var(--ink)}
+.reel .pol{position:relative;width:100%}
+.reel img{aspect-ratio:9/16}
+.reel:nth-child(1) .pol{rotate:-2deg}.reel:nth-child(3) .pol{rotate:2deg}
+.reel .pol::after{content:"▶";position:absolute;left:50%;top:44%;translate:-50% -50%;width:50px;height:50px;border-radius:50%;background:var(--vi);color:var(--page);display:grid;place-items:center;font-size:16px;padding-left:4px}
+.views{display:block;text-align:center;margin-top:10px;font-size:14px;color:var(--mute)}
+.mock{display:inline-block;font:600 11px "Josefin Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;background:var(--y);color:var(--ink);padding:3px 8px;border-radius:4px;margin-left:8px;vertical-align:middle}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.gal .pol{position:relative;width:100%}
+@media(max-width:600px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.gal .pol{padding:6px 6px 28px}.gal .pol figcaption{font-size:16px}
+.redes.l4{grid-template-columns:repeat(4,auto);column-gap:12px}}
+.gal .pol:nth-child(3n+1){rotate:-1.5deg}.gal .pol:nth-child(3n+2){rotate:1deg}.gal .pol:nth-child(3n){rotate:-.5deg}
+@media(max-width:900px){.reels{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
 </style>
 </head>
 <body>
@@ -131,8 +150,8 @@ body>*:not(.letras){position:relative;z-index:1}
     <figure class="pol"><img src="ceu-interior-0602.jpg" alt="Singing with eyes closed, nylon guitar, Céu Interior show at BOTA, Lisbon" style="object-position:42% 30%"><figcaption>from the heart</figcaption></figure>
     <figure class="pol"><img src="good-company.jpg" alt="Smiling at the mic with guitar, Good Company, Lisbon" style="object-position:50% 30%"><figcaption>good company</figcaption></figure>
   </div>
-  <div class="ctas"><a class="btn" href="https://www.youtube.com/watch?v=lCI3Y_tTMHk" data-goatcounter-click="epk-watch-live">▶ Watch live</a><a class="btn o" href="#booking" data-goatcounter-click="epk-book-a-show">Book a show</a></div>
-  <nav class="redes" aria-label="Listen and follow"><a href="https://open.spotify.com/artist/5NsGzDu4CmYGCzJfWEt3hy" data-goatcounter-click="epk-spotify"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M6.5 9.3c3.8-1.1 7.8-.8 11 1M7.2 12.6c3.1-.8 6.3-.5 8.9.9M7.9 15.6c2.4-.6 4.7-.4 6.7.7" fill="none" stroke="var(--page)" stroke-width="1.7" stroke-linecap="round"/></svg></span><b>Spotify</b></a><a href="https://www.youtube.com/@GabrielFalcaoMusic" data-goatcounter-click="epk-youtube"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="currentColor"/><path d="M10 9l5.2 3-5.2 3z" fill="var(--page)"/></svg></span><b>YouTube</b></a><a href="https://www.instagram.com/gabrielfalcaomusic/" data-goatcounter-click="epk-instagram"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg></span><b>Instagram</b></a><a href="https://www.tiktok.com/@gabrielfalcaomusic" data-goatcounter-click="epk-tiktok"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3h3c.3 2.2 1.7 3.6 3.8 3.8v3c-1.4 0-2.7-.4-3.8-1.1v6.1a5.3 5.3 0 1 1-5.3-5.3c.3 0 .6 0 .9.1v3.1a2.3 2.3 0 1 0 1.4 2.1z" fill="currentColor"/></svg></span><b>TikTok</b></a></nav>
+  <div class="ctas"><a target="_blank" rel="noopener" class="btn" href="https://www.youtube.com/watch?v=lCI3Y_tTMHk" data-goatcounter-click="epk-watch-live">▶ Watch live</a><a class="btn o" href="#booking" data-goatcounter-click="epk-book-a-show">Book a show</a></div>
+  <nav class="redes" aria-label="Listen and follow"><a target="_blank" rel="noopener" href="https://open.spotify.com/artist/5NsGzDu4CmYGCzJfWEt3hy" data-goatcounter-click="epk-spotify"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M6.5 9.3c3.8-1.1 7.8-.8 11 1M7.2 12.6c3.1-.8 6.3-.5 8.9.9M7.9 15.6c2.4-.6 4.7-.4 6.7.7" fill="none" stroke="var(--page)" stroke-width="1.7" stroke-linecap="round"/></svg></span><b>Spotify</b></a><a target="_blank" rel="noopener" href="https://music.apple.com/artist/gabriel-falc%C3%A3o/1829832109" data-goatcounter-click="epk-apple"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="currentColor"/><path d="M15.8 6.2v8.3a2.1 2.1 0 1 1-1.4-2V8.6l-5 1.1v6.4a2.1 2.1 0 1 1-1.4-2V7.6z" fill="var(--page)"/></svg></span><b>Apple Music</b></a><a target="_blank" rel="noopener" href="https://www.deezer.com/artist/7515362" data-goatcounter-click="epk-deezer"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="2" y="16" width="4" height="3" rx=".6"/><rect x="7" y="13" width="4" height="6" rx=".6"/><rect x="12" y="9" width="4" height="10" rx=".6"/><rect x="17" y="5" width="4" height="14" rx=".6"/></g></svg></span><b>Deezer</b></a><a target="_blank" rel="noopener" href="https://www.youtube.com/@GabrielFalcaoMusic" data-goatcounter-click="epk-youtube"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="currentColor"/><path d="M10 9l5.2 3-5.2 3z" fill="var(--page)"/></svg></span><b>YouTube</b></a><a target="_blank" rel="noopener" href="https://www.instagram.com/gabrielfalcaomusic/" data-goatcounter-click="epk-instagram"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg></span><b>Instagram</b></a><a target="_blank" rel="noopener" href="https://www.tiktok.com/@gabrielfalcaomusic" data-goatcounter-click="epk-tiktok"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3h3c.3 2.2 1.7 3.6 3.8 3.8v3c-1.4 0-2.7-.4-3.8-1.1v6.1a5.3 5.3 0 1 1-5.3-5.3c.3 0 .6 0 .9.1v3.1a2.3 2.3 0 1 0 1.4 2.1z" fill="currentColor"/></svg></span><b>TikTok</b></a></nav>
 </header>
 
 <section class="band" style="padding-top:0">
@@ -160,10 +179,21 @@ body>*:not(.letras){position:relative;z-index:1}
     <h2>Watch &amp; listen</h2>
     <p class="note">start with the first video, it's the whole show in 4 minutes</p>
     <div class="vids">
-      <a class="vid" href="https://www.youtube.com/watch?v=lCI3Y_tTMHk"><div class="th"><img src="live-canto.jpg" alt=""></div><b>Ágape — release concert</b><br><small>Live · 4:22</small></a>
-      <a class="vid" href="https://www.youtube.com/watch?v=sbFgXCAFQzE"><div class="th"><img src="live-banda.jpg" alt=""></div><b>Ágape — live at BOTA, Lisbon</b><br><small>Live · 4:08</small></a>
-      <a class="vid" href="https://www.youtube.com/watch?v=eTuzyPM6Owo"><div class="th"><img src="palmas.jpg" alt=""></div><b>A tua voz</b><br><small>Session · short</small></a>
+      <a target="_blank" rel="noopener" class="vid" href="https://www.youtube.com/watch?v=lCI3Y_tTMHk"><div class="th"><img src="live-canto.jpg" alt=""></div><b>Ágape — release concert</b><br><small>Live · 4:22</small></a>
+      <a target="_blank" rel="noopener" class="vid" href="https://www.youtube.com/watch?v=sbFgXCAFQzE"><div class="th"><img src="live-banda.jpg" alt=""></div><b>Ágape — live at BOTA, Lisbon</b><br><small>Live · 4:08</small></a>
+      <a target="_blank" rel="noopener" class="vid" href="https://www.youtube.com/watch?v=eTuzyPM6Owo"><div class="th"><img src="palmas.jpg" alt=""></div><b>A tua voz</b><br><small>Session · short</small></a>
     </div>
+
+    <h3 class="sub-h">Listen</h3>
+    <p class="note">the songs, wherever you stream</p>
+    <div class="player"><iframe src="https://open.spotify.com/embed/artist/5NsGzDu4CmYGCzJfWEt3hy?theme=0" title="Gabriel Falcão on Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+    <nav class="redes l4" aria-label="Listen and follow"><a target="_blank" rel="noopener" href="https://open.spotify.com/artist/5NsGzDu4CmYGCzJfWEt3hy" data-goatcounter-click="epk-spotify"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M6.5 9.3c3.8-1.1 7.8-.8 11 1M7.2 12.6c3.1-.8 6.3-.5 8.9.9M7.9 15.6c2.4-.6 4.7-.4 6.7.7" fill="none" stroke="var(--page)" stroke-width="1.7" stroke-linecap="round"/></svg></span><b>Spotify</b></a><a target="_blank" rel="noopener" href="https://music.apple.com/artist/gabriel-falc%C3%A3o/1829832109" data-goatcounter-click="epk-apple"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="currentColor"/><path d="M15.8 6.2v8.3a2.1 2.1 0 1 1-1.4-2V8.6l-5 1.1v6.4a2.1 2.1 0 1 1-1.4-2V7.6z" fill="var(--page)"/></svg></span><b>Apple Music</b></a><a target="_blank" rel="noopener" href="https://www.deezer.com/artist/7515362" data-goatcounter-click="epk-deezer"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="2" y="16" width="4" height="3" rx=".6"/><rect x="7" y="13" width="4" height="6" rx=".6"/><rect x="12" y="9" width="4" height="10" rx=".6"/><rect x="17" y="5" width="4" height="14" rx=".6"/></g></svg></span><b>Deezer</b></a><a target="_blank" rel="noopener" href="https://www.youtube.com/@GabrielFalcaoMusic" data-goatcounter-click="epk-youtube"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="currentColor"/><path d="M10 9l5.2 3-5.2 3z" fill="var(--page)"/></svg></span><b>YouTube</b></a></nav>
+    <h3 class="sub-h">Most watched reels</h3>
+    <p class="note">what people keep coming back to</p>
+    <div class="reels"><a target="_blank" rel="noopener" class="reel" href="https://www.instagram.com/reel/DgVireytT4C/" data-goatcounter-click="epk-reel-DgVireytT4C"><figure class="pol"><img src="live-riso.jpg" alt="" style="object-position:40% 50%"><figcaption>Ponta de Areia</figcaption></figure><span class="views">16.6K views · with Guidda</span></a><a target="_blank" rel="noopener" class="reel" href="https://www.instagram.com/reel/DfzvBkdDmBj/" data-goatcounter-click="epk-reel-DfzvBkdDmBj"><figure class="pol"><img src="natureza.jpg" alt="" style="object-position:62% 30%"><figcaption>Coragem</figcaption></figure><span class="views">12.5K views · original</span></a><a target="_blank" rel="noopener" class="reel" href="https://www.instagram.com/reel/Dg0Glb4sQRI/" data-goatcounter-click="epk-reel-Dg0Glb4sQRI"><figure class="pol"><img src="good-company.jpg" alt="" style="object-position:50% 30%"><figcaption>Higher</figcaption></figure><span class="views">11.2K views · original</span></a></div>
+    <h3 class="sub-h">Gallery</h3>
+    <p class="note">from the road</p>
+    <div class="gal"><figure class="pol"><img src="pb.jpg" alt="" loading="lazy"><figcaption>quiet rooms</figcaption></figure><figure class="pol"><img src="live-canto.jpg" alt="" loading="lazy"><figcaption>release concert</figcaption></figure><figure class="pol"><img src="natureza.jpg" alt="" loading="lazy"><figcaption>groove</figcaption></figure><figure class="pol"><img src="azul.jpg" alt="" loading="lazy"><figcaption>live, Lisbon</figcaption></figure><figure class="pol"><img src="ceu-interior-0602.jpg" alt="" loading="lazy"><figcaption>Céu Interior, BOTA</figcaption></figure><figure class="pol"><img src="palmas.jpg" alt="" loading="lazy"><figcaption>claps</figcaption></figure><figure class="pol"><img src="good-company.jpg" alt="" loading="lazy"><figcaption>Good Company</figcaption></figure><figure class="pol"><img src="live-banda.jpg" alt="" loading="lazy"><figcaption>with band</figcaption></figure><figure class="pol"><img src="live-riso.jpg" alt="" loading="lazy"><figcaption>inner sky</figcaption></figure></div>
   </div>
 </section>
 
@@ -221,7 +251,7 @@ body>*:not(.letras){position:relative;z-index:1}
       <p class="note">let's make it happen</p>
       <div class="contact">
         <a href="mailto:gabrielfalcaomusic@gmail.com" data-goatcounter-click="epk-email"><b>Email</b>gabrielfalcaomusic<wbr>@gmail.com</a>
-        <a href="https://drive.google.com/drive/folders/1EukIVmKevo2VK7CjyG4Lf76ua8T052v8" data-goatcounter-click="epk-fotos"><b>Press photos</b>High-res download</a>
+        <a target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1EukIVmKevo2VK7CjyG4Lf76ua8T052v8" data-goatcounter-click="epk-fotos"><b>Press photos</b>High-res download</a>
         <a href="GabrielFalcao-OneSheet.pdf" data-goatcounter-click="epk-one-sheet"><b>One-sheet</b>1-page PDF</a>
       </div>
       <p class="sign">with music, Gabriel</p>
