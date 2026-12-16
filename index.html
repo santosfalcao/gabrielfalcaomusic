@@ -133,11 +133,9 @@ h2{font-size:clamp(54px,6.4vw,88px);color:var(--vi)}
 .gal figure:hover .dl,.gal .dl:focus-visible{opacity:1;transform:none}
 @media(hover:none){.gal .dl{opacity:.9;transform:none}}
 
-/* shows: letras andando no fundo */
-.shows{overflow:hidden}
-.drift{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-around;overflow:hidden}
-.drift p{margin:0;white-space:nowrap;font:400 clamp(56px,7vw,104px)/1 "Sue Ellen Francisco",cursive;text-transform:uppercase;color:var(--vi);opacity:.07}
-@media(prefers-reduced-motion:no-preference){.drift p{animation:wander 60s linear infinite alternate}.drift p:nth-child(even){animation-direction:alternate-reverse;animation-duration:75s}@keyframes wander{from{transform:translateX(0)}to{transform:translateX(-30%)}}}
+/* shows: o fundo de letras do site (letras.js), visto só nesta seção */
+.shows{clip-path:inset(0)}
+.letras{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;font-family:'Sue Ellen Francisco',cursive;text-transform:uppercase;opacity:.16}
 .shows .wrap{position:relative}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .card{background:rgb(236 211 216 / .88);border-radius:120px 120px 16px 16px;padding:54px 28px 28px;text-align:center}
@@ -281,12 +279,7 @@ ul.clean{list-style:none;padding:0;margin:16px 0 0;font-size:16px}ul.clean li{pa
 <svg class="torn" viewBox="0 0 1440 40" preserveAspectRatio="none" style="background:#3a1520" aria-hidden="true"><path d="M0 40 V22 L36 24 L68 14 L103 21 L159 21 L211 12 L245 21 L274 18 L329 25 L357 28 L413 14 L455 24 L489 16 L518 6 L547 26 L575 18 L616 19 L645 22 L687 20 L746 23 L788 17 L830 27 L872 20 L918 6 L972 23 L1006 11 L1052 9 L1101 28 L1161 19 L1221 27 L1261 15 L1307 24 L1366 22 L1419 24 L1440 21 V40 Z" fill="#f4e6cc"/></svg>
 
 <section class="paper pad shows" id="shows">
-  <div class="drift" aria-hidden="true">
-    <p>seja no teu céu interior ✦ respirar paciência todo momento ✦ have you ever danced ✦ seja no teu céu interior</p>
-    <p>a tua voz é como o mar arrebentando ✦ tempo de se render ✦ tempo de se entregar ✦ a tua voz</p>
-    <p>cair em si não é tropeço ✦ como semente a germinar ✦ corre corre a lua ✦ cair em si</p>
-    <p>então canta do peito ✦ flores no jardim, folhas de cetim ✦ sonhos amassados ✦ então canta</p>
-  </div>
+  <svg class="letras" aria-hidden="true"><g id="letras-g"></g></svg>
   <div class="wrap">
     <h2>Shows</h2>
     <p class="note">three ways to bring the music to your stage</p>
@@ -346,7 +339,7 @@ ul.clean{list-style:none;padding:0;margin:16px 0 0;font-size:16px}ul.clean li{pa
         <a href="GabrielFalcao-OneSheet.pdf"><b>One-sheet</b>1-page PDF</a>
       </div>
       <p class="sign">with music, Gabriel</p>
-      <p class="credit">Photo at Good Company, Lisbon: Lauren. “From the heart” photo at BOTA, Lisbon: Douglas Cestari.</p>
+      <p class="credit">Photo at The Good Company, Lisbon: Lauren Pérez. “From the heart” photo at BOTA, Lisbon: Douglas Cestari.</p>
     </div>
   </div>
 </section>
@@ -358,5 +351,6 @@ ul.clean{list-style:none;padding:0;margin:16px 0 0;font-size:16px}ul.clean li{pa
   <p>Brazilian roots singer-songwriter · Lisbon</p>
   <p>© 2026 Gabriel Falcão · <a href="mailto:gabrielfalcaomusic@gmail.com">gabrielfalcaomusic@gmail.com</a></p>
 </footer>
+<script src="letras.js?v=6" defer></script>
 </body>
 </html>
