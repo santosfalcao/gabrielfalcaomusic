@@ -52,6 +52,7 @@ footer a{color:var(--mute)}
 .waves{display:block;width:calc(100% + 36px);margin:0 -18px;height:130px;pointer-events:none;position:relative;z-index:1}
 .letras{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;font-family:'Sue Ellen Francisco',cursive;font-weight:400;letter-spacing:0;text-transform:uppercase;opacity:.18}.letras.d{display:none}@media (min-width:760px){.letras.m{display:none}.letras.d{display:block}}
 .letras{-webkit-mask-image:url(../giz.png);mask-image:url(../giz.png);-webkit-mask-size:256px;mask-size:256px}.arco{width:190px;margin:4px auto 16px}.arco img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:95px 95px 12px 12px;box-shadow:0 14px 28px rgb(58 21 32/.2)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.flogo{display:block;width:220px;height:auto;margin:30px auto 6px}
 </style>
 </head>
 <body>
@@ -59,7 +60,7 @@ footer a{color:var(--mute)}
 
 <div class="bar"></div>
 <main>
-  <h1 style="margin:6px 0 4px"><img src="../logo-gabriel-falcao.png" alt="Gabriel Falcão" style="display:block;width:190px;height:auto;margin:0 auto"></h1>
+  <h1 class="vh">Gabriel Falcão</h1>
   <figure class="arco"><img src="../live-riso-vinho.jpg" alt="Gabriel Falcão rindo no palco com o violão" style="object-position:42% 40%"></figure>
   <p class="sub">seja no teu céu interior ✦</p>
 
@@ -84,7 +85,8 @@ footer a{color:var(--mute)}
 
   <ul class="site"><li><a class="l" href="../" data-goatcounter-click="links-site">Meu site<small>gabrielfalcaomusic.com</small></a></li></ul>
 
-  <footer>© Gabriel Falcão · <a href="https://www.instagram.com/gabrielfalcaomusic/" data-goatcounter-click="links-instagram">@gabrielfalcaomusic</a></footer>
+  <img class="flogo" src="../logo-gabriel-falcao.png" alt="Gabriel Falcão">
+  <footer>© 2026 · <a href="https://www.instagram.com/gabrielfalcaomusic/" data-goatcounter-click="links-instagram">@gabrielfalcaomusic</a></footer>
 </main>
 <svg class="waves" viewBox="-40 270 1520 525" preserveAspectRatio="none" aria-hidden="true">
   <path d="M-40 540C180 400 300 720 560 580S900 280 1180 400S1430 375 1500 370 L1500 800 L-60 800 Z" fill="#c9dccd" opacity=".85"/>
