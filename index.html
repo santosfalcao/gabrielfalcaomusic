@@ -4,277 +4,479 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gabriel Falcão — Press kit</title>
-<meta name="claude:search" content="Electronic press kit for a Brazilian singer-songwriter, made like a personal photo album. Soft pastel pages, a fan of polaroid photos under a thin spaced name, handwritten notes and arrows, show formats, rider and booking.">
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sue+Ellen+Francisco&family=Josefin+Sans:wght@200;300;400;500;600&family=Jost:wght@400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Josefin+Sans:wght@200;300;400;600&family=Caveat:wght@500;700&family=Sue+Ellen+Francisco&display=swap" rel="stylesheet">
 <style>
-/* VOICE: personal and handmade, like a letter from the artist, but every booking fact in its place
-   IDEA: the tour scrapbook: polaroids, handwritten notes and drawn arrows on lilac paper
-   PICTURE: a fan of five polaroids from the stage under the name
-   COLOUR and TYPE: rosa antigo paper (darker dusty rose + bordô), deep accent ink, pastel tape, white polaroids; Josefin Sans thin + Jost, Caveat for notes
-   LAYOUT: centred title with the polaroid fan, then pages that alternate photo and text, notes in the margins */
-:root{color-scheme:light;--bg:#e2c2cb;--page:#fbf1e1;--ink:#3a1520;--mute:#674650;--vi:#6e1f33;--n:#8a3a4f;--y:#c9dccd;--line:#e6ccd3;--sh:58 21 32}
+/* PRÉVIA v2 (branch visual-festival): papel de café queimado nos fundos claros, abertura curta em storytelling,
+   polaroid com fundo vinho, zigue-zague de ponta a ponta, letras andando em Shows, baixar só no hover. */
+:root{--night:#3a1520;--deep:#4a0f1f;--vi:#6e1f33;--n:#8a3a4f;--rose:#e2c2cb;--paper:#f4e6cc;--page:#fbf1e1;--sage:#c9dccd;--ink:#3a1520;--mute:#5e4038;--line:#dcc39c;--coffee:110 62 28}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
-a{color:var(--vi)}
-.band{padding:clamp(44px,6vw,96px) max(5vw,16px)}
-.wrap{max-width:1140px;margin:auto}
-h2{font:200 clamp(34px,4.6vw,48px)/1.05 "Josefin Sans",sans-serif;text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px}
-.note{font:500 clamp(22px,2.4vw,28px)/1.15 Caveat,cursive;color:var(--n);margin:0 0 26px}
-.hero{text-align:center;padding-top:clamp(40px,6vw,80px)}
-.hero h1{font:300 clamp(50px,10vw,128px)/1 "Josefin Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;margin:0;color:var(--vi)}
-.hero .tag{font:400 clamp(14px,1.6vw,18px) "Josefin Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase;margin:16px 0 0}
-.fan{position:relative;height:clamp(260px,36vw,430px);max-width:1000px;margin:clamp(28px,4vw,52px) auto 10px}
-.pol{position:absolute;bottom:0;width:clamp(130px,21vw,230px);background:#fdf6ea;padding:9px 9px 34px;box-shadow:0 16px 30px rgb(var(--sh) / .22);margin:0;transition:transform .4s}
-.pol img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
-.pol figcaption{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:500 19px Caveat,cursive;color:var(--n)}
-.pol:hover{transform:translateY(-12px) rotate(0)!important;z-index:9}
-.fan .pol:nth-child(1){left:2%;transform:rotate(-12deg);bottom:4%}
-.fan .pol:nth-child(2){left:20%;transform:rotate(-5deg);bottom:12%}
-.fan .pol:nth-child(3){left:50%;translate:-50% 0;transform:rotate(1deg);bottom:18%;z-index:3}
-.fan .pol:nth-child(4){right:20%;transform:rotate(6deg);bottom:12%}
-.fan .pol:nth-child(5){right:2%;transform:rotate(12deg);bottom:4%}
-.tape{position:absolute;top:-12px;left:50%;translate:-50% 0;width:70px;height:22px;background:color-mix(in srgb,var(--y) 85%,transparent);rotate:-4deg}
-.ctas{margin-top:26px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 26px;border-radius:99px;background:var(--vi);color:var(--page);font-weight:500;text-decoration:none;margin:4px}
-.btn.o{background:transparent;color:var(--vi);border:1.5px solid var(--vi)}
-.page{background:var(--page);border-radius:10px;padding:clamp(26px,4vw,54px);box-shadow:0 2px 0 var(--line)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
-.two p{margin:0 0 16px;max-width:60ch}
-.single{position:relative;max-width:420px;margin:auto}
-.single .pol{position:relative;width:100%;transform:rotate(-3deg)}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:8px}
-.facts div{border:1.5px dashed var(--line);border-radius:8px;padding:16px;text-align:center}
-.facts b{display:block;font:300 clamp(26px,3vw,34px)/1.1 "Josefin Sans",sans-serif;color:var(--vi)}
-.facts span{font-size:14px;color:var(--mute)}
-.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.vid{text-decoration:none;color:var(--ink);display:block}
-.vid .th{position:relative;background:#fdf6ea;padding:8px 8px 8px;box-shadow:0 10px 22px rgb(var(--sh) / .16)}
-.vid:nth-child(1) .th{rotate:-1.5deg}.vid:nth-child(3) .th{rotate:1.5deg}
-.vid img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
-.vid .th::after{content:"▶";position:absolute;left:50%;top:50%;translate:-50% -50%;width:54px;height:54px;border-radius:50%;background:var(--vi);color:var(--page);display:grid;place-items:center;font-size:18px;padding-left:4px}
-.vid b{display:block;margin-top:14px;font-weight:500}.vid small{color:var(--mute)}
-.arrow{display:block;width:120px;height:60px;margin:6px 0 0 auto;color:var(--vi)}
-.pa-h{font:300 22px/1.1 "Josefin Sans",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--vi);margin:34px 0 10px}
-.pa{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}
-.pa li{padding:10px 0 10px 22px;border-bottom:1px solid var(--line);position:relative}
-.pa li::before{content:"✦";position:absolute;left:0;top:10px;color:var(--n);font-size:13px}
-.pa b{display:block;font-weight:500}.pa span{display:block;font-size:14px;color:var(--mute)}
-@media(max-width:700px){.pa{grid-template-columns:1fr}}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.card{background:var(--bg);border-radius:8px;padding:24px;position:relative}
-.card h3{font:300 21px/1.2 "Josefin Sans",sans-serif;text-transform:uppercase;letter-spacing:.05em;margin:0 0 10px;color:var(--vi)}
-.card p{margin:0 0 8px;font-size:16px}.card small{font:500 20px Caveat,cursive;color:var(--n)}
-.listen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px}
-.listen a{background:var(--page);border:1.5px solid var(--line);border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);min-height:48px}
-.listen a:hover{border-color:var(--vi)}
-.listen b{display:block;color:var(--vi);font-weight:500}.listen span{font-size:14px;color:var(--mute)}
-.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.links a{min-height:48px;display:inline-flex;align-items:center;padding:0 22px;border:1.5px solid var(--vi);border-radius:99px;text-decoration:none}
-.links a:hover{background:var(--vi);color:var(--page)}
-table{width:100%;border-collapse:collapse}th{font-weight:500;color:var(--mute);text-align:left}th,td{padding:11px 8px 11px 0;border-bottom:1px solid var(--line);text-align:left}
-ul.clean{list-style:none;padding:0;margin:14px 0 0}ul.clean li{padding:8px 0;border-bottom:1px solid var(--line)}
-.blank{color:var(--mute);font-style:italic}
-.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.contact a:first-child{grid-column:1/-1}
-.contact div,.contact a{background:var(--bg);border-radius:8px;padding:18px;text-decoration:none;color:var(--ink)}
-.contact a,.contact div{overflow-wrap:break-word}
-.contact b{display:block;color:var(--vi);font-weight:500;margin-bottom:4px}
-.sign{font:700 clamp(30px,3.4vw,40px) Caveat,cursive;color:var(--n);margin:26px 0 0;text-align:right}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--ink);font:300 20px/1.7 "Josefin Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:auto}
+.pad{padding:clamp(60px,8vw,110px) max(5vw,20px)}
+.kick{font:600 13px "Josefin Sans",sans-serif;letter-spacing:.34em;text-transform:uppercase;margin:0 0 10px}
+h1,h2,h3{font-family:"Amatic SC",cursive;font-weight:700;margin:0;line-height:.92}
+h2{font-size:clamp(54px,6.4vw,88px);color:var(--vi)}
+.note{font:500 clamp(24px,2.4vw,30px)/1.15 Caveat,cursive;color:var(--n);margin:8px 0 28px}
 :focus-visible{outline:2px solid var(--vi);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--page)}
 
-/* margins: scrapbook notes in the side gutters, wide screens only */
-body{position:relative}
-.margins{display:none}
-@media(min-width:1400px){
-.margins{display:block;position:absolute;inset:0;pointer-events:none;z-index:0;color:#4a0f1f}
-.mg{position:absolute;width:165px;font:700 25px/1.1 Caveat,cursive}
-.mg.l{left:clamp(12px,calc((100vw - 1140px)/2 - 190px),90px)}
-.mg.r{right:clamp(12px,calc((100vw - 1140px)/2 - 190px),90px);text-align:right}
-.mg small{display:block;font:600 11px/1.4 "Josefin Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-top:6px;opacity:.75}
-.mg svg{display:block;width:84px;height:55px;margin:8px 0 0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.mg.r svg{margin-left:auto}
-.mg .star{font-size:26px;line-height:1}
-.mg .tp{display:block;width:64px;height:18px;background:color-mix(in srgb,#6e1f33 22%,transparent);margin:0 0 10px}
-.band,.hero{position:relative;z-index:1}
-}
-@media(max-width:900px){.two{grid-template-columns:1fr}.cards,.vids{grid-template-columns:1fr}.contact,.facts,.listen{grid-template-columns:1fr 1fr}.fan .pol:nth-child(1),.fan .pol:nth-child(5){display:none}.fan .pol:nth-child(2){left:4%}.fan .pol:nth-child(4){right:4%}}
-@media(max-width:600px){.contact{grid-template-columns:1fr}.fan{height:300px}.pol{width:150px}.st thead{display:none}.st tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.st td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.st td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
-@media(prefers-reduced-motion:no-preference){.fan .pol{animation:drop .9s cubic-bezier(.2,.8,.2,1) both}.fan .pol:nth-child(2){animation-delay:.1s}.fan .pol:nth-child(3){animation-delay:.2s}.fan .pol:nth-child(4){animation-delay:.3s}.fan .pol:nth-child(5){animation-delay:.4s}@keyframes drop{from{margin-bottom:40px}}}
-.letras{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;font-family:'Sue Ellen Francisco',cursive;font-weight:400;letter-spacing:0;text-transform:uppercase;opacity:.4}.letras.d{display:none}@media (min-width:760px){.letras.m{display:none}.letras.d{display:block}}
-body>*:not(.letras){position:relative;z-index:1}
-.letras{-webkit-mask-image:url(giz.png);mask-image:url(giz.png);-webkit-mask-size:256px;mask-size:256px}.redes{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;margin-top:26px}
-.redes a{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--vi);text-decoration:none}
-.redes .o{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--page);box-shadow:0 2px 0 var(--line);transition:transform .15s}
-.redes a:hover .o,.redes a:focus-visible .o{transform:translateY(-2px)}
-.redes svg{width:26px;height:26px}
-.redes b{font-weight:500;font-size:14px}
-@media(max-width:600px){.redes{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;column-gap:26px;row-gap:14px}}
-.sub-h{font:300 22px/1.1 "Josefin Sans",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--vi);margin:46px 0 4px}
-.sub-h+.note{margin-bottom:18px}
-.player{background:var(--page);border-radius:10px;padding:12px;box-shadow:0 2px 0 var(--line)}
+/* papel antigo manchado de café */
+.paper{position:relative;background-color:var(--paper);background-image:linear-gradient(rgb(244 230 204 / .62),rgb(244 230 204 / .62)),url(papel-envelhecido.jpg);background-size:auto,1024px 1024px;background-repeat:repeat}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--night);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;padding:12px max(4vw,20px);color:var(--page)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:46px;height:46px}
+.logo b{font:700 32px/1 "Amatic SC",cursive;letter-spacing:.06em}
+.logo small{display:block;font:400 10px/1.5 "Josefin Sans",sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--rose)}
+.top nav{display:flex;flex-wrap:wrap;gap:0 24px;font:400 14px "Josefin Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.top nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.top nav a:hover{color:var(--rose)}
+.top nav .pill{padding:0 18px;border:1.5px solid var(--page);border-radius:99px}
+
+.lang{font:700 22px/1 Caveat,cursive;color:var(--page);background:none;cursor:pointer;min-height:44px;padding:4px 14px;margin-left:6px;border:2px solid var(--page);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;rotate:-2deg;display:inline-flex;gap:6px;align-items:center;transition:rotate .2s}
+.lang:hover{rotate:2deg}
+.lang i{font-style:normal;opacity:.6}
+.lang span{opacity:.55;position:relative}
+.lang span.on{opacity:1}
+.lang span.on::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-3px;height:5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 6'%3E%3Cpath d='M1 4c6-3 12 1 19-1s13-2 19 0' fill='none' stroke='%23e2c2cb' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.rf{margin-top:34px}.rf h3{font:400 clamp(28px,3vw,36px) 'Amatic SC',cursive;font-weight:700;color:var(--rose);margin:0 0 6px}.rf p{margin:6px 0 0}
+.sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.hero,#hello{position:relative}.hero>.in,#hello>.wrap{position:relative;z-index:1}
+/* papel envelhecido: bordas laterais queimadas, irregulares */
+.paper::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 7% 22% at 0% 18%,rgb(var(--coffee) / .22),transparent 75%),
+    radial-gradient(ellipse 5% 16% at 0% 55%,rgb(var(--coffee) / .18),transparent 75%),
+    radial-gradient(ellipse 8% 20% at 0% 88%,rgb(var(--coffee) / .2),transparent 75%),
+    radial-gradient(ellipse 6% 20% at 100% 30%,rgb(var(--coffee) / .2),transparent 75%),
+    radial-gradient(ellipse 8% 18% at 100% 70%,rgb(var(--coffee) / .22),transparent 75%),
+    linear-gradient(90deg,rgb(var(--coffee) / .2),rgb(var(--coffee) / .07) 3%,transparent 9%,transparent 91%,rgb(var(--coffee) / .07) 97%,rgb(var(--coffee) / .2));
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.2 -.5'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.2 -.5'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+#shows>.wrap{position:relative;z-index:2}
+.paper::before{opacity:.45}
+/* abertura curta: chama para a história */
+.hero .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;column-gap:clamp(30px,5vw,70px);row-gap:clamp(18px,2vw,30px);padding:clamp(40px,5vw,70px) max(5vw,20px) clamp(10px,1.5vw,24px)}
+.hero .txt{min-width:0}
+.hero .kick{color:var(--vi);text-align:center;line-height:1.6}
+.hero .kick .city{display:block;margin-top:2px;letter-spacing:.5em}
+.hero h1{font-size:clamp(60px,7.4vw,128px);white-space:nowrap;color:var(--night)}
+.hero .motto{font:700 clamp(28px,3vw,40px)/1.1 Caveat,cursive;color:var(--n);margin:10px 0 0}
+.hero .tag{font:300 clamp(21px,2.1vw,25px)/1.55 "Josefin Sans",sans-serif;max-width:40ch;margin:18px 0 26px}
+.cta{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.cta .streams{justify-content:center}
+.big{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:60px;padding:0 32px;border-radius:99px;background:var(--vi);color:var(--page);text-decoration:none;font:600 17px "Josefin Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:transparent;color:var(--vi);border:2px solid var(--vi)}
+.btn svg{width:20px;height:20px}
+.streams{display:flex;flex-wrap:wrap;gap:10px}
+.streams a{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 10px;border-radius:99px;background:var(--page);color:var(--vi);text-decoration:none;font:600 16px "Josefin Sans",sans-serif;letter-spacing:.04em;box-shadow:0 2px 0 var(--line);transition:transform .15s}
+.streams a:hover{transform:translateY(-2px)}
+.streams .ic{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--vi);color:var(--page)}
+.streams svg{width:21px;height:21px}
+.pol{position:relative;justify-self:center;width:100%;max-width:430px;background:#fbf4e6;padding:14px 14px 60px;box-shadow:0 22px 44px rgb(58 21 32 / .3);rotate:3deg;margin:0}
+.pol img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:52% 40%}
+.pol figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:700 30px Caveat,cursive;color:var(--n)}
+.pol .tape{position:absolute;top:-14px;left:50%;translate:-50% 0;width:110px;height:30px;background:rgb(201 220 205 / .85);rotate:-4deg}
+.down{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font:700 28px Caveat,cursive;color:var(--n);text-decoration:none}
+@media(prefers-reduced-motion:no-preference){.down span{display:inline-block;animation:bob 1.4s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(5px)}}}
+
+.waves{display:block;position:relative;z-index:1;width:100%;height:clamp(200px,26vw,400px);margin:calc(-1 * clamp(30px,5vw,90px)) 0 calc(-1 * clamp(40px,5vw,80px))}
+#hello{border-top:0}
+/* zigue-zague: sempre 100% da largura, sem folga */
+.edge.tex{background-color:var(--night);background-image:linear-gradient(rgb(58 21 32 / .55),rgb(58 21 32 / .55)),url(papel-envelhecido.jpg);background-size:auto,1024px 1024px;background-blend-mode:normal,soft-light;background-attachment:fixed;top:-1px;height:41px}
+#hello>.edge{z-index:2}
+.edge{position:absolute;left:0;width:100%;height:40px;z-index:2;display:block}.edge.et{top:0}.edge.eb{bottom:0}
+
+.torn{display:block;width:100%;height:40px;margin:-1px 0}
+
+/* hello */
+.two{display:flex;flex-wrap:wrap;gap:clamp(36px,6vw,72px);align-items:center}
+.two>*{flex:1 1 400px}
+.arch{position:relative}
+.arch img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:260px 260px 14px 14px}
+.arch .tape{position:absolute;left:-12px;top:40px;rotate:-6deg;width:96px;height:26px;background:var(--sage)}
+.two p{max-width:54ch;margin:0 0 16px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px}
+.facts div{border:1.5px dashed var(--n);border-radius:12px;padding:16px 10px;text-align:center;background:rgb(251 241 225 / .45)}
+.facts b{display:block;font:700 44px/1 "Amatic SC",cursive;color:var(--vi)}
+.facts span{font-size:16px;color:var(--mute)}
+
+/* faixa de letras */
+.lyr{background:#d6b48a;padding:46px 0;overflow:hidden}
+.lyr p{margin:0;white-space:nowrap;font:400 clamp(40px,5vw,70px)/1.1 "Sue Ellen Francisco",cursive;text-transform:uppercase;color:var(--vi)}
+.lyr p+p{color:var(--n);margin-left:-900px;opacity:.75}
+@media(prefers-reduced-motion:no-preference){.lyr p{animation:slide 40s linear infinite alternate}.lyr p+p{animation-direction:alternate-reverse}@keyframes slide{to{transform:translateX(-18%)}}}
+
+/* escuro */
+.dark{position:relative;background:var(--night);color:var(--page)}
+#watch{background-color:var(--night);background-image:linear-gradient(rgb(58 21 32 / .55),rgb(58 21 32 / .55)),url(papel-envelhecido.jpg);background-size:auto,1024px 1024px;background-blend-mode:normal,soft-light;background-attachment:fixed}
+.dark h2{color:var(--page)}
+.dark .note{color:var(--rose)}
+.dark .kick{color:var(--rose);text-align:center}
+.stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.center{text-align:center}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.vid{text-decoration:none;color:var(--page)}
+.vid .th{position:relative;aspect-ratio:3/4;border-radius:200px 200px 16px 16px;overflow:hidden;border:2px solid var(--n)}
+.vid img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.vid:hover img{transform:scale(1.04)}
+.vid .th::after{content:"▶";position:absolute;left:50%;top:55%;translate:-50% -50%;width:60px;height:60px;border-radius:50%;background:var(--page);color:var(--vi);display:grid;place-items:center;font-size:18px;padding-left:4px}
+.vid b{display:block;margin-top:16px;font:700 36px/1 "Amatic SC",cursive;text-align:center}
+.vid small{display:block;text-align:center;color:var(--rose);font-size:17px}
+.orn{display:flex;align-items:center;gap:16px;max-width:700px;margin:64px auto 0}.orn span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--n),transparent)}.orn svg{width:34px;height:34px;opacity:.8}
+.player{margin-top:44px;background:var(--deep);border-radius:16px;padding:12px}
 .player iframe{display:block;width:100%;height:352px;border:0;border-radius:12px}
-.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;max-width:720px;margin:auto}
-.reel{text-decoration:none;color:var(--ink)}
-.reel .pol{position:relative;width:100%}
-.reel img{aspect-ratio:9/16}
-.reel:nth-child(1) .pol{rotate:-2deg}.reel:nth-child(3) .pol{rotate:2deg}
-.reel .pol::after{content:"▶";position:absolute;left:50%;top:44%;translate:-50% -50%;width:50px;height:50px;border-radius:50%;background:var(--vi);color:var(--page);display:grid;place-items:center;font-size:16px;padding-left:4px}
-.views{display:block;text-align:center;margin-top:10px;font-size:14px;color:var(--mute)}
-.mock{display:inline-block;font:600 11px "Josefin Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;background:var(--y);color:var(--ink);padding:3px 8px;border-radius:4px;margin-left:8px;vertical-align:middle}
-.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
-.gal .pol{position:relative;width:100%}
-@media(max-width:600px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.gal .pol{padding:6px 6px 28px}.gal .pol figcaption{font-size:16px}
-.redes.l4{grid-template-columns:repeat(4,auto);column-gap:12px}}
-.gal .pol:nth-child(3n+1){rotate:-1.5deg}.gal .pol:nth-child(3n+2){rotate:1deg}.gal .pol:nth-child(3n){rotate:-.5deg}
-@media(max-width:900px){.reels{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
-.gal .dl{position:absolute;right:16px;top:16px;width:40px;height:40px;border-radius:50%;background:var(--page);color:var(--vi);display:grid;place-items:center;box-shadow:0 4px 12px rgb(var(--sh) / .25);transition:transform .15s}
-.gal .dl:hover,.gal .dl:focus-visible{transform:translateY(-2px)}
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:820px;margin:0 auto}
+.reel{text-decoration:none;color:var(--page);text-align:center}
+.reel img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;border:2px solid var(--n);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.reel:hover img,.reel:focus-visible img{transform:translateY(-10px) scale(1.04) rotate(-1deg);box-shadow:0 22px 44px rgb(0 0 0 / .5)}
+.reel:nth-child(even):hover img{transform:translateY(-10px) scale(1.04) rotate(1deg)}
+.reel b{display:block;margin-top:12px;font:700 32px/1 "Amatic SC",cursive}
+.reel span{font-size:16px;color:var(--rose)}
+.h3{font:700 clamp(40px,4.5vw,58px)/1 "Amatic SC",cursive;margin:44px 0 4px}
+
+/* galeria: baixar só aparece no hover */
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gal figure{margin:0;position:relative;border-radius:14px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .6s}
+.gal figcaption{position:absolute;left:12px;bottom:10px;font:700 22px Caveat,cursive;color:var(--page);text-shadow:0 1px 8px rgb(0 0 0 / .5)}
+.gal .dl{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;background:var(--page);color:var(--vi);display:grid;place-items:center;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s}
 .gal .dl svg{width:20px;height:20px}
-@media(hover:hover){.gal .dl{opacity:0;transition:opacity .2s,transform .15s}.gal .pol:hover .dl,.gal .dl:focus-visible{opacity:1}}
-@media(hover:none){.gal .dl{display:none}}
-@media(max-width:600px){.gal .dl{right:11px;top:11px;width:34px;height:34px}.gal .dl svg{width:17px;height:17px}}
-.foot{text-align:center;padding:34px max(5vw,16px) 40px;color:var(--ink);font-size:14px;background:color-mix(in srgb,var(--page) 82%,transparent)}
-.foot .fn{font:300 15px "Josefin Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--vi);margin:0 0 8px}
+.gal figure:hover,.gal figure:focus-within{transform:scale(1.03) rotate(-.8deg);box-shadow:0 18px 40px rgb(0 0 0 / .45);z-index:2}
+.gal figure:nth-child(even):hover,.gal figure:nth-child(even):focus-within{transform:scale(1.03) rotate(.8deg)}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figure:hover .dl,.gal .dl:focus-visible{opacity:1;transform:none}
+@media(hover:none){.gal .dl{opacity:.9;transform:none}}
+
+/* shows: o fundo de letras do site (letras.js), visto só nesta seção */
+/* letras só aparecem em Shows: as outras seções ficam por cima delas */
+main>section:not(#shows),main>.lyr,main>.waves,.foot{position:relative;z-index:3}
+.letras{z-index:1}
+.shows .wrap{z-index:2}
+main>.hero{z-index:4}
+.letras{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;font-family:'Sue Ellen Francisco',cursive;text-transform:uppercase;opacity:.16}
+.shows .wrap{position:relative}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:rgb(236 211 216 / .88);border-radius:120px 120px 16px 16px;padding:54px 28px 28px;text-align:center}
+.card h3{font-size:38px;color:var(--vi);margin-bottom:10px}
+.card p{margin:0 0 10px;font-size:18px}
+.card small{font:700 22px Caveat,cursive;color:var(--n)}
+.extra{margin:22px 0 0;color:var(--mute)}
+.extra b{color:var(--vi);font-weight:600}
+.pa{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+.pa li{padding:12px 0 12px 26px;border-bottom:1px solid var(--line);position:relative}
+.pa li::before{content:"✦";position:absolute;left:0;top:12px;color:var(--n)}
+.pa b{display:block;font-weight:600}.pa span{display:block;font-size:17px;color:var(--mute)}
+
+/* rider + booking */
+table{width:100%;border-collapse:collapse;font-size:18px}
+th{font-weight:600;text-align:left;color:var(--rose)}
+th,td{padding:11px 8px 11px 0;border-bottom:1px solid var(--n)}
+ul.clean{list-style:none;padding:0;margin:16px 0 0;font-size:18px}ul.clean li{padding:9px 0;border-bottom:1px solid var(--n)}
+.pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 10px}
+.pk a{background:var(--deep);border:1.5px solid var(--n);border-radius:14px;padding:20px;text-decoration:none;color:var(--page)}
+.pk a:hover{border-color:var(--page)}
+.pk b{display:block;font:700 clamp(30px,3vw,38px)/1 'Amatic SC',cursive;color:var(--rose);margin-bottom:8px}
+#rider{margin-top:60px}.rt{font:700 clamp(44px,5vw,64px)/1 'Amatic SC',cursive;margin:0}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;align-items:start}.rgrid .rf{margin-top:0}
+#bk{padding-top:0}
+@media(max-width:900px){.pk{grid-template-columns:repeat(2,minmax(0,1fr))}.rgrid{grid-template-columns:1fr;gap:10px}.rgrid .rf{margin-top:24px}}
+.torn .rim{fill:#e3cba4}.torn.et .rim{filter:drop-shadow(0 -1.5px 1.5px rgb(0 0 0 / .45))}.torn.eb .rim{filter:drop-shadow(0 1.5px 1.5px rgb(0 0 0 / .45))}#shows .torn.et .rim{filter:none}#shows{margin-top:-40px;z-index:4;clip-path:polygon(0% 22.4px,0.00% 22.4px,0.41% 24.9px,0.88% 22.6px,1.16% 20.5px,1.63% 22.3px,1.93% 20.1px,2.25% 22.2px,2.83% 23.2px,3.17% 23.6px,3.47% 21.7px,3.93% 19.5px,4.31% 21.8px,4.69% 20.0px,4.99% 20.4px,5.40% 21.2px,5.82% 22.0px,6.31% 20.4px,6.65% 21.4px,7.00% 23.2px,7.38% 19.6px,7.81% 20.7px,8.26% 20.8px,8.69% 18.7px,9.04% 20.7px,9.46% 19.2px,9.81% 23.3px,10.19% 19.7px,10.63% 22.4px,10.85% 21.3px,11.24% 19.9px,11.78% 20.9px,12.20% 21.0px,12.50% 21.2px,12.90% 22.6px,13.31% 23.0px,13.61% 20.8px,14.11% 19.2px,14.52% 17.8px,14.78% 19.0px,15.27% 18.1px,15.72% 17.3px,16.08% 21.1px,16.42% 20.1px,16.86% 21.2px,17.11% 20.9px,17.55% 20.4px,17.97% 20.9px,18.34% 21.4px,18.66% 20.6px,19.17% 20.1px,19.60% 19.3px,19.99% 21.2px,20.24% 19.5px,20.72% 21.4px,21.12% 20.6px,21.49% 21.7px,21.88% 21.4px,22.28% 23.2px,22.72% 22.6px,23.00% 21.2px,23.51% 22.4px,23.92% 23.8px,24.14% 21.9px,24.58% 21.4px,25.00% 23.9px,25.44% 20.2px,25.73% 20.8px,26.25% 21.0px,26.49% 22.2px,26.90% 20.7px,27.36% 23.3px,27.79% 23.0px,28.06% 22.9px,28.54% 22.6px,28.90% 19.6px,29.39% 22.0px,29.74% 23.1px,30.14% 21.7px,30.38% 21.3px,30.85% 23.1px,31.23% 23.5px,31.62% 22.4px,31.97% 23.7px,32.51% 20.4px,32.89% 22.7px,33.24% 22.7px,33.64% 24.7px,34.01% 24.1px,34.47% 24.5px,34.85% 21.2px,35.11% 24.6px,35.55% 23.7px,35.97% 23.6px,36.35% 25.4px,36.70% 23.8px,37.13% 23.9px,37.47% 23.4px,37.79% 24.4px,38.24% 21.9px,38.67% 24.7px,39.15% 25.6px,39.49% 26.4px,39.80% 24.5px,40.26% 24.4px,40.73% 25.6px,41.10% 24.0px,41.32% 25.6px,41.84% 25.0px,42.28% 26.1px,42.62% 26.6px,43.07% 23.8px,43.41% 24.8px,43.80% 24.2px,44.15% 26.1px,44.60% 22.4px,44.90% 23.4px,45.38% 25.4px,45.61% 24.7px,46.01% 26.2px,46.56% 26.7px,46.79% 27.1px,47.23% 27.7px,47.71% 27.2px,48.10% 27.2px,48.51% 28.8px,48.91% 28.4px,49.17% 25.6px,49.67% 27.2px,50.05% 28.8px,50.46% 25.7px,50.81% 26.1px,51.17% 26.6px,51.65% 27.9px,51.94% 24.4px,52.42% 26.8px,52.67% 23.3px,53.20% 26.9px,53.44% 27.7px,53.92% 26.8px,54.36% 23.8px,54.69% 22.8px,55.10% 25.5px,55.53% 23.9px,55.80% 25.0px,56.15% 25.4px,56.74% 26.7px,56.97% 26.7px,57.37% 24.1px,57.84% 24.1px,58.14% 22.4px,58.53% 23.5px,59.07% 22.8px,59.38% 24.6px,59.81% 24.2px,60.13% 26.3px,60.45% 25.7px,60.90% 26.3px,61.35% 24.4px,61.79% 23.0px,62.17% 24.9px,62.42% 23.5px,62.81% 24.4px,63.21% 22.4px,63.74% 25.9px,64.06% 24.7px,64.52% 22.5px,64.75% 25.2px,65.13% 25.5px,65.65% 24.9px,65.91% 25.6px,66.37% 23.9px,66.70% 25.0px,67.28% 24.1px,67.61% 25.2px,68.04% 26.9px,68.35% 23.9px,68.81% 26.8px,69.18% 24.6px,69.63% 26.2px,69.88% 25.3px,70.26% 24.9px,70.78% 23.8px,71.17% 26.3px,71.50% 27.6px,71.96% 23.8px,72.18% 26.3px,72.60% 26.2px,72.97% 23.3px,73.45% 23.9px,73.78% 26.3px,74.13% 26.3px,74.69% 24.1px,75.06% 24.2px,75.44% 24.9px,75.83% 27.5px,76.12% 23.1px,76.53% 26.3px,77.01% 24.2px,77.43% 25.3px,77.83% 26.0px,78.06% 26.5px,78.42% 23.3px,78.92% 24.0px,79.24% 25.0px,79.68% 26.5px,80.10% 23.3px,80.51% 22.5px,80.92% 23.9px,81.31% 23.5px,81.65% 21.7px,82.02% 23.8px,82.51% 23.3px,82.78% 23.5px,83.28% 24.7px,83.63% 21.2px,84.06% 21.4px,84.39% 23.7px,84.85% 22.1px,85.10% 22.2px,85.45% 23.8px,85.99% 22.2px,86.27% 23.3px,86.65% 22.6px,87.08% 21.9px,87.54% 21.4px,87.85% 21.9px,88.37% 20.7px,88.63% 22.8px,89.02% 23.0px,89.52% 22.0px,89.89% 22.0px,90.25% 21.9px,90.65% 19.5px,91.04% 22.7px,91.47% 21.2px,91.78% 24.3px,92.12% 19.8px,92.50% 21.6px,92.88% 21.5px,93.27% 21.3px,93.78% 21.9px,94.12% 24.6px,94.58% 22.3px,95.01% 22.4px,95.38% 21.0px,95.68% 22.2px,96.15% 24.4px,96.41% 23.3px,96.84% 20.9px,97.19% 23.5px,97.58% 20.9px,97.94% 22.6px,98.47% 20.3px,98.92% 23.9px,99.27% 21.8px,99.65% 21.1px,100.00% 21.9px,100% 21.9px,100% 100%,0% 100%)}
+.bk .contact{max-width:620px;grid-template-columns:1fr}.bk .sign{text-align:left}
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.contact a{background:var(--deep);border:1.5px solid var(--n);border-radius:14px;padding:18px;text-decoration:none;overflow-wrap:break-word}
+.contact a:first-child{grid-column:1/-1}
+.contact a:hover{border-color:var(--page)}
+.contact b{display:block;color:var(--rose);font-weight:600;margin-bottom:4px;letter-spacing:.06em}
+.sign{font:700 clamp(32px,3.4vw,42px) Caveat,cursive;color:var(--rose);margin:26px 0 0;text-align:right}
+.credit{list-style:none;padding:0;margin:14px 0 0;font-size:16px;color:var(--rose);opacity:.85}.credit li{position:relative;padding:3px 0 3px 16px}.credit li::before{content:"";position:absolute;left:2px;top:.75em;width:6px;height:6px;border-radius:50%;background:var(--rose)}
+.foot{background:var(--night);color:var(--rose);text-align:center;padding:10px 20px 40px;font-size:14px;letter-spacing:.14em}
+.foot .fn{font:700 44px "Amatic SC",cursive;color:var(--page);letter-spacing:.06em;margin:0}
 .foot p{margin:4px 0}
-.foot a{color:var(--vi)}
+.foot .rule{display:flex;align-items:center;gap:14px;max-width:900px;margin:0 auto 26px}
+.foot .rule span{flex:1;height:1px;background:var(--n)}
+.foot .rule svg{width:30px;height:30px}
+
+.plt{font:700 30px/1 'Amatic SC',cursive;color:var(--rose);margin:0 0 8px;text-align:center}.plot{width:100%;height:auto;display:block}.rt.pt{margin-top:70px;font-size:clamp(36px,4vw,52px)}.plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;width:min(1600px,94vw);position:relative;left:50%;translate:-50% 0;margin-top:18px}.plots figure{margin:0}@media(max-width:900px){.plots{grid-template-columns:1fr}}
+/* centralizado (pedido 17/12) */
+#hello h2,#hello h2+.note{text-align:center}
+#shows .wrap,#presskit .wrap,#bk .wrap{text-align:center}
+#shows .cards{grid-template-columns:repeat(2,minmax(0,380px));justify-content:center}
+#shows .h3{text-align:center}
+.pa{column-gap:18px!important;max-width:980px;margin-inline:auto!important}.pa li{padding:12px 14px;text-align:center;border:1.5px dashed var(--n);border-radius:12px;margin:0 0 14px;background:rgb(251 241 225 / .88)}.pa li::before{position:static;display:block;margin-bottom:2px}
+.pk a,.rgrid .rf{text-align:center}.rgrid table{margin-inline:auto}.rgrid ul{display:inline-block;text-align:left}
+.bk .contact{margin-inline:auto}.bk .sign{text-align:center}.bk .credit{display:inline-block;text-align:left}
+@media(max-width:900px){.vids,.cards{grid-template-columns:1fr}.vids{max-width:420px;margin:auto}.facts{grid-template-columns:1fr 1fr}.pa{grid-template-columns:1fr}.top nav{gap:0 16px;font-size:12px}}
+/* abertura responsiva: ocupa exatamente a primeira tela; tudo escala pela altura da tela e as ondas encaixam no fundo */
+@media(min-width:561px){
+.hero{height:calc(100svh - var(--toph,79px));min-height:540px;display:flex;flex-direction:column}
+.hero .in{flex:1 1 auto;min-height:0;align-content:center;row-gap:2.2vh;padding-top:2vh;padding-bottom:0}
+.hero h1{font-size:min(7.4vw,11.5vh,128px)}
+.hero .kick{font-size:min(14px,1.9vh)}
+.hero .motto{font-size:min(40px,4.2vh);margin-top:.4vh}
+.hero .tag{font-size:min(22px,2.5vh);margin:1.6vh 0 1.2vh}
+.hero .down{font-size:min(28px,3.3vh);margin-top:.6vh}
+.pol{max-width:none;width:auto;padding:min(14px,1.4vh) min(14px,1.4vh) min(60px,6vh)}
+.pol figcaption{font-size:min(30px,3.4vh);bottom:1.2vh}
+.pol img{height:min(40vh,540px);width:auto;max-width:100%}
+.cta{gap:.8vh}
+.cta .big .btn{min-height:min(60px,6.4vh)}
+.cta .streams a{min-height:min(56px,5.8vh)}
+.cta .streams .ic{width:min(38px,4.2vh);height:min(38px,4.2vh)}
+.cta .streams{gap:min(10px,1vh) min(10px,.7vw)}
+.cta .streams a{font-size:max(13px,min(16px,2.3vh,1.15vw));padding-right:max(12px,min(20px,1.3vw))}
+.hero .waves{flex:none;height:min(26vw,24vh);margin:-3vh 0 -1px}
+}
+@media(max-width:560px){.hero .in{grid-template-columns:1fr}.pol{max-width:340px}}
+@media(max-width:600px){.gal,.reels{grid-template-columns:repeat(2,minmax(0,1fr))}.contact{grid-template-columns:1fr}.player iframe{height:380px}.top nav .hide{display:none}.btn{min-height:54px;padding:0 22px;font-size:15px}}
 </style>
 </head>
 <body>
-<svg class="letras" aria-hidden="true"><g id="letras-g"></g></svg><script src="letras.js?v=6" defer></script>
 
-<div class="margins" aria-hidden="true">
-  <div class="mg l" style="top:520px;rotate:-5deg"><span class="tp"></span>verá o céu interior<small>Mensageiro</small><svg viewBox="0 0 70 46"><path d="M6 6c18 4 34 14 44 32"/><path d="M41 33l9 6 2-11"/></svg></div>
-  <div class="mg r" style="top:760px;rotate:4deg"><span class="star">✦</span> fecha os olhos para ver<small>Coragem</small><svg viewBox="0 0 70 46"><path d="M64 6C46 9 28 18 18 36"/><path d="M28 34l-10 4-1-11"/></svg></div>
-  <div class="mg l" style="top:1260px;rotate:3deg">a tua voz me faz dançar<small>A tua voz</small><svg viewBox="0 0 70 46"><path d="M4 30c10-22 26-22 22-6s-12 10-6-4 26-16 44-4"/><path d="M56 10l8 6-10 4"/></svg></div>
-  <div class="mg r" style="top:1620px;rotate:-4deg"><span class="tp" style="margin-left:auto"></span>viro a correnteza sem nem precisar nadar<small>Recriar</small></div>
-  <div class="mg l" style="top:2080px;rotate:-3deg">te chamei pra dançar, você veio<small>Ágape</small><svg viewBox="0 0 70 46"><path d="M6 6c18 4 34 14 44 32"/><path d="M41 33l9 6 2-11"/></svg></div>
-  <div class="mg r" style="top:2520px;rotate:5deg"><span class="star">✦</span> corre o vento, corre a dor<small>Corta Vento</small><svg viewBox="0 0 70 46"><path d="M64 6C46 9 28 18 18 36"/><path d="M28 34l-10 4-1-11"/></svg></div>
-</div>
-<header class="band hero">
-  <h1>Gabriel Falcão</h1>
-  <p class="tag">Brazilian roots singer-songwriter</p>
-  <div class="fan">
-    <figure class="pol"><img src="pb.jpg" alt="Black-and-white, playing guitar"><figcaption>quiet rooms</figcaption></figure>
-    <figure class="pol"><img src="natureza.jpg" alt="Smiling at the mic, green shirt, forest behind" style="object-position:62% 30%"><figcaption>groove</figcaption></figure>
-    <figure class="pol"><span class="tape"></span><img src="live-riso.jpg" alt="Laughing on stage with guitar" style="object-position:40% 50%"><figcaption>inner sky</figcaption></figure>
-    <figure class="pol"><img src="ceu-interior-0602.jpg" alt="Singing with eyes closed, nylon guitar, Céu Interior show at BOTA, Lisbon" style="object-position:42% 30%"><figcaption>from the heart</figcaption></figure>
-    <figure class="pol"><img src="good-company.jpg" alt="Smiling at the mic with guitar, Good Company, Lisbon" style="object-position:50% 30%"><figcaption>good company</figcaption></figure>
-  </div>
-  <div class="ctas"><a target="_blank" rel="noopener" class="btn" href="https://www.youtube.com/watch?v=lCI3Y_tTMHk" data-goatcounter-click="epk-watch-live">▶ Watch live</a><a class="btn o" href="#booking" data-goatcounter-click="epk-book-a-show">Book a show</a></div>
-  <nav class="redes" aria-label="Listen and follow"><a target="_blank" rel="noopener" href="https://open.spotify.com/artist/5NsGzDu4CmYGCzJfWEt3hy" data-goatcounter-click="epk-spotify"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M6.5 9.3c3.8-1.1 7.8-.8 11 1M7.2 12.6c3.1-.8 6.3-.5 8.9.9M7.9 15.6c2.4-.6 4.7-.4 6.7.7" fill="none" stroke="var(--page)" stroke-width="1.7" stroke-linecap="round"/></svg></span><b>Spotify</b></a><a target="_blank" rel="noopener" href="https://music.apple.com/artist/gabriel-falc%C3%A3o/1829832109" data-goatcounter-click="epk-apple"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="currentColor"/><path d="M15.8 6.2v8.3a2.1 2.1 0 1 1-1.4-2V8.6l-5 1.1v6.4a2.1 2.1 0 1 1-1.4-2V7.6z" fill="var(--page)"/></svg></span><b>Apple Music</b></a><a target="_blank" rel="noopener" href="https://www.deezer.com/album/856899832" data-goatcounter-click="epk-deezer"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="2" y="16" width="4" height="3" rx=".6"/><rect x="7" y="13" width="4" height="6" rx=".6"/><rect x="12" y="9" width="4" height="10" rx=".6"/><rect x="17" y="5" width="4" height="14" rx=".6"/></g></svg></span><b>Deezer</b></a><a target="_blank" rel="noopener" href="https://www.youtube.com/@GabrielFalcaoMusic" data-goatcounter-click="epk-youtube"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="currentColor"/><path d="M10 9l5.2 3-5.2 3z" fill="var(--page)"/></svg></span><b>YouTube</b></a><a target="_blank" rel="noopener" href="https://www.instagram.com/gabrielfalcaomusic/" data-goatcounter-click="epk-instagram"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg></span><b>Instagram</b></a><a target="_blank" rel="noopener" href="https://www.tiktok.com/@gabrielfalcaomusic" data-goatcounter-click="epk-tiktok"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3h3c.3 2.2 1.7 3.6 3.8 3.8v3c-1.4 0-2.7-.4-3.8-1.1v6.1a5.3 5.3 0 1 1-5.3-5.3c.3 0 .6 0 .9.1v3.1a2.3 2.3 0 1 0 1.4 2.1z" fill="currentColor"/></svg></span><b>TikTok</b></a></nav>
+<header class="top">
+  <a class="logo" href="#top" aria-label="Gabriel Falcão, home">
+    <svg viewBox="0 0 64 64" fill="none" stroke="#fbf1e1" stroke-width="2" aria-hidden="true"><circle cx="32" cy="32" r="7"/><path d="M32 6c6 8 6 14 0 19-6-5-6-11 0-19zM32 58c6-8 6-14 0-19-6 5-6 11 0 19zM6 32c8-6 14-6 19 0-5 6-11 6-19 0zM58 32c-8-6-14-6-19 0 5 6 11 6 19 0z"/><path d="M14 14c9 2 13 6 13 13-7 0-11-4-13-13zM50 50c-9-2-13-6-13-13 7 0 11 4 13 13zM50 14c-2 9-6 13-13 13 0-7 4-11 13-13zM14 50c2-9 6-13 13-13 0 7-4 11-13 13z"/></svg>
+    <span><b>Gabriel Falcão</b><small data-pt="raízes brasileiras · Lisboa">Brazilian roots · Lisbon</small></span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#hello" class="hide" data-pt="História">Story</a>
+    <a href="#watch" data-pt="Vídeos">Watch</a>
+    <a href="#shows">Shows</a>
+    <a href="#presskit" class="hide">Press kit</a>
+    <a href="#booking" class="pill" data-pt="Contratar">Booking</a>
+    <button class="lang" type="button" aria-label="Mudar idioma / Change language"><span data-l="en">EN</span><i>/</i><span data-l="pt">PT</span></button>
+  </nav>
 </header>
 
-<section class="band" style="padding-top:0">
-  <div class="wrap page">
-    <div class="two">
-      <div>
-        <h2>Hello</h2>
-        <p class="note">welcome to his inner sky ✦</p>
-        <p>Gabriel Falcão is a singer-songwriter from Brasília, based in Lisbon. He grew up on percussion and sang in choirs for more than 15 years, then trained as an aerospace engineer before music pulled him back for good.</p>
-        <p>On stage he is alone with a nylon guitar and a loop station, building the rhythm, the bass and the voices live until the room hears a full band. Reggae meets forró, baião and Brazilian roots, with songs about love, the collective and the world we share. Dance is part of the show.</p>
+<main id="top">
+<section class="hero paper">
+  <div class="in wrap">
+    <div class="txt">
+      <p class="kick" data-pt="Cantor e compositor brasileiro&lt;span class=&quot;city&quot;&gt;Lisboa&lt;/span&gt;">Brazilian roots singer-songwriter<span class="city">Lisbon</span></p>
+      <h1>Gabriel Falcão</h1>
+      <p class="motto">seja no teu céu interior ✦</p>
+      <p class="tag" data-pt="Canções sobre o amor e o mundo que dividimos. Bem-vindo ao meu céu interior.">Songs about love and the world we share. Welcome to my inner sky.</p>
+      <a class="down" href="#hello" data-pt="a história &lt;span aria-hidden=&quot;true&quot;&gt;↓&lt;/span&gt;">his story <span aria-hidden="true">↓</span></a>
+    </div>
+    <figure class="pol"><span class="tape"></span><img src="live-riso-vinho.jpg" alt="Gabriel laughing on stage with his nylon guitar"><figcaption data-pt="céu interior ✦">inner sky ✦</figcaption></figure>
+    <div class="cta">
+        <div class="big">
+          <a target="_blank" rel="noopener" class="btn" href="https://www.youtube.com/watch?v=lCI3Y_tTMHk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span data-pt="Ver ao vivo">Watch live</span></a>
+          <a class="btn o" href="#booking"><span data-pt="Contratar show">Book a show</span></a>
+        </div>
+        <nav class="streams" aria-label="Listen and follow">
+          <a target="_blank" rel="noopener" href="https://open.spotify.com/artist/5NsGzDu4CmYGCzJfWEt3hy"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9.3c3.8-1.1 7.8-.8 11 1M7.2 12.6c3.1-.8 6.3-.5 8.9.9M7.9 15.6c2.4-.6 4.7-.4 6.7.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>Spotify</a>
+          <a target="_blank" rel="noopener" href="https://music.apple.com/artist/gabriel-falc%C3%A3o/1829832109"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 5v9.5a2.4 2.4 0 1 1-1.6-2.2V8.4l-5.6 1.2v6.6a2.4 2.4 0 1 1-1.6-2.2V6.4z" fill="currentColor"/></svg></span>Apple Music</a>
+          <a target="_blank" rel="noopener" href="https://www.deezer.com/album/856899832"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="3" y="15" width="3.5" height="3" rx=".5"/><rect x="7.5" y="12" width="3.5" height="6" rx=".5"/><rect x="12" y="9" width="3.5" height="9" rx=".5"/><rect x="16.5" y="6" width="3.5" height="12" rx=".5"/></g></svg></span>Deezer</a>
+          <a target="_blank" rel="noopener" href="https://www.youtube.com/@GabrielFalcaoMusic"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 8.5v7l6-3.5z" fill="currentColor"/></svg></span>YouTube</a>
+          <a target="_blank" rel="noopener" href="https://www.instagram.com/gabrielfalcaomusic/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.2" cy="7.8" r="1" fill="currentColor"/></svg></span>Instagram</a>
+          <a target="_blank" rel="noopener" href="https://www.tiktok.com/@gabrielfalcaomusic"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 4.5h2.6c.3 1.9 1.5 3.1 3.3 3.3v2.6c-1.2 0-2.3-.4-3.3-1v5.3a4.6 4.6 0 1 1-4.6-4.6h.8v2.7a2 2 0 1 0 1.2 1.8z" fill="currentColor"/></svg></span>TikTok</a>
+        </nav>
+    </div>
+  </div>
+  <svg class="waves" viewBox="-40 270 1520 525" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-40 540C180 400 300 720 560 580S900 280 1180 400S1430 375 1500 370 L1500 800 L-60 800 Z" fill="#c9dccd" opacity=".85"/>
+    <path d="M-60 648C140 518 340 768 620 658S980 428 1240 528S1450 498 1500 496 L1500 800 L-60 800 Z" fill="#6e1f33"/>
+    <path d="M-60 680C200 580 380 770 660 690S1020 500 1300 580S1460 560 1500 558 L1500 800 L-60 800 Z" fill="#3a1520"/>
+    <path d="M-20 580C200 450 330 710 580 610S920 350 1190 450S1440 412 1520 410" fill="none" stroke="#fbf1e1" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14" opacity=".9" vector-effect="non-scaling-stroke"/>
+    <path d="M-20 658C230 548 390 768 640 688S1000 468 1280 568S1460 543 1520 541" fill="none" stroke="#fbf1e1" stroke-width="2" opacity=".6" vector-effect="non-scaling-stroke"/>
+  </svg>
+</section>
+
+<section class="paper pad" id="hello">
+  <svg class="edge et torn" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L0.0 17.4 L6.0 19.2 L11.6 20.0 L17.8 21.3 L23.1 19.9 L28.1 19.7 L32.3 20.9 L40.0 20.6 L44.3 21.7 L51.2 22.2 L56.6 22.4 L61.6 22.9 L68.7 20.8 L74.4 22.9 L77.6 22.4 L84.8 24.1 L89.6 22.4 L96.8 22.7 L102.6 21.6 L107.3 20.5 L113.2 23.0 L118.5 22.8 L122.9 23.8 L130.8 24.1 L135.1 23.7 L140.1 23.9 L147.3 22.6 L150.6 22.9 L157.7 24.5 L163.1 21.4 L169.7 21.1 L175.3 21.4 L179.5 23.2 L184.5 21.2 L191.3 23.8 L197.9 23.6 L203.8 23.2 L209.5 21.6 L212.9 22.2 L218.7 23.2 L225.4 22.0 L231.7 22.4 L235.7 21.9 L242.9 23.6 L246.6 23.3 L254.5 21.7 L259.0 20.0 L264.5 20.6 L270.3 19.3 L277.0 20.6 L281.0 22.0 L287.1 20.9 L293.1 20.1 L298.2 21.3 L305.1 22.3 L308.7 21.2 L313.9 21.0 L321.6 23.0 L326.2 20.8 L330.9 21.8 L338.8 21.1 L344.0 21.6 L347.8 22.9 L354.9 23.3 L359.6 24.4 L364.4 24.8 L370.1 23.7 L376.1 21.9 L382.6 22.2 L387.8 22.2 L393.8 20.7 L398.5 21.9 L405.4 21.9 L411.7 22.5 L417.3 21.6 L422.6 23.4 L428.7 21.4 L432.6 23.7 L437.9 23.7 L445.5 21.6 L449.2 23.8 L454.9 21.7 L462.2 22.4 L467.7 21.6 L472.2 23.1 L476.7 22.4 L484.3 24.9 L490.8 22.3 L495.0 24.6 L500.6 24.8 L505.3 23.0 L510.7 23.3 L517.7 24.6 L523.3 23.4 L527.8 22.9 L535.4 25.6 L541.3 23.0 L544.3 26.1 L551.1 25.4 L556.4 24.2 L562.5 23.2 L568.4 21.7 L574.4 24.0 L578.4 22.9 L585.7 22.7 L589.7 22.1 L596.3 22.0 L603.1 25.2 L608.1 25.9 L613.5 24.8 L619.0 25.2 L625.8 25.7 L629.3 26.3 L636.4 26.0 L642.2 24.7 L648.1 26.9 L653.1 26.3 L658.9 25.6 L664.4 24.3 L668.9 26.2 L673.5 26.0 L681.0 27.2 L685.4 28.8 L692.4 28.1 L698.0 29.6 L703.2 29.0 L710.2 29.7 L715.0 30.6 L721.4 28.7 L726.0 31.5 L730.5 30.3 L735.5 29.4 L742.1 29.5 L747.4 31.8 L753.9 29.9 L760.8 29.6 L766.5 30.2 L771.6 28.4 L776.5 30.5 L780.5 30.8 L786.5 29.2 L792.1 29.4 L799.1 28.5 L805.7 30.4 L810.1 31.3 L815.2 29.7 L821.7 30.1 L826.2 30.1 L831.9 27.3 L837.4 27.8 L842.7 29.8 L849.0 29.6 L855.7 26.5 L862.1 29.2 L865.0 29.7 L871.7 28.5 L878.9 28.2 L883.2 30.4 L889.4 28.6 L895.8 29.2 L900.3 27.0 L906.0 28.0 L910.4 27.2 L917.0 27.5 L922.3 28.6 L928.0 27.2 L934.0 27.4 L940.2 27.9 L946.5 29.5 L951.3 27.6 L955.1 29.4 L962.7 28.9 L967.1 28.5 L973.7 29.6 L979.0 29.7 L985.1 27.5 L989.2 29.7 L996.9 29.3 L999.9 26.8 L1006.2 27.8 L1012.9 26.0 L1018.2 26.0 L1022.5 27.3 L1029.5 27.5 L1034.6 26.8 L1039.8 25.7 L1047.0 26.8 L1050.6 24.5 L1058.4 25.9 L1063.9 24.7 L1068.5 25.3 L1075.3 25.3 L1080.5 27.5 L1085.1 26.4 L1092.0 28.0 L1096.7 26.2 L1101.3 27.3 L1106.9 24.7 L1113.9 25.4 L1119.9 25.0 L1125.8 24.2 L1129.8 26.6 L1135.0 25.2 L1142.5 25.7 L1146.8 23.7 L1152.7 25.0 L1158.3 23.1 L1165.0 23.8 L1171.3 24.2 L1176.9 22.5 L1182.2 22.4 L1186.3 22.4 L1193.8 24.1 L1197.4 22.6 L1203.3 22.8 L1209.1 23.3 L1214.1 24.1 L1221.5 23.7 L1227.3 23.4 L1230.9 24.0 L1238.6 22.8 L1241.7 23.9 L1248.9 23.8 L1255.8 25.1 L1260.9 23.5 L1265.8 26.1 L1270.0 24.2 L1277.6 26.2 L1281.3 25.4 L1287.1 25.4 L1294.2 24.3 L1298.5 26.7 L1305.1 26.7 L1310.3 25.4 L1317.7 27.2 L1321.9 27.1 L1328.2 27.6 L1334.4 26.3 L1339.7 26.6 L1345.4 26.8 L1351.0 27.1 L1357.0 26.7 L1361.3 26.7 L1367.8 25.0 L1372.3 24.2 L1378.8 26.3 L1383.4 23.6 L1388.5 23.9 L1394.4 25.2 L1399.3 22.0 L1405.1 22.9 L1412.7 21.3 L1416.2 21.6 L1423.4 22.5 L1427.4 19.9 L1433.4 20.1 L1440.0 20.6 L1440 0 Z" fill="#3a1520"/><path class="rim" d="M0.0 17.4 L6.0 19.2 L11.6 20.0 L17.8 21.3 L23.1 19.9 L28.1 19.7 L32.3 20.9 L40.0 20.6 L44.3 21.7 L51.2 22.2 L56.6 22.4 L61.6 22.9 L68.7 20.8 L74.4 22.9 L77.6 22.4 L84.8 24.1 L89.6 22.4 L96.8 22.7 L102.6 21.6 L107.3 20.5 L113.2 23.0 L118.5 22.8 L122.9 23.8 L130.8 24.1 L135.1 23.7 L140.1 23.9 L147.3 22.6 L150.6 22.9 L157.7 24.5 L163.1 21.4 L169.7 21.1 L175.3 21.4 L179.5 23.2 L184.5 21.2 L191.3 23.8 L197.9 23.6 L203.8 23.2 L209.5 21.6 L212.9 22.2 L218.7 23.2 L225.4 22.0 L231.7 22.4 L235.7 21.9 L242.9 23.6 L246.6 23.3 L254.5 21.7 L259.0 20.0 L264.5 20.6 L270.3 19.3 L277.0 20.6 L281.0 22.0 L287.1 20.9 L293.1 20.1 L298.2 21.3 L305.1 22.3 L308.7 21.2 L313.9 21.0 L321.6 23.0 L326.2 20.8 L330.9 21.8 L338.8 21.1 L344.0 21.6 L347.8 22.9 L354.9 23.3 L359.6 24.4 L364.4 24.8 L370.1 23.7 L376.1 21.9 L382.6 22.2 L387.8 22.2 L393.8 20.7 L398.5 21.9 L405.4 21.9 L411.7 22.5 L417.3 21.6 L422.6 23.4 L428.7 21.4 L432.6 23.7 L437.9 23.7 L445.5 21.6 L449.2 23.8 L454.9 21.7 L462.2 22.4 L467.7 21.6 L472.2 23.1 L476.7 22.4 L484.3 24.9 L490.8 22.3 L495.0 24.6 L500.6 24.8 L505.3 23.0 L510.7 23.3 L517.7 24.6 L523.3 23.4 L527.8 22.9 L535.4 25.6 L541.3 23.0 L544.3 26.1 L551.1 25.4 L556.4 24.2 L562.5 23.2 L568.4 21.7 L574.4 24.0 L578.4 22.9 L585.7 22.7 L589.7 22.1 L596.3 22.0 L603.1 25.2 L608.1 25.9 L613.5 24.8 L619.0 25.2 L625.8 25.7 L629.3 26.3 L636.4 26.0 L642.2 24.7 L648.1 26.9 L653.1 26.3 L658.9 25.6 L664.4 24.3 L668.9 26.2 L673.5 26.0 L681.0 27.2 L685.4 28.8 L692.4 28.1 L698.0 29.6 L703.2 29.0 L710.2 29.7 L715.0 30.6 L721.4 28.7 L726.0 31.5 L730.5 30.3 L735.5 29.4 L742.1 29.5 L747.4 31.8 L753.9 29.9 L760.8 29.6 L766.5 30.2 L771.6 28.4 L776.5 30.5 L780.5 30.8 L786.5 29.2 L792.1 29.4 L799.1 28.5 L805.7 30.4 L810.1 31.3 L815.2 29.7 L821.7 30.1 L826.2 30.1 L831.9 27.3 L837.4 27.8 L842.7 29.8 L849.0 29.6 L855.7 26.5 L862.1 29.2 L865.0 29.7 L871.7 28.5 L878.9 28.2 L883.2 30.4 L889.4 28.6 L895.8 29.2 L900.3 27.0 L906.0 28.0 L910.4 27.2 L917.0 27.5 L922.3 28.6 L928.0 27.2 L934.0 27.4 L940.2 27.9 L946.5 29.5 L951.3 27.6 L955.1 29.4 L962.7 28.9 L967.1 28.5 L973.7 29.6 L979.0 29.7 L985.1 27.5 L989.2 29.7 L996.9 29.3 L999.9 26.8 L1006.2 27.8 L1012.9 26.0 L1018.2 26.0 L1022.5 27.3 L1029.5 27.5 L1034.6 26.8 L1039.8 25.7 L1047.0 26.8 L1050.6 24.5 L1058.4 25.9 L1063.9 24.7 L1068.5 25.3 L1075.3 25.3 L1080.5 27.5 L1085.1 26.4 L1092.0 28.0 L1096.7 26.2 L1101.3 27.3 L1106.9 24.7 L1113.9 25.4 L1119.9 25.0 L1125.8 24.2 L1129.8 26.6 L1135.0 25.2 L1142.5 25.7 L1146.8 23.7 L1152.7 25.0 L1158.3 23.1 L1165.0 23.8 L1171.3 24.2 L1176.9 22.5 L1182.2 22.4 L1186.3 22.4 L1193.8 24.1 L1197.4 22.6 L1203.3 22.8 L1209.1 23.3 L1214.1 24.1 L1221.5 23.7 L1227.3 23.4 L1230.9 24.0 L1238.6 22.8 L1241.7 23.9 L1248.9 23.8 L1255.8 25.1 L1260.9 23.5 L1265.8 26.1 L1270.0 24.2 L1277.6 26.2 L1281.3 25.4 L1287.1 25.4 L1294.2 24.3 L1298.5 26.7 L1305.1 26.7 L1310.3 25.4 L1317.7 27.2 L1321.9 27.1 L1328.2 27.6 L1334.4 26.3 L1339.7 26.6 L1345.4 26.8 L1351.0 27.1 L1357.0 26.7 L1361.3 26.7 L1367.8 25.0 L1372.3 24.2 L1378.8 26.3 L1383.4 23.6 L1388.5 23.9 L1394.4 25.2 L1399.3 22.0 L1405.1 22.9 L1412.7 21.3 L1416.2 21.6 L1423.4 22.5 L1427.4 19.9 L1433.4 20.1 L1440.0 20.6 L1440.0 17.6 L1433.4 17.9 L1427.4 17.9 L1423.4 19.1 L1416.2 19.0 L1412.7 17.5 L1405.1 19.5 L1399.3 18.2 L1394.4 20.9 L1388.5 20.1 L1383.4 21.6 L1378.8 23.6 L1372.3 20.0 L1367.8 22.1 L1361.3 23.5 L1357.0 23.4 L1351.0 22.9 L1345.4 23.5 L1339.7 23.6 L1334.4 23.4 L1328.2 23.5 L1321.9 23.0 L1317.7 22.7 L1310.3 22.3 L1305.1 22.9 L1298.5 22.8 L1294.2 20.6 L1287.1 22.0 L1281.3 22.5 L1277.6 23.1 L1270.0 20.8 L1265.8 21.7 L1260.9 21.3 L1255.8 21.5 L1248.9 21.9 L1241.7 20.3 L1238.6 20.1 L1230.9 20.7 L1227.3 20.9 L1221.5 20.5 L1214.1 21.9 L1209.1 20.0 L1203.3 20.0 L1197.4 20.4 L1193.8 21.1 L1186.3 20.0 L1182.2 20.5 L1176.9 18.5 L1171.3 20.8 L1165.0 20.9 L1158.3 19.3 L1152.7 21.4 L1146.8 21.0 L1142.5 22.2 L1135.0 20.9 L1129.8 22.1 L1125.8 22.0 L1119.9 23.2 L1113.9 23.4 L1106.9 21.4 L1101.3 25.0 L1096.7 22.2 L1092.0 24.6 L1085.1 24.0 L1080.5 23.3 L1075.3 22.7 L1068.5 21.2 L1063.9 22.6 L1058.4 22.5 L1050.6 20.5 L1047.0 22.4 L1039.8 21.5 L1034.6 24.3 L1029.5 24.2 L1022.5 24.0 L1018.2 22.7 L1012.9 21.8 L1006.2 25.6 L999.9 22.3 L996.9 27.2 L989.2 26.7 L985.1 24.7 L979.0 25.4 L973.7 26.9 L967.1 24.8 L962.7 25.6 L955.1 27.0 L951.3 25.6 L946.5 27.2 L940.2 24.4 L934.0 23.0 L928.0 24.9 L922.3 24.6 L917.0 23.8 L910.4 24.0 L906.0 23.5 L900.3 23.3 L895.8 27.0 L889.4 25.4 L883.2 27.6 L878.9 24.9 L871.7 24.2 L865.0 25.9 L862.1 27.0 L855.7 23.1 L849.0 25.5 L842.7 25.9 L837.4 24.6 L831.9 24.5 L826.2 28.1 L821.7 26.5 L815.2 27.0 L810.1 28.6 L805.7 28.5 L799.1 25.1 L792.1 25.8 L786.5 25.2 L780.5 26.4 L776.5 26.8 L771.6 25.5 L766.5 28.3 L760.8 26.7 L753.9 27.2 L747.4 29.0 L742.1 25.4 L735.5 25.5 L730.5 26.8 L726.0 28.3 L721.4 25.8 L715.0 26.3 L710.2 27.7 L703.2 26.1 L698.0 27.5 L692.4 25.8 L685.4 26.4 L681.0 25.2 L673.5 22.6 L668.9 22.1 L664.4 21.5 L658.9 23.3 L653.1 22.6 L648.1 23.2 L642.2 22.6 L636.4 23.8 L629.3 24.2 L625.8 21.7 L619.0 22.5 L613.5 21.0 L608.1 22.6 L603.1 20.8 L596.3 19.3 L589.7 18.4 L585.7 20.4 L578.4 20.4 L574.4 20.4 L568.4 18.8 L562.5 20.5 L556.4 21.6 L551.1 22.1 L544.3 23.3 L541.3 20.4 L535.4 22.1 L527.8 20.6 L523.3 19.5 L517.7 20.2 L510.7 21.5 L505.3 20.0 L500.6 21.5 L495.0 22.1 L490.8 18.6 L484.3 22.1 L476.7 20.6 L472.2 19.5 L467.7 17.5 L462.2 17.9 L454.9 18.7 L449.2 20.9 L445.5 19.5 L437.9 20.1 L432.6 21.0 L428.7 17.7 L422.6 20.3 L417.3 19.0 L411.7 20.5 L405.4 19.3 L398.5 19.3 L393.8 16.7 L387.8 20.0 L382.6 18.9 L376.1 18.6 L370.1 21.3 L364.4 20.7 L359.6 22.4 L354.9 19.1 L347.8 20.0 L344.0 17.7 L338.8 18.4 L330.9 17.7 L326.2 17.5 L321.6 18.6 L313.9 18.0 L308.7 18.1 L305.1 20.3 L298.2 17.6 L293.1 17.6 L287.1 18.8 L281.0 18.0 L277.0 16.5 L270.3 15.3 L264.5 18.8 L259.0 16.1 L254.5 19.5 L246.6 20.0 L242.9 21.1 L235.7 17.4 L231.7 18.9 L225.4 18.8 L218.7 19.0 L212.9 19.7 L209.5 19.0 L203.8 20.9 L197.9 21.4 L191.3 20.3 L184.5 17.5 L179.5 19.2 L175.3 18.6 L169.7 18.0 L163.1 19.6 L157.7 22.0 L150.6 19.3 L147.3 18.2 L140.1 21.4 L135.1 20.5 L130.8 20.9 L122.9 20.9 L118.5 18.8 L113.2 18.7 L107.3 18.6 L102.6 19.2 L96.8 19.6 L89.6 18.1 L84.8 20.8 L77.6 19.7 L74.4 18.6 L68.7 16.6 L61.6 20.4 L56.6 19.3 L51.2 18.2 L44.3 18.4 L40.0 18.0 L32.3 17.1 L28.1 17.4 L23.1 17.4 L17.8 19.0 L11.6 17.6 L6.0 15.8 L0.0 13.7 Z"/></svg>
+  <div class="wrap two">
+    <div class="arch"><img src="natureza.jpg" alt="Smiling at the mic, green shirt, forest behind" style="object-position:62% 30%"></div>
+    <div>
+      <h2 data-pt="Olá">Hello</h2>
+      <p class="note" data-pt="bem-vindo ao céu interior dele ✦">welcome to his inner sky ✦</p>
+      <p data-pt="Gabriel Falcão é um cantor e compositor brasileiro radicado em Portugal. Cresceu na percussão e cantou em coros por mais de 15 anos; formou-se em engenharia aeroespacial até a música o puxar de volta de vez.">Gabriel Falcão is a Brazilian singer-songwriter based in Portugal. He grew up on percussion and sang in choirs for more than 15 years, then trained as an aerospace engineer before music pulled him back for good.</p>
+      <p data-pt="No palco ele se entrega a cada música. Conversa com o público como quem conversa com amigos, sobre amor, causas sociais e o que só se faz em coletivo. No fim, a sala está cantando e dançando junto.">On stage he gives himself to every song. He talks to the room like he’s talking to friends, about love, social causes and what we can only do together. By the end, people are singing and dancing together.</p>
+      <div class="facts">
+        <div><b>30+</b><span data-pt="músicas autorais">original songs</span></div>
+        <div><b>2 h</b><span data-pt="de autorais">of originals</span></div>
+        <div><b data-pt="1 voz">1 voice</b><span data-pt="e um violão de nylon">and a nylon guitar</span></div>
+        <div><b>PT · FR</b><span data-pt="palcos">stages played</span></div>
       </div>
-      <div class="single"><figure class="pol"><span class="tape"></span><img src="azul.jpg" alt="Singing in blue light" style="aspect-ratio:1"><figcaption>live, Lisbon</figcaption></figure></div>
-    </div>
-    <div class="facts">
-      <div><b>30+</b><span>original songs</span></div>
-      <div><b>2 h</b><span>of originals</span></div>
-      <div><b>1 + loops</b><span>sounds like a band</span></div>
-      <div><b>PT · FR</b><span>stages played</span></div>
     </div>
   </div>
 </section>
 
-<section class="band" style="padding-top:0" id="watch">
-  <div class="wrap">
-    <h2>Watch &amp; listen</h2>
-    <p class="note">start with the first video, it's the whole show in 4 minutes</p>
+<div class="lyr" aria-hidden="true">
+  <p>a tua voz é como o mar arrebentando ✦ have you ever danced ✦ tempo de se entregar ✦ seja no teu céu interior ✦ a tua voz é como o mar arrebentando ✦ have you ever danced ✦ tempo de se entregar ✦ seja no teu céu interior ✦ a tua voz é como o mar arrebentando ✦ have you ever danced ✦ tempo de se entregar ✦ seja no teu céu interior ✦ a tua voz é como o mar arrebentando ✦ have you ever danced ✦ tempo de se entregar ✦ seja no teu céu interior</p>
+  <p>como semente a germinar ✦ corre corre a lua ✦ então canta do peito ✦ flores no jardim, folhas de cetim ✦ como semente a germinar ✦ corre corre a lua ✦ então canta do peito ✦ flores no jardim, folhas de cetim ✦ como semente a germinar ✦ corre corre a lua ✦ então canta do peito ✦ flores no jardim, folhas de cetim ✦ como semente a germinar ✦ corre corre a lua ✦ então canta do peito ✦ flores no jardim, folhas de cetim</p>
+</div>
+
+<section class="dark pad" id="watch">
+  <svg class="stars" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><g fill="#fbf1e1" opacity=".45"><circle cx="90" cy="40" r="2"/><circle cx="300" cy="160" r="1.6"/><circle cx="520" cy="30" r="2.2"/><circle cx="770" cy="120" r="1.5"/><circle cx="1010" cy="60" r="2"/><circle cx="1260" cy="170" r="1.8"/><circle cx="1380" cy="40" r="2"/><circle cx="660" cy="420" r="1.6"/><circle cx="180" cy="560" r="1.8"/><circle cx="1300" cy="620" r="2"/><circle cx="880" cy="800" r="1.6"/></g></svg>
+  <div class="wrap" style="position:relative">
+    <p class="kick" data-pt="✦ comece aqui ✦">✦ start here ✦</p>
+    <h2 class="center" data-pt="Veja &amp; ouça">Watch &amp; listen</h2>
+    <p class="note center" data-pt="o primeiro vídeo é o show inteiro em 4 minutos">the first video is the whole show in 4 minutes</p>
     <div class="vids">
-      <a target="_blank" rel="noopener" class="vid" href="https://www.youtube.com/watch?v=lCI3Y_tTMHk"><div class="th"><img src="live-canto.jpg" alt=""></div><b>Ágape — release concert</b><br><small>Live · 4:22</small></a>
-      <a target="_blank" rel="noopener" class="vid" href="https://www.youtube.com/watch?v=sbFgXCAFQzE"><div class="th"><img src="live-banda.jpg" alt=""></div><b>Ágape — live at BOTA, Lisbon</b><br><small>Live · 4:08</small></a>
-      <a target="_blank" rel="noopener" class="vid" href="https://www.youtube.com/watch?v=eTuzyPM6Owo"><div class="th"><img src="palmas.jpg" alt=""></div><b>A tua voz</b><br><small>Session · short</small></a>
+      <a target="_blank" rel="noopener" class="vid" href="https://www.youtube.com/watch?v=lCI3Y_tTMHk"><div class="th"><img src="live-canto.jpg" alt=""></div><b data-pt="Ágape — show de lançamento">Ágape — release concert</b><small data-pt="Ao vivo · 4:22">Live · 4:22</small></a>
+      <a target="_blank" rel="noopener" class="vid" href="https://www.youtube.com/watch?v=sbFgXCAFQzE"><div class="th"><img src="live-banda.jpg" alt=""></div><b data-pt="Ágape — ao vivo no BOTA">Ágape — live at BOTA</b><small data-pt="Ao vivo · 4:08">Live · 4:08</small></a>
+      <a target="_blank" rel="noopener" class="vid" href="https://www.youtube.com/watch?v=eTuzyPM6Owo"><div class="th"><img src="palmas.jpg" alt=""></div><b>A tua voz</b><small data-pt="Sessão · curto">Session · short</small></a>
     </div>
-
-    <h3 class="sub-h">Listen</h3>
-    <p class="note">the songs, wherever you stream</p>
+    <div class="orn" aria-hidden="true"><span></span><svg viewBox="0 0 64 64" fill="none" stroke="#e2c2cb" stroke-width="2"><circle cx="32" cy="32" r="7"/><path d="M32 6c6 8 6 14 0 19-6-5-6-11 0-19zM32 58c6-8 6-14 0-19-6 5-6 11 0 19zM6 32c8-6 14-6 19 0-5 6-11 6-19 0zM58 32c-8-6-14-6-19 0 5 6 11 6 19 0z"/></svg><span></span></div>
     <div class="player"><iframe src="https://open.spotify.com/embed/artist/5NsGzDu4CmYGCzJfWEt3hy?theme=0" title="Gabriel Falcão on Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
-    <nav class="redes l4" aria-label="Listen and follow"><a target="_blank" rel="noopener" href="https://open.spotify.com/artist/5NsGzDu4CmYGCzJfWEt3hy" data-goatcounter-click="epk-spotify"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M6.5 9.3c3.8-1.1 7.8-.8 11 1M7.2 12.6c3.1-.8 6.3-.5 8.9.9M7.9 15.6c2.4-.6 4.7-.4 6.7.7" fill="none" stroke="var(--page)" stroke-width="1.7" stroke-linecap="round"/></svg></span><b>Spotify</b></a><a target="_blank" rel="noopener" href="https://music.apple.com/artist/gabriel-falc%C3%A3o/1829832109" data-goatcounter-click="epk-apple"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="currentColor"/><path d="M15.8 6.2v8.3a2.1 2.1 0 1 1-1.4-2V8.6l-5 1.1v6.4a2.1 2.1 0 1 1-1.4-2V7.6z" fill="var(--page)"/></svg></span><b>Apple Music</b></a><a target="_blank" rel="noopener" href="https://www.deezer.com/album/856899832" data-goatcounter-click="epk-deezer"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="2" y="16" width="4" height="3" rx=".6"/><rect x="7" y="13" width="4" height="6" rx=".6"/><rect x="12" y="9" width="4" height="10" rx=".6"/><rect x="17" y="5" width="4" height="14" rx=".6"/></g></svg></span><b>Deezer</b></a><a target="_blank" rel="noopener" href="https://www.youtube.com/@GabrielFalcaoMusic" data-goatcounter-click="epk-youtube"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="currentColor"/><path d="M10 9l5.2 3-5.2 3z" fill="var(--page)"/></svg></span><b>YouTube</b></a></nav>
-    <h3 class="sub-h">Most watched reels</h3>
-    <p class="note">what people keep coming back to</p>
-    <div class="reels"><a target="_blank" rel="noopener" class="reel" href="https://www.instagram.com/reel/DgVireytT4C/" data-goatcounter-click="epk-reel-DgVireytT4C"><figure class="pol"><img src="live-riso.jpg" alt="" style="object-position:40% 50%"><figcaption>Ponta de Areia</figcaption></figure><span class="views">16.6K views · with Guidda and Tomé</span></a><a target="_blank" rel="noopener" class="reel" href="https://www.instagram.com/reel/DfzvBkdDmBj/" data-goatcounter-click="epk-reel-DfzvBkdDmBj"><figure class="pol"><img src="natureza.jpg" alt="" style="object-position:62% 30%"><figcaption>Coragem</figcaption></figure><span class="views">12.5K views · original</span></a><a target="_blank" rel="noopener" class="reel" href="https://www.instagram.com/reel/Dg0Glb4sQRI/" data-goatcounter-click="epk-reel-Dg0Glb4sQRI"><figure class="pol"><img src="good-company.jpg" alt="" style="object-position:50% 30%"><figcaption>Higher</figcaption></figure><span class="views">11.2K views · original</span></a></div>
-    <h3 class="sub-h">Gallery</h3>
-    <p class="note">from the road</p>
-    <div class="gal"><figure class="pol"><img src="pb.jpg" alt="" loading="lazy"><figcaption>quiet rooms</figcaption><a class="dl" href="pb.jpg" download aria-label="Download photo: quiet rooms" title="Download" data-goatcounter-click="epk-download-pb.jpg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure><figure class="pol"><img src="live-canto.jpg" alt="" loading="lazy"><figcaption>release concert</figcaption><a class="dl" href="live-canto.jpg" download aria-label="Download photo: release concert" title="Download" data-goatcounter-click="epk-download-live-canto.jpg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure><figure class="pol"><img src="natureza.jpg" alt="" loading="lazy"><figcaption>groove</figcaption><a class="dl" href="natureza.jpg" download aria-label="Download photo: groove" title="Download" data-goatcounter-click="epk-download-natureza.jpg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure><figure class="pol"><img src="azul.jpg" alt="" loading="lazy"><figcaption>live, Lisbon</figcaption><a class="dl" href="azul.jpg" download aria-label="Download photo: live, Lisbon" title="Download" data-goatcounter-click="epk-download-azul.jpg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure><figure class="pol"><img src="ceu-interior-0602.jpg" alt="" loading="lazy"><figcaption>Céu Interior, BOTA</figcaption><a class="dl" href="ceu-interior-0602.jpg" download aria-label="Download photo: Céu Interior, BOTA" title="Download" data-goatcounter-click="epk-download-ceu-interior-0602.jpg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure><figure class="pol"><img src="palmas.jpg" alt="" loading="lazy"><figcaption>claps</figcaption><a class="dl" href="palmas.jpg" download aria-label="Download photo: claps" title="Download" data-goatcounter-click="epk-download-palmas.jpg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure><figure class="pol"><img src="good-company.jpg" alt="" loading="lazy"><figcaption>Good Company</figcaption><a class="dl" href="good-company.jpg" download aria-label="Download photo: Good Company" title="Download" data-goatcounter-click="epk-download-good-company.jpg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure><figure class="pol"><img src="live-banda.jpg" alt="" loading="lazy"><figcaption>with band</figcaption><a class="dl" href="live-banda.jpg" download aria-label="Download photo: with band" title="Download" data-goatcounter-click="epk-download-live-banda.jpg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure><figure class="pol"><img src="live-riso.jpg" alt="" loading="lazy"><figcaption>inner sky</figcaption><a class="dl" href="live-riso.jpg" download aria-label="Download photo: inner sky" title="Download" data-goatcounter-click="epk-download-live-riso.jpg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure></div>
+    <div class="orn" aria-hidden="true"><span></span><svg viewBox="0 0 64 64" fill="none" stroke="#e2c2cb" stroke-width="2"><circle cx="32" cy="32" r="7"/><path d="M32 6c6 8 6 14 0 19-6-5-6-11 0-19zM32 58c6-8 6-14 0-19-6 5-6 11 0 19zM6 32c8-6 14-6 19 0-5 6-11 6-19 0zM58 32c-8-6-14-6-19 0 5 6 11 6 19 0z"/></svg><span></span></div>
+    <h3 class="h3 center" data-pt="Reels mais vistos">Most watched reels</h3>
+    <p class="note center" data-pt="o que o pessoal volta pra ver">what people keep coming back to</p>
+    <div class="reels">
+      <a target="_blank" rel="noopener" class="reel" href="https://www.instagram.com/reel/DgVireytT4C/"><img src="live-riso.jpg" alt="" style="object-position:40% 50%"><b>Ponta de Areia</b><span data-pt="16,6 mil views · com Guidda e Tomé">16.6K views · with Guidda and Tomé</span></a>
+      <a target="_blank" rel="noopener" class="reel" href="https://www.instagram.com/reel/DfzvBkdDmBj/"><img src="natureza.jpg" alt="" style="object-position:62% 30%"><b>Coragem</b><span data-pt="12,5 mil views · autoral">12.5K views · original</span></a>
+      <a target="_blank" rel="noopener" class="reel" href="https://www.instagram.com/reel/Dg0Glb4sQRI/"><img src="good-company.jpg" alt="" style="object-position:50% 30%"><b>Higher</b><span data-pt="11,2 mil views · autoral">11.2K views · original</span></a>
+    </div>
+    <div class="orn" aria-hidden="true"><span></span><svg viewBox="0 0 64 64" fill="none" stroke="#e2c2cb" stroke-width="2"><circle cx="32" cy="32" r="7"/><path d="M32 6c6 8 6 14 0 19-6-5-6-11 0-19zM32 58c6-8 6-14 0-19-6 5-6 11 0 19zM6 32c8-6 14-6 19 0-5 6-11 6-19 0zM58 32c-8-6-14-6-19 0 5 6 11 6 19 0z"/></svg><span></span></div>
+    <h3 class="h3 center" data-pt="Galeria">Gallery</h3>
+    <p class="note center" data-pt="da estrada · passe o mouse na foto para baixar">from the road · hover a photo to download</p>
+    <div class="gal">
+      <figure><img src="pb.jpg" alt="" loading="lazy"><figcaption data-pt="salas em silêncio">quiet rooms</figcaption><a class="dl" href="pb.jpg" download aria-label="Download photo: quiet rooms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure>
+      <figure><img src="live-canto.jpg" alt="" loading="lazy"><figcaption data-pt="show de lançamento">release concert</figcaption><a class="dl" href="live-canto.jpg" download aria-label="Download photo: release concert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure>
+      <figure><img src="azul.jpg" alt="" loading="lazy"><figcaption data-pt="ao vivo, Lisboa">live, Lisbon</figcaption><a class="dl" href="azul.jpg" download aria-label="Download photo: live, Lisbon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure>
+      <figure><img src="ceu-interior-0602.jpg" alt="" loading="lazy"><figcaption>Céu Interior, BOTA</figcaption><a class="dl" href="ceu-interior-0602.jpg" download aria-label="Download photo: Céu Interior, BOTA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure>
+      <figure><img src="good-company.jpg" alt="" loading="lazy"><figcaption>Good Company</figcaption><a class="dl" href="good-company.jpg" download aria-label="Download photo: Good Company"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure>
+      <figure><img src="live-banda.jpg" alt="" loading="lazy"><figcaption data-pt="com banda">with band</figcaption><a class="dl" href="live-banda.jpg" download aria-label="Download photo: with band"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure>
+    </div>
   </div>
 </section>
 
-<section class="band" style="padding-top:0" id="shows">
-  <div class="wrap page">
+
+<section class="paper pad shows" id="shows">
+  <svg class="edge et torn" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path class="rim" d="M0.0 25.4 L5.9 27.4 L12.7 26.7 L16.7 24.5 L23.5 25.6 L27.8 24.5 L32.4 25.2 L40.8 26.3 L45.6 26.4 L49.9 24.7 L56.6 24.2 L62.1 25.5 L67.6 24.3 L71.8 25.2 L77.7 25.4 L83.8 25.4 L90.8 25.4 L95.7 24.0 L100.8 26.7 L106.2 24.4 L112.5 25.0 L119.0 24.2 L125.1 23.4 L130.2 25.1 L136.2 23.6 L141.2 26.4 L146.8 23.9 L153.1 26.6 L156.3 26.0 L161.9 23.7 L169.6 25.9 L175.7 25.3 L180.0 24.1 L185.8 26.5 L191.7 25.9 L196.0 24.8 L203.2 22.5 L209.1 22.9 L212.9 22.3 L219.9 22.7 L226.4 22.0 L231.6 24.5 L236.5 24.1 L242.8 24.2 L246.4 24.3 L252.7 24.0 L258.8 25.2 L264.1 25.1 L268.7 23.4 L276.1 24.3 L282.2 23.1 L287.8 25.0 L291.4 23.1 L298.4 26.1 L304.1 24.8 L309.4 25.9 L315.1 25.1 L320.9 26.6 L327.2 26.2 L331.2 25.4 L338.5 26.0 L344.5 26.4 L347.6 24.9 L353.9 23.9 L360.0 26.4 L366.4 23.6 L370.5 24.2 L378.0 24.7 L381.5 25.1 L387.4 23.7 L394.0 26.9 L400.2 26.2 L404.0 26.0 L411.0 26.4 L416.1 24.0 L423.2 24.6 L428.2 25.5 L434.0 25.3 L437.5 26.1 L444.3 27.2 L449.7 26.9 L455.3 27.5 L460.3 28.0 L468.2 25.1 L473.6 27.3 L478.7 25.2 L484.4 27.7 L489.8 28.6 L496.3 28.0 L501.9 26.0 L505.6 27.2 L511.9 28.7 L517.9 27.6 L523.5 28.9 L528.5 28.5 L534.7 27.8 L539.5 27.0 L544.2 27.3 L550.7 26.4 L556.8 27.5 L563.8 28.8 L568.6 29.0 L573.1 26.9 L579.7 27.6 L586.5 28.1 L591.8 27.7 L595.0 28.9 L602.5 27.4 L608.8 29.8 L613.7 29.8 L620.2 26.8 L625.1 28.7 L630.7 27.5 L635.8 28.6 L642.3 27.3 L646.5 28.5 L653.4 28.4 L656.8 28.9 L662.6 30.1 L670.5 29.7 L673.8 31.0 L680.1 30.8 L687.0 30.3 L692.6 30.8 L698.6 31.4 L704.3 31.5 L708.1 30.7 L715.2 31.6 L720.7 32.1 L726.6 30.8 L731.7 29.4 L736.8 31.3 L743.7 31.1 L747.9 29.2 L754.9 30.4 L758.4 28.0 L766.1 29.6 L769.5 31.1 L776.5 30.1 L782.8 28.3 L787.6 27.5 L793.5 28.2 L799.6 27.4 L803.5 27.9 L808.5 28.0 L817.0 29.5 L820.3 29.3 L826.1 27.3 L832.9 27.6 L837.2 27.3 L842.8 27.7 L850.6 27.3 L855.1 27.9 L861.3 27.4 L865.9 29.8 L870.5 28.7 L877.0 28.8 L883.5 27.5 L889.8 27.9 L895.2 27.4 L898.8 27.3 L904.4 27.4 L910.2 26.8 L917.9 28.4 L922.5 28.5 L929.1 26.9 L932.4 28.9 L937.9 28.3 L945.4 29.7 L949.1 28.0 L955.7 28.8 L960.5 29.6 L968.9 28.8 L973.6 29.9 L979.8 30.3 L984.3 28.0 L990.9 30.5 L996.2 28.6 L1002.7 29.6 L1006.3 30.1 L1011.7 28.1 L1019.3 27.7 L1024.9 28.9 L1029.6 30.1 L1036.2 28.6 L1039.4 29.6 L1045.4 29.6 L1050.7 28.4 L1057.7 28.3 L1062.4 29.1 L1067.5 30.1 L1075.6 27.8 L1080.9 28.2 L1086.3 28.1 L1092.0 30.7 L1096.2 28.1 L1102.0 30.3 L1109.0 28.1 L1115.0 29.5 L1120.7 30.4 L1124.0 29.3 L1129.2 27.8 L1136.4 27.7 L1141.0 27.8 L1147.4 29.7 L1153.4 28.4 L1159.4 27.1 L1165.3 28.7 L1170.9 27.2 L1175.8 25.9 L1181.1 27.2 L1188.2 27.7 L1192.0 27.4 L1199.2 28.1 L1204.3 26.2 L1210.5 25.1 L1215.2 26.2 L1221.8 26.7 L1225.4 24.9 L1230.5 26.9 L1238.3 25.8 L1242.3 26.3 L1247.8 26.3 L1253.9 25.5 L1260.6 25.2 L1265.1 26.1 L1272.6 25.0 L1276.3 25.3 L1281.9 26.1 L1289.1 24.7 L1294.4 25.3 L1299.6 25.5 L1305.3 24.2 L1311.0 25.1 L1317.1 25.8 L1321.6 27.1 L1326.5 24.2 L1332.0 26.3 L1337.5 26.6 L1343.1 25.2 L1350.4 24.5 L1355.4 27.8 L1361.9 25.9 L1368.1 26.6 L1373.4 26.0 L1377.8 26.9 L1384.5 27.0 L1388.3 26.1 L1394.5 25.1 L1399.5 26.5 L1405.2 24.9 L1410.4 26.3 L1417.9 24.2 L1424.5 27.2 L1429.5 26.6 L1435.0 24.3 L1440.0 25.2 L1440.0 22.5 L1435.0 21.7 L1429.5 22.4 L1424.5 24.5 L1417.9 20.9 L1410.4 23.2 L1405.2 21.5 L1399.5 24.1 L1394.5 21.5 L1388.3 23.9 L1384.5 25.0 L1377.8 22.8 L1373.4 21.6 L1368.1 23.0 L1361.9 22.9 L1355.4 25.2 L1350.4 22.5 L1343.1 21.9 L1337.5 22.1 L1332.0 22.2 L1326.5 20.4 L1321.6 24.9 L1317.1 21.8 L1311.0 23.3 L1305.3 20.1 L1299.6 22.5 L1294.4 22.6 L1289.1 22.6 L1281.9 23.6 L1276.3 23.4 L1272.6 21.3 L1265.1 22.5 L1260.6 22.0 L1253.9 22.5 L1247.8 23.2 L1242.3 23.9 L1238.3 22.8 L1230.5 24.4 L1225.4 22.8 L1221.8 22.7 L1215.2 24.3 L1210.5 22.0 L1204.3 21.8 L1199.2 25.3 L1192.0 24.1 L1188.2 23.9 L1181.1 24.4 L1175.8 22.3 L1170.9 24.1 L1165.3 24.5 L1159.4 23.1 L1153.4 23.9 L1147.4 27.1 L1141.0 25.6 L1136.4 24.6 L1129.2 23.9 L1124.0 27.1 L1120.7 26.6 L1115.0 25.9 L1109.0 24.8 L1102.0 26.9 L1096.2 23.7 L1092.0 28.1 L1086.3 25.5 L1080.9 24.8 L1075.6 24.7 L1067.5 26.9 L1062.4 26.9 L1057.7 24.5 L1050.7 23.9 L1045.4 26.8 L1039.4 26.9 L1036.2 24.4 L1029.6 28.2 L1024.9 26.9 L1019.3 24.4 L1011.7 25.5 L1006.3 25.9 L1002.7 26.8 L996.2 25.2 L990.9 27.4 L984.3 24.5 L979.8 27.5 L973.6 25.8 L968.9 24.7 L960.5 25.6 L955.7 24.5 L949.1 26.2 L945.4 25.5 L937.9 26.1 L932.4 25.8 L929.1 23.1 L922.5 25.3 L917.9 26.5 L910.2 23.0 L904.4 25.0 L898.8 24.1 L895.2 25.5 L889.8 23.6 L883.5 25.0 L877.0 26.9 L870.5 26.3 L865.9 26.9 L861.3 24.8 L855.1 25.2 L850.6 23.4 L842.8 24.1 L837.2 23.0 L832.9 24.7 L826.1 24.7 L820.3 27.3 L817.0 27.3 L808.5 26.0 L803.5 25.6 L799.6 24.5 L793.5 26.1 L787.6 23.4 L782.8 24.4 L776.5 27.4 L769.5 28.3 L766.1 27.5 L758.4 23.9 L754.9 27.4 L747.9 25.0 L743.7 28.5 L736.8 27.2 L731.7 26.7 L726.6 26.3 L720.7 29.4 L715.2 27.8 L708.1 26.2 L704.3 29.0 L698.6 29.4 L692.6 27.8 L687.0 27.8 L680.1 28.3 L673.8 27.7 L670.5 27.3 L662.6 26.8 L656.8 25.3 L653.4 26.0 L646.5 24.0 L642.3 23.0 L635.8 26.7 L630.7 24.8 L625.1 25.4 L620.2 24.4 L613.7 27.2 L608.8 26.7 L602.5 25.6 L595.0 26.2 L591.8 24.6 L586.5 26.2 L579.7 25.0 L573.1 25.1 L568.6 27.0 L563.8 26.2 L556.8 25.3 L550.7 22.5 L544.2 25.0 L539.5 24.0 L534.7 24.5 L528.5 24.4 L523.5 26.0 L517.9 24.2 L511.9 24.3 L505.6 25.2 L501.9 21.8 L496.3 25.1 L489.8 24.7 L484.4 25.3 L478.7 23.3 L473.6 23.3 L468.2 21.0 L460.3 24.3 L455.3 23.0 L449.7 24.1 L444.3 23.7 L437.5 21.9 L434.0 22.3 L428.2 23.7 L423.2 22.6 L416.1 20.2 L411.0 23.2 L404.0 23.5 L400.2 23.6 L394.0 23.9 L387.4 21.3 L381.5 22.8 L378.0 21.6 L370.5 21.4 L366.4 20.8 L360.0 24.5 L353.9 22.0 L347.6 22.5 L344.5 24.4 L338.5 23.0 L331.2 21.8 L327.2 23.2 L320.9 23.8 L315.1 22.0 L309.4 22.3 L304.1 21.2 L298.4 22.0 L291.4 20.1 L287.8 21.8 L282.2 19.9 L276.1 20.7 L268.7 21.2 L264.1 22.0 L258.8 21.5 L252.7 21.0 L246.4 21.5 L242.8 21.8 L236.5 20.7 L231.6 21.7 L226.4 17.9 L219.9 18.7 L212.9 19.6 L209.1 18.4 L203.2 19.8 L196.0 21.4 L191.7 23.6 L185.8 23.2 L180.0 21.8 L175.7 21.6 L169.6 21.5 L161.9 20.5 L156.3 21.9 L153.1 23.0 L146.8 20.3 L141.2 23.9 L136.2 19.8 L130.2 21.3 L125.1 19.3 L119.0 21.4 L112.5 21.3 L106.2 20.2 L100.8 23.8 L95.7 22.0 L90.8 21.0 L83.8 22.6 L77.7 21.8 L71.8 21.0 L67.6 20.6 L62.1 22.4 L56.6 20.1 L49.9 22.3 L45.6 24.2 L40.8 23.8 L32.4 22.8 L27.8 20.7 L23.5 22.9 L16.7 21.1 L12.7 23.2 L5.9 25.5 L0.0 23.0 Z"/></svg>
+  <svg class="edge eb torn" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 L0.0 25.2 L6.5 25.8 L11.0 25.9 L16.5 25.9 L23.0 24.1 L29.4 26.7 L33.9 27.1 L40.5 26.3 L45.8 26.4 L49.5 25.9 L54.8 25.2 L60.9 26.1 L68.7 24.4 L73.3 24.5 L80.2 24.3 L83.4 23.9 L89.9 23.2 L95.5 21.9 L100.1 23.6 L105.8 22.9 L112.7 24.5 L117.1 23.5 L122.6 24.1 L130.8 26.6 L133.7 27.6 L140.1 26.5 L147.1 25.4 L151.2 25.4 L157.8 27.9 L162.1 27.7 L169.0 26.0 L173.1 26.6 L178.7 27.5 L184.9 27.2 L192.0 24.8 L196.2 25.2 L202.4 24.7 L209.6 24.3 L213.3 26.4 L219.2 25.1 L224.8 24.5 L229.6 26.8 L236.2 25.9 L241.7 25.5 L246.4 25.1 L253.4 26.7 L259.3 26.9 L265.2 28.8 L269.6 28.6 L274.6 28.4 L280.6 27.8 L287.8 28.8 L292.2 27.1 L298.3 25.5 L302.5 24.3 L308.3 25.6 L314.4 25.4 L320.0 26.3 L327.0 27.8 L332.8 27.2 L336.1 29.0 L344.0 27.0 L348.0 27.8 L353.5 29.7 L360.4 28.0 L364.9 27.5 L371.4 28.0 L376.4 27.5 L382.0 27.7 L387.6 26.9 L393.9 28.9 L400.7 28.5 L404.6 28.1 L409.5 26.2 L415.4 27.5 L421.1 26.9 L426.4 28.5 L433.5 27.8 L439.1 28.4 L445.7 26.0 L451.1 27.5 L456.3 25.4 L462.6 25.6 L465.7 25.9 L472.0 26.5 L478.5 26.9 L484.9 27.3 L489.0 25.8 L495.0 26.3 L501.0 26.0 L505.8 25.1 L511.5 26.6 L518.9 26.5 L522.7 25.4 L530.2 27.5 L535.4 26.7 L540.1 26.0 L545.6 23.9 L551.4 27.0 L556.5 25.6 L561.4 25.7 L567.8 26.4 L573.8 25.8 L578.9 23.8 L585.9 24.1 L591.0 25.2 L595.1 23.2 L603.0 24.0 L608.4 23.1 L613.8 21.0 L617.6 22.7 L625.1 21.2 L629.9 22.6 L636.8 20.5 L642.7 23.6 L646.4 22.4 L651.5 22.4 L657.2 21.7 L664.2 24.0 L669.1 24.0 L673.8 22.5 L682.1 20.0 L685.4 20.8 L691.1 22.1 L697.6 19.8 L702.6 21.4 L709.1 20.3 L715.2 20.5 L720.3 19.9 L726.9 18.5 L732.0 21.1 L738.3 18.2 L741.6 18.9 L749.2 19.6 L753.7 19.6 L759.4 20.9 L764.9 19.4 L769.7 20.6 L775.1 20.3 L780.7 20.3 L788.0 20.8 L793.4 20.1 L797.7 18.6 L803.0 19.1 L809.6 18.8 L814.3 20.0 L822.3 17.1 L827.9 18.9 L833.1 19.2 L839.5 17.3 L844.8 19.6 L850.0 20.9 L856.4 17.7 L859.9 19.8 L866.5 19.1 L872.0 19.1 L876.3 17.4 L882.5 18.2 L888.9 17.7 L893.9 19.2 L898.8 17.9 L907.1 19.9 L910.3 19.1 L916.3 19.6 L923.6 20.7 L926.7 20.3 L935.1 19.6 L938.9 18.6 L944.4 21.5 L950.1 19.1 L955.9 20.9 L960.4 17.9 L968.1 18.0 L972.4 19.9 L978.6 20.0 L984.9 20.0 L990.2 22.1 L996.4 21.6 L1000.1 20.2 L1007.3 19.9 L1011.9 18.5 L1017.7 21.0 L1023.5 18.5 L1028.9 17.6 L1035.8 17.8 L1040.9 20.6 L1046.2 21.1 L1051.9 19.0 L1057.3 18.2 L1063.4 19.8 L1069.0 19.3 L1073.8 21.1 L1080.4 20.7 L1085.0 18.9 L1091.1 18.6 L1097.8 18.2 L1101.4 17.2 L1107.6 17.6 L1114.7 19.4 L1119.6 19.9 L1124.5 18.1 L1131.3 18.5 L1136.1 17.3 L1142.8 19.4 L1146.9 19.5 L1152.6 17.2 L1159.6 15.9 L1163.1 16.7 L1170.0 17.2 L1176.6 18.1 L1182.5 15.7 L1186.7 14.2 L1191.5 15.0 L1197.6 13.8 L1203.7 15.6 L1210.6 14.7 L1216.3 14.0 L1220.5 14.1 L1227.3 15.0 L1231.4 14.4 L1238.6 16.7 L1242.2 16.3 L1247.7 16.9 L1254.7 13.9 L1259.1 16.2 L1265.9 15.3 L1270.3 16.3 L1278.2 15.9 L1283.8 13.5 L1287.8 15.4 L1294.9 14.6 L1300.9 13.0 L1304.7 15.3 L1311.5 16.0 L1317.4 14.1 L1323.1 14.8 L1328.7 14.2 L1331.9 14.7 L1337.5 14.0 L1344.4 15.3 L1350.7 16.5 L1354.2 15.8 L1362.5 13.8 L1365.9 14.3 L1372.5 14.0 L1379.5 13.6 L1383.7 10.3 L1390.1 11.7 L1396.5 11.2 L1400.4 11.3 L1407.6 11.3 L1412.0 8.8 L1416.6 7.9 L1422.5 11.2 L1429.0 8.6 L1433.4 9.8 L1440.0 11.0 L1440 40 Z" fill="#3a1520"/><path class="rim" d="M0.0 25.2 L6.5 25.8 L11.0 25.9 L16.5 25.9 L23.0 24.1 L29.4 26.7 L33.9 27.1 L40.5 26.3 L45.8 26.4 L49.5 25.9 L54.8 25.2 L60.9 26.1 L68.7 24.4 L73.3 24.5 L80.2 24.3 L83.4 23.9 L89.9 23.2 L95.5 21.9 L100.1 23.6 L105.8 22.9 L112.7 24.5 L117.1 23.5 L122.6 24.1 L130.8 26.6 L133.7 27.6 L140.1 26.5 L147.1 25.4 L151.2 25.4 L157.8 27.9 L162.1 27.7 L169.0 26.0 L173.1 26.6 L178.7 27.5 L184.9 27.2 L192.0 24.8 L196.2 25.2 L202.4 24.7 L209.6 24.3 L213.3 26.4 L219.2 25.1 L224.8 24.5 L229.6 26.8 L236.2 25.9 L241.7 25.5 L246.4 25.1 L253.4 26.7 L259.3 26.9 L265.2 28.8 L269.6 28.6 L274.6 28.4 L280.6 27.8 L287.8 28.8 L292.2 27.1 L298.3 25.5 L302.5 24.3 L308.3 25.6 L314.4 25.4 L320.0 26.3 L327.0 27.8 L332.8 27.2 L336.1 29.0 L344.0 27.0 L348.0 27.8 L353.5 29.7 L360.4 28.0 L364.9 27.5 L371.4 28.0 L376.4 27.5 L382.0 27.7 L387.6 26.9 L393.9 28.9 L400.7 28.5 L404.6 28.1 L409.5 26.2 L415.4 27.5 L421.1 26.9 L426.4 28.5 L433.5 27.8 L439.1 28.4 L445.7 26.0 L451.1 27.5 L456.3 25.4 L462.6 25.6 L465.7 25.9 L472.0 26.5 L478.5 26.9 L484.9 27.3 L489.0 25.8 L495.0 26.3 L501.0 26.0 L505.8 25.1 L511.5 26.6 L518.9 26.5 L522.7 25.4 L530.2 27.5 L535.4 26.7 L540.1 26.0 L545.6 23.9 L551.4 27.0 L556.5 25.6 L561.4 25.7 L567.8 26.4 L573.8 25.8 L578.9 23.8 L585.9 24.1 L591.0 25.2 L595.1 23.2 L603.0 24.0 L608.4 23.1 L613.8 21.0 L617.6 22.7 L625.1 21.2 L629.9 22.6 L636.8 20.5 L642.7 23.6 L646.4 22.4 L651.5 22.4 L657.2 21.7 L664.2 24.0 L669.1 24.0 L673.8 22.5 L682.1 20.0 L685.4 20.8 L691.1 22.1 L697.6 19.8 L702.6 21.4 L709.1 20.3 L715.2 20.5 L720.3 19.9 L726.9 18.5 L732.0 21.1 L738.3 18.2 L741.6 18.9 L749.2 19.6 L753.7 19.6 L759.4 20.9 L764.9 19.4 L769.7 20.6 L775.1 20.3 L780.7 20.3 L788.0 20.8 L793.4 20.1 L797.7 18.6 L803.0 19.1 L809.6 18.8 L814.3 20.0 L822.3 17.1 L827.9 18.9 L833.1 19.2 L839.5 17.3 L844.8 19.6 L850.0 20.9 L856.4 17.7 L859.9 19.8 L866.5 19.1 L872.0 19.1 L876.3 17.4 L882.5 18.2 L888.9 17.7 L893.9 19.2 L898.8 17.9 L907.1 19.9 L910.3 19.1 L916.3 19.6 L923.6 20.7 L926.7 20.3 L935.1 19.6 L938.9 18.6 L944.4 21.5 L950.1 19.1 L955.9 20.9 L960.4 17.9 L968.1 18.0 L972.4 19.9 L978.6 20.0 L984.9 20.0 L990.2 22.1 L996.4 21.6 L1000.1 20.2 L1007.3 19.9 L1011.9 18.5 L1017.7 21.0 L1023.5 18.5 L1028.9 17.6 L1035.8 17.8 L1040.9 20.6 L1046.2 21.1 L1051.9 19.0 L1057.3 18.2 L1063.4 19.8 L1069.0 19.3 L1073.8 21.1 L1080.4 20.7 L1085.0 18.9 L1091.1 18.6 L1097.8 18.2 L1101.4 17.2 L1107.6 17.6 L1114.7 19.4 L1119.6 19.9 L1124.5 18.1 L1131.3 18.5 L1136.1 17.3 L1142.8 19.4 L1146.9 19.5 L1152.6 17.2 L1159.6 15.9 L1163.1 16.7 L1170.0 17.2 L1176.6 18.1 L1182.5 15.7 L1186.7 14.2 L1191.5 15.0 L1197.6 13.8 L1203.7 15.6 L1210.6 14.7 L1216.3 14.0 L1220.5 14.1 L1227.3 15.0 L1231.4 14.4 L1238.6 16.7 L1242.2 16.3 L1247.7 16.9 L1254.7 13.9 L1259.1 16.2 L1265.9 15.3 L1270.3 16.3 L1278.2 15.9 L1283.8 13.5 L1287.8 15.4 L1294.9 14.6 L1300.9 13.0 L1304.7 15.3 L1311.5 16.0 L1317.4 14.1 L1323.1 14.8 L1328.7 14.2 L1331.9 14.7 L1337.5 14.0 L1344.4 15.3 L1350.7 16.5 L1354.2 15.8 L1362.5 13.8 L1365.9 14.3 L1372.5 14.0 L1379.5 13.6 L1383.7 10.3 L1390.1 11.7 L1396.5 11.2 L1400.4 11.3 L1407.6 11.3 L1412.0 8.8 L1416.6 7.9 L1422.5 11.2 L1429.0 8.6 L1433.4 9.8 L1440.0 11.0 L1440.0 14.4 L1433.4 13.5 L1429.0 12.4 L1422.5 15.1 L1416.6 10.2 L1412.0 11.6 L1407.6 14.3 L1400.4 13.7 L1396.5 15.2 L1390.1 14.9 L1383.7 13.6 L1379.5 16.5 L1372.5 18.5 L1365.9 17.7 L1362.5 16.7 L1354.2 18.4 L1350.7 19.9 L1344.4 17.9 L1337.5 17.5 L1331.9 18.0 L1328.7 16.2 L1323.1 18.3 L1317.4 16.8 L1311.5 19.6 L1304.7 17.4 L1300.9 15.3 L1294.9 17.4 L1287.8 18.7 L1283.8 17.1 L1278.2 19.5 L1270.3 20.3 L1265.9 17.4 L1259.1 18.1 L1254.7 16.4 L1247.7 20.9 L1242.2 20.5 L1238.6 19.1 L1231.4 17.3 L1227.3 17.2 L1220.5 17.3 L1216.3 17.4 L1210.6 17.7 L1203.7 20.0 L1197.6 16.9 L1191.5 17.4 L1186.7 16.9 L1182.5 19.9 L1176.6 21.7 L1170.0 19.8 L1163.1 21.1 L1159.6 18.7 L1152.6 19.3 L1146.9 23.1 L1142.8 22.7 L1136.1 20.7 L1131.3 20.9 L1124.5 21.1 L1119.6 24.4 L1114.7 21.6 L1107.6 20.1 L1101.4 20.8 L1097.8 20.1 L1091.1 22.6 L1085.0 22.6 L1080.4 23.6 L1073.8 24.8 L1069.0 22.7 L1063.4 23.2 L1057.3 22.2 L1051.9 23.4 L1046.2 25.4 L1040.9 22.7 L1035.8 21.7 L1028.9 21.4 L1023.5 21.8 L1017.7 25.5 L1011.9 21.3 L1007.3 23.1 L1000.1 22.2 L996.4 23.6 L990.2 24.4 L984.9 24.1 L978.6 23.8 L972.4 22.6 L968.1 22.2 L960.4 19.8 L955.9 24.8 L950.1 21.6 L944.4 24.5 L938.9 22.1 L935.1 23.1 L926.7 23.4 L923.6 23.7 L916.3 23.2 L910.3 21.3 L907.1 22.9 L898.8 21.8 L893.9 22.1 L888.9 22.0 L882.5 22.5 L876.3 19.7 L872.0 22.9 L866.5 21.7 L859.9 23.7 L856.4 20.2 L850.0 23.6 L844.8 22.1 L839.5 21.6 L833.1 22.4 L827.9 23.4 L822.3 19.1 L814.3 23.1 L809.6 21.3 L803.0 22.7 L797.7 22.4 L793.4 23.8 L788.0 23.7 L780.7 24.0 L775.1 22.1 L769.7 24.2 L764.9 23.2 L759.4 23.2 L753.7 23.0 L749.2 22.8 L741.6 21.4 L738.3 21.1 L732.0 22.9 L726.9 20.5 L720.3 24.1 L715.2 24.7 L709.1 24.5 L702.6 25.2 L697.6 23.9 L691.1 26.3 L685.4 23.6 L682.1 22.3 L673.8 25.9 L669.1 26.9 L664.2 28.3 L657.2 23.8 L651.5 25.5 L646.4 26.5 L642.7 25.7 L636.8 24.2 L629.9 27.0 L625.1 24.6 L617.6 25.0 L613.8 23.0 L608.4 25.7 L603.0 27.3 L595.1 27.2 L591.0 28.8 L585.9 27.9 L578.9 27.3 L573.8 30.3 L567.8 28.9 L561.4 27.9 L556.5 27.5 L551.4 30.7 L545.6 27.2 L540.1 30.4 L535.4 30.0 L530.2 32.0 L522.7 29.3 L518.9 29.5 L511.5 30.8 L505.8 28.7 L501.0 28.4 L495.0 28.6 L489.0 28.0 L484.9 31.4 L478.5 29.2 L472.0 30.5 L465.7 30.3 L462.6 28.7 L456.3 28.8 L451.1 30.1 L445.7 29.0 L439.1 31.4 L433.5 30.4 L426.4 32.1 L421.1 30.0 L415.4 30.2 L409.5 29.8 L404.6 32.3 L400.7 32.6 L393.9 32.9 L387.6 29.9 L382.0 31.4 L376.4 29.7 L371.4 30.0 L364.9 30.0 L360.4 31.3 L353.5 33.3 L348.0 30.9 L344.0 29.5 L336.1 31.1 L332.8 30.1 L327.0 31.9 L320.0 28.8 L314.4 27.3 L308.3 29.1 L302.5 27.8 L298.3 29.1 L292.2 31.0 L287.8 31.1 L280.6 30.4 L274.6 32.0 L269.6 31.8 L265.2 31.0 L259.3 29.4 L253.4 28.7 L246.4 27.6 L241.7 29.0 L236.2 29.8 L229.6 29.4 L224.8 27.4 L219.2 28.7 L213.3 29.8 L209.6 27.4 L202.4 28.8 L196.2 28.2 L192.0 28.9 L184.9 29.6 L178.7 30.3 L173.1 30.6 L169.0 28.7 L162.1 31.9 L157.8 29.8 L151.2 29.4 L147.1 29.5 L140.1 29.6 L133.7 30.0 L130.8 28.9 L122.6 27.5 L117.1 26.6 L112.7 26.9 L105.8 24.9 L100.1 26.3 L95.5 26.2 L89.9 25.1 L83.4 28.0 L80.2 28.1 L73.3 28.0 L68.7 26.8 L60.9 28.3 L54.8 27.8 L49.5 28.2 L45.8 29.7 L40.5 28.5 L33.9 29.6 L29.4 30.7 L23.0 27.2 L16.5 28.3 L11.0 29.2 L6.5 29.8 L0.0 29.4 Z"/></svg>
+  <svg class="letras" aria-hidden="true"><g id="letras-g"></g></svg>
+  <div class="wrap">
     <h2>Shows</h2>
-    <p class="note">three ways to bring the music to your stage</p>
+    <p class="note" data-pt="dois formatos para levar a música ao teu palco">two ways to bring the music to your stage</p>
     <div class="cards">
-      <div class="card"><h3>Voice &amp; guitar</h3><p>Just his voice and the nylon guitar. An intimate journey through his own songs, for listening rooms and cultural venues.</p><small>45 min → 2 h</small></div>
-      <div class="card"><h3>Voice, guitar &amp; loops</h3><p>The full solo setup: loop station and electronics build the rhythm, the bass and the voices live. For festivals and dance floors.</p><small>45 min → 2 h</small></div>
-      <div class="card"><h3>With band</h3><p>The songs with a band, for bigger stages and festivals.</p><small>on request</small></div>
+      <div class="card"><h3 data-pt="Voz &amp; violão">Voice &amp; guitar</h3><p data-pt="A voz, o violão de nylon e as canções dele. Para salas de escuta, espaços culturais e festivais.">His voice, the nylon guitar and his own songs. For listening rooms, cultural venues and festivals.</p><small>45 min → 2 h</small></div>
+      <div class="card"><h3 data-pt="Com banda">With band</h3><p data-pt="As canções com banda, para palcos maiores e festivais.">The songs with a band, for bigger stages and festivals.</p><small data-pt="sob consulta">on request</small></div>
     </div>
-    <p style="margin:18px 0 0;color:var(--mute)">Also available: <b style="color:var(--vi);font-weight:500">Breath of Sound</b>, guided breathing, voice and live acoustic loops for deep relaxation (60 → 90 min).</p>
-    <h3 class="pa-h">Played at</h3>
+    <p class="extra" data-pt="Também disponível: &lt;b&gt;Breath of Sound&lt;/b&gt;, respiração guiada, voz e loops acústicos ao vivo para relaxamento profundo (60 → 90 min).">Also available: <b>Breath of Sound</b>, guided breathing, voice and live acoustic loops for deep relaxation (60 → 90 min).</p>
+    <h3 class="h3" style="color:var(--vi);margin-top:60px" data-pt="Já tocou em">Played at</h3>
     <ul class="pa">
-      <li><b>Opened for Paul Isaac</b><span>House of the Rising Mojo, Ericeira, 2026</span></li>
-      <li><b>The Good Company bookstore</b><span>Lisbon, 2026</span></li>
-      <li><b>Les Jouissives festival</b><span>Château de Villette, Orléans, France, 2025</span></li>
-      <li><b>Sacred Soul Fest</b><span>Portugal, 2025 · same lineup as Alex Serra</span></li>
+      <li><b data-pt="Abriu para Paul Isaac">Opened for Paul Isaac</b><span>House of the Rising Mojo, Ericeira, 2026</span></li>
+      <li><b data-pt="Livraria The Good Company">The Good Company bookstore</b><span data-pt="Lisboa, 2026">Lisbon, 2026</span></li>
+      <li><b>Les Jouissives festival</b><span data-pt="Château de Villette, Orléans, França, 2025">Château de Villette, Orléans, France, 2025</span></li>
+      <li><b>Sacred Soul Fest</b><span data-pt="Portugal, 2025 · no mesmo line-up que Alex Serra">Portugal, 2025 · same lineup as Alex Serra</span></li>
       <li><b>Surf Farm Festival</b><span>Portugal, 2024–25 · 3×</span></li>
-      <li><b>Coração de Cacau festival</b><span>Lisbon, 2026</span></li>
+      <li><b>Coração de Cacau festival</b><span data-pt="Lisboa, 2026">Lisbon, 2026</span></li>
       <li><b>Time for Humanity</b><span>Ericeira, 2025</span></li>
       <li><b>Sofar Sounds</b><span>Algarve, 2026</span></li>
       <li><b>Secret Sundown Session</b><span>Shareland, 2025</span></li>
-      <li><b>1399</b><span>Lisbon, 2025 · release concerts for “Ágape” and “Mensageiro”</span></li>
-      <li><b>Cozy Concerts</b><span>Lisbon, 2025</span></li>
-      <li><b>Inner Spaces</b><span>Biblioteca de Alcântara, Lisbon</span></li>
-      <li><b>BOTA · Casa do Comum · Isolab · Honey Sessions</b><span>Lisbon</span></li>
+      <li><b>1399</b><span data-pt="Lisboa, 2025 · shows de lançamento de “Ágape” e “Mensageiro”">Lisbon, 2025 · release concerts for “Ágape” and “Mensageiro”</span></li>
+      <li><b>Cozy Concerts</b><span data-pt="Lisboa, 2025">Lisbon, 2025</span></li>
+      <li><b>Inner Spaces</b><span data-pt="Biblioteca de Alcântara, Lisboa">Biblioteca de Alcântara, Lisbon</span></li>
+      <li><b>BOTA · Casa do Comum · Isolab · Honey Sessions</b><span data-pt="Lisboa">Lisbon</span></li>
       <li><b>NECA cave concerts</b><span>2024–26 · 4×</span></li>
     </ul>
   </div>
 </section>
 
-<section class="band" style="padding-top:0" id="rider">
-  <div class="wrap page two" style="align-items:start">
-    <div>
-      <h2>Rider</h2>
-      <p class="note">simple: 3 channels and a chair</p>
-      <table class="st">
-        <thead><tr><th>Ch</th><th>Source</th><th>Connection</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>Lead vocal</td><td>SM58 or similar, boom stand</td></tr>
-          <tr><td>2</td><td>Loop station L</td><td>DI / balanced line</td></tr>
-          <tr><td>3</td><td>Loop station R</td><td>DI / balanced line</td></tr>
-        </tbody>
-      </table>
-      <ul class="clean">
-        <li><b>Artist brings:</b> guitar, BOSS RC-600, Mooer GE1000, Maschine MK3, pedals, own DI</li>
-        <li><b>Venue:</b> 1 wedge, armless chair, a small table for the gear (full setup), 230 V on stage, 2 × 2 m</li>
-        <li><b>Sound check:</b> 1 h</li>
-      </ul>
+
+<section class="dark pad" id="presskit">
+  <div class="wrap">
+    <h2>Press kit</h2>
+    <p class="note" data-pt="tudo para programadores e imprensa">everything for promoters and press</p>
+    <div class="pk">
+      <a href="GabrielFalcao-OneSheet.pdf" data-pt="&lt;b&gt;One-sheet&lt;/b&gt;Resumo em PDF de 1 página: bio, palcos, formatos e contato"><b>One-sheet</b>1-page PDF: bio, stages, formats and contact</a>
+      <a target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1EukIVmKevo2VK7CjyG4Lf76ua8T052v8" data-pt="&lt;b&gt;Fotos de imprensa&lt;/b&gt;Download em alta resolução, com créditos"><b>Press photos</b>High-res download, with credits</a>
+      <a href="GabrielFalcao-PressKit.pdf" data-pt="&lt;b&gt;Press kit&lt;/b&gt;Tudo numa página: bio, shows, rider e mapa de palco"><b>Press kit</b>All on one page: bio, shows, rider and stage plot</a>
+      <a href="#watch" data-pt="&lt;b&gt;Vídeos&lt;/b&gt;O show inteiro em 4 minutos"><b>Live video</b>The whole show in 4 minutes</a>
     </div>
-    <div id="booking">
-      <h2>Booking</h2>
-      <p class="note">let's make it happen</p>
-      <div class="contact">
-        <a href="mailto:gabrielfalcaomusic@gmail.com" data-goatcounter-click="epk-email"><b>Email</b>gabrielfalcaomusic<wbr>@gmail.com</a>
-        <a target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1EukIVmKevo2VK7CjyG4Lf76ua8T052v8" data-goatcounter-click="epk-fotos"><b>Press photos</b>High-res download</a>
-        <a href="GabrielFalcao-OneSheet.pdf" data-goatcounter-click="epk-one-sheet"><b>One-sheet</b>1-page PDF</a>
+    <div id="rider">
+      <h3 class="rt">Rider</h3>
+      <p class="note" data-pt="por formato de show">by show format</p>
+      <div class="rgrid">
+      <div class="rf">
+        <h3 data-pt="Voz &amp; violão">Voice &amp; guitar</h3>
+        <table>
+          <thead><tr><th>Ch</th><th data-pt="Fonte">Source</th><th data-pt="Ligação">Connection</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td data-pt="Voz principal">Lead vocal</td><td data-pt="SM58 ou similar, pedestal girafa">SM58 or similar, boom stand</td></tr>
+            <tr><td>2</td><td data-pt="Violão de nylon">Nylon guitar</td><td data-pt="DI / linha balanceada">DI / balanced line</td></tr>
+          </tbody>
+        </table>
+        <ul class="clean">
+          <li data-pt="&lt;b&gt;A casa:&lt;/b&gt; 1 retorno, cadeira sem braço, 230 V no palco"><b>Venue:</b> 1 wedge, armless chair, 230 V on stage</li>
+          <li data-pt="&lt;b&gt;Passagem de som:&lt;/b&gt; 45 min"><b>Sound check:</b> 45 min</li>
+        </ul>
       </div>
-      <p class="sign">with music, Gabriel</p>
-      <p style="margin:18px 0 0;font-size:14px;color:var(--mute)">Photo at Good Company, Lisbon: Lauren. “From the heart” photo at BOTA, Lisbon: Douglas Cestari.</p>
+      <div class="rf">
+        <h3 data-pt="Voz, violão &amp; equipamento completo">Voice, guitar &amp; full gear</h3>
+        <table>
+          <thead><tr><th>Ch</th><th data-pt="Fonte">Source</th><th data-pt="Ligação">Connection</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td data-pt="Voz principal">Lead vocal</td><td data-pt="SM58 ou similar, pedestal girafa">SM58 or similar, boom stand</td></tr>
+            <tr><td>2</td><td data-pt="Saída L">Stereo out L</td><td data-pt="DI / linha balanceada">DI / balanced line</td></tr>
+            <tr><td>3</td><td data-pt="Saída R">Stereo out R</td><td data-pt="DI / linha balanceada">DI / balanced line</td></tr>
+          </tbody>
+        </table>
+        <ul class="clean">
+          <li data-pt="&lt;b&gt;O artista leva:&lt;/b&gt; violão, BOSS RC-600, Mooer GE1000, Maschine MK3, pedais, DI próprio"><b>Artist brings:</b> guitar, BOSS RC-600, Mooer GE1000, Maschine MK3, pedals, own DI</li>
+          <li data-pt="&lt;b&gt;A casa:&lt;/b&gt; 1 retorno, cadeira sem braço, uma mesinha para o equipamento, 230 V no palco, 2 × 2 m"><b>Venue:</b> 1 wedge, armless chair, a small table for the gear, 230 V on stage, 2 × 2 m</li>
+          <li data-pt="&lt;b&gt;Passagem de som:&lt;/b&gt; 1 h"><b>Sound check:</b> 1 h</li>
+        </ul>
+      </div>
+      <div class="rf">
+        <h3 data-pt="Com banda">With band</h3>
+        <p data-pt="Rider completo sob consulta, conforme a formação.">Full rider on request, depending on the line-up.</p>
+      </div>
+      </div>
+
+      <h3 class="rt pt" data-pt="Mapa de palco">Stage plot</h3>
+      <div class="plots">
+        <figure><figcaption class="plt" data-pt="Voz &amp; violão">Voice &amp; guitar</figcaption><svg class="plot" viewBox="0 0 360 250" role="img" aria-label="Stage plot" font-family="Josefin Sans, sans-serif"><rect x="10" y="10" width="340" height="190" rx="8" fill="none" stroke="#8a3a4f" stroke-width="1.5" stroke-dasharray="5 4"/><text x="22" y="28" fill="#8a3a4f" font-size="10" letter-spacing="1.5">STAGE</text><g stroke="#e2c2cb" fill="none" stroke-width="1.5"><rect x="166" y="22" width="28" height="16" rx="3"/></g><text x="180" y="34" fill="#fbf1e1" font-size="8" text-anchor="middle">230V</text><g stroke="#e2c2cb" fill="none" stroke-width="1.6"><rect x="160" y="78" width="40" height="36" rx="5"/><circle cx="180" cy="96" r="11" fill="#e2c2cb" fill-opacity=".25"/></g><text x="180" y="72" fill="#fbf1e1" font-size="9" text-anchor="middle">Gabriel · chair</text><g stroke="#e2c2cb" fill="none" stroke-width="1.4"><ellipse cx="150" cy="122" rx="12" ry="9" transform="rotate(-25 150 122)"/><line x1="160" y1="116" x2="196" y2="100"/></g><g stroke="#e2c2cb" stroke-width="1.6"><line x1="214" y1="140" x2="190" y2="112"/><circle cx="214" cy="140" r="3" fill="#e2c2cb"/></g><circle cx="190" cy="112" r="4" fill="#fbf1e1"/><text x="222" y="146" fill="#fbf1e1" font-size="9">1 · vocal (boom)</text><g stroke="#e2c2cb" fill="none" stroke-width="1.5"><rect x="112" y="128" width="22" height="14" rx="2"/></g><text x="123" y="138" fill="#fbf1e1" font-size="7.5" text-anchor="middle">DI</text><text x="102" y="156" fill="#fbf1e1" font-size="9">2 · guitar DI</text><path d="M160 170 L200 170 L194 188 L166 188 Z" fill="none" stroke="#e2c2cb" stroke-width="1.6"/><text x="180" y="183" fill="#fbf1e1" font-size="8" text-anchor="middle">wedge</text><text x="180" y="230" fill="#8a3a4f" font-size="10" letter-spacing="2" text-anchor="middle">▼ AUDIENCE ▼</text></svg></figure>
+        <figure><figcaption class="plt" data-pt="Equipamento completo">Full gear</figcaption><svg class="plot" viewBox="0 0 360 250" role="img" aria-label="Stage plot" font-family="Josefin Sans, sans-serif"><rect x="10" y="10" width="340" height="190" rx="8" fill="none" stroke="#8a3a4f" stroke-width="1.5" stroke-dasharray="5 4"/><text x="22" y="28" fill="#8a3a4f" font-size="10" letter-spacing="1.5">STAGE · 2 × 2 m</text><g stroke="#e2c2cb" fill="none" stroke-width="1.5"><rect x="166" y="22" width="28" height="16" rx="3"/></g><text x="180" y="34" fill="#fbf1e1" font-size="8" text-anchor="middle">230V</text><g stroke="#e2c2cb" fill="none" stroke-width="1.6"><rect x="160" y="78" width="40" height="36" rx="5"/><circle cx="180" cy="96" r="11" fill="#e2c2cb" fill-opacity=".25"/></g><text x="180" y="72" fill="#fbf1e1" font-size="9" text-anchor="middle">Gabriel · chair</text><g stroke="#e2c2cb" fill="none" stroke-width="1.4"><ellipse cx="150" cy="122" rx="12" ry="9" transform="rotate(-25 150 122)"/><line x1="160" y1="116" x2="196" y2="100"/></g><g stroke="#e2c2cb" stroke-width="1.6"><line x1="214" y1="140" x2="190" y2="112"/><circle cx="214" cy="140" r="3" fill="#e2c2cb"/></g><circle cx="190" cy="112" r="4" fill="#fbf1e1"/><text x="222" y="146" fill="#fbf1e1" font-size="9">1 · vocal (boom)</text><g stroke="#e2c2cb" fill="none" stroke-width="1.5"><rect x="236" y="62" width="96" height="62" rx="4"/></g><text x="284" y="56" fill="#fbf1e1" font-size="9" text-anchor="middle">small table</text><text x="284" y="80" fill="#fbf1e1" font-size="9" text-anchor="middle">RC-600</text><text x="284" y="96" fill="#fbf1e1" font-size="9" text-anchor="middle">GE1000</text><text x="284" y="112" fill="#fbf1e1" font-size="9" text-anchor="middle">MK3</text><g stroke="#e2c2cb" fill="none" stroke-width="1.5"><rect x="240" y="160" width="22" height="14" rx="2"/><rect x="268" y="160" width="22" height="14" rx="2"/></g><text x="251" y="170" fill="#fbf1e1" font-size="7.5" text-anchor="middle">L</text><text x="279" y="170" fill="#fbf1e1" font-size="7.5" text-anchor="middle">R</text><text x="296" y="171" fill="#fbf1e1" font-size="9">2–3 · DI</text><path d="M262 124 Q262 145 256 160 M300 124 Q300 145 280 160" stroke="#8a3a4f" fill="none" stroke-width="1" stroke-dasharray="3 3"/><path d="M160 170 L200 170 L194 188 L166 188 Z" fill="none" stroke="#e2c2cb" stroke-width="1.6"/><text x="180" y="183" fill="#fbf1e1" font-size="8" text-anchor="middle">wedge</text><text x="180" y="230" fill="#8a3a4f" font-size="10" letter-spacing="2" text-anchor="middle">▼ AUDIENCE ▼</text></svg></figure>
+        <figure><figcaption class="plt" data-pt="Com banda (exemplo)">With band (example)</figcaption><svg class="plot" viewBox="0 0 420 270" role="img" aria-label="Stage plot with band" font-family="Josefin Sans, sans-serif"><rect x="10" y="10" width="400" height="215" rx="8" fill="none" stroke="#8a3a4f" stroke-width="1.5" stroke-dasharray="5 4"/><text x="22" y="28" fill="#8a3a4f" font-size="10" letter-spacing="1.5">STAGE · BAND</text><rect x="170" y="36" width="80" height="56" rx="4" fill="none" stroke="#e2c2cb" stroke-width="1.3" stroke-dasharray="2 3"/><text x="210" y="47" fill="#8a3a4f" font-size="7.5" text-anchor="middle">riser</text><g fill="none" stroke="#e2c2cb" stroke-width="1.3"><circle cx="190" cy="62" r="7"/><circle cx="230" cy="62" r="7"/><circle cx="210" cy="76" r="9"/></g><text x="210" y="104" fill="#fbf1e1" font-size="9" text-anchor="middle">drums</text><circle cx="100" cy="70" r="12" fill="#e2c2cb" fill-opacity=".25" stroke="#e2c2cb" stroke-width="1.5"/><text x="100" y="94" fill="#fbf1e1" font-size="9" text-anchor="middle">bass</text><rect x="66" y="44" width="18" height="14" rx="2" fill="none" stroke="#e2c2cb" stroke-width="1.3"/><text x="75" y="40" fill="#8a3a4f" font-size="7" text-anchor="middle">amp</text><rect x="300" y="58" width="56" height="14" rx="2" fill="none" stroke="#e2c2cb" stroke-width="1.3"/><circle cx="328" cy="92" r="10" fill="#e2c2cb" fill-opacity=".25" stroke="#e2c2cb" stroke-width="1.5"/><text x="328" y="114" fill="#fbf1e1" font-size="9" text-anchor="middle">keys</text><circle cx="110" cy="150" r="12" fill="#e2c2cb" fill-opacity=".25" stroke="#e2c2cb" stroke-width="1.5"/><text x="110" y="174" fill="#fbf1e1" font-size="9" text-anchor="middle">percussion</text><path d="M96 186 L124 186 L120 196 L100 196 Z" fill="none" stroke="#e2c2cb" stroke-width="1.3"/><circle cx="210" cy="150" r="13" fill="#e2c2cb" fill-opacity=".25" stroke="#e2c2cb" stroke-width="1.5"/><text x="210" y="175" fill="#fbf1e1" font-size="9" text-anchor="middle">Gabriel · vocal + guitar</text><path d="M196 186 L224 186 L220 196 L200 196 Z" fill="none" stroke="#e2c2cb" stroke-width="1.3"/><circle cx="310" cy="150" r="12" fill="#e2c2cb" fill-opacity=".25" stroke="#e2c2cb" stroke-width="1.5"/><text x="310" y="174" fill="#fbf1e1" font-size="9" text-anchor="middle">horn</text><path d="M296 186 L324 186 L320 196 L300 196 Z" fill="none" stroke="#e2c2cb" stroke-width="1.3"/><path d="M86 104 L114 104 L110 114 L90 114 Z" fill="none" stroke="#e2c2cb" stroke-width="1.3"/><path d="M314 124 L342 124 L338 134 L318 134 Z" fill="none" stroke="#e2c2cb" stroke-width="1.3"/><path d="M244 104 L272 104 L268 114 L248 114 Z" fill="none" stroke="#e2c2cb" stroke-width="1.3"/><text x="210" y="252" fill="#8a3a4f" font-size="10" letter-spacing="2" text-anchor="middle">▼ AUDIENCE ▼</text></svg></figure>
+      </div>
     </div>
   </div>
 </section>
+
+<section class="dark pad" id="bk">
+  <div class="wrap bk">
+    <div id="booking">
+      <h2 data-pt="Contratar">Booking</h2>
+      <p class="note" data-pt="bora fazer acontecer">let's make it happen</p>
+      <div class="contact">
+        <a href="mailto:gabrielfalcaomusic@gmail.com"><b>Email</b>gabrielfalcaomusic<wbr>@gmail.com</a>
+      </div>
+      <p class="sign" data-pt="com música, Gabriel">with music, Gabriel</p>
+      <ul class="credit">
+        <li data-pt="Foto na The Good Company, Lisboa: Lauren Pérez">Photo at The Good Company, Lisbon: Lauren Pérez</li>
+        <li data-pt="Foto da floresta (camisa verde): Joe Photography">Forest photo (green shirt): Joe Photography</li>
+        <li data-pt="Foto “From the heart” no BOTA, Lisboa: Douglas Cestari">“From the heart” photo at BOTA, Lisbon: Douglas Cestari</li>
+      </ul>
+  </div>
+</section>
+</main>
+
 <footer class="foot">
+  <div class="rule"><span></span><svg viewBox="0 0 64 64" fill="none" stroke="#e2c2cb" stroke-width="2" aria-hidden="true"><circle cx="32" cy="32" r="7"/><path d="M32 6c6 8 6 14 0 19-6-5-6-11 0-19zM32 58c6-8 6-14 0-19-6 5-6 11 0 19zM6 32c8-6 14-6 19 0-5 6-11 6-19 0zM58 32c-8-6-14-6-19 0 5 6 11 6 19 0z"/></svg><span></span></div>
   <p class="fn">Gabriel Falcão</p>
-  <p>Brazilian roots singer-songwriter · Lisbon</p>
-  <p>© 2026 Gabriel Falcão. All rights reserved. · <a href="mailto:gabrielfalcaomusic@gmail.com">gabrielfalcaomusic@gmail.com</a></p>
+  <p data-pt="Cantor e compositor brasileiro · Lisboa">Brazilian roots singer-songwriter · Lisbon</p>
+  <p>© 2026 Gabriel Falcão · <a href="mailto:gabrielfalcaomusic@gmail.com">gabrielfalcaomusic@gmail.com</a></p>
 </footer>
-<script>{for(const t of document.querySelectorAll('.st')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i])}}</script>
-<script data-goatcounter="https://gabrielfalcaomusic.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="letras.js?v=6" defer></script>
+<script>
+(function(){var els=[].slice.call(document.querySelectorAll('[data-pt]'));els.forEach(function(e){e.dataset.en=e.innerHTML});
+var b=document.querySelector('.lang');
+function set(l){els.forEach(function(e){e.innerHTML=l==='pt'?e.dataset.pt:e.dataset.en});document.documentElement.lang=l==='pt'?'pt-BR':'en';
+ b.querySelectorAll('span').forEach(function(x){x.classList.toggle('on',x.dataset.l===l)});try{localStorage.setItem('gf-lang',l)}catch(e){}}
+var l='en';try{l=localStorage.getItem('gf-lang')||l}catch(e){}
+set(l);b.addEventListener('click',function(){set(document.documentElement.lang==='en'?'pt':'en')});})();
+</script>
+<script>(function(){var t=document.querySelector(".top");function f(){document.documentElement.style.setProperty("--toph",t.offsetHeight+"px")}f();addEventListener("resize",f);addEventListener("load",f);if(window.ResizeObserver)new ResizeObserver(f).observe(t)})();</script>
 </body>
 </html>
