@@ -26,7 +26,7 @@ h2{font-size:clamp(54px,6.4vw,88px);color:var(--vi)}
 .dark :focus-visible{outline-color:var(--page)}
 
 /* papel antigo manchado de café */
-.paper{position:relative;background-color:var(--paper);background-image:url(papel-envelhecido.jpg);background-size:1024px 1024px;background-repeat:repeat}
+.paper{position:relative;background-color:var(--paper);background-image:linear-gradient(rgb(244 230 204 / .35),rgb(244 230 204 / .35)),url(papel-envelhecido.jpg);background-size:auto,1024px 1024px;background-repeat:repeat}
 
 /* header */
 .top{position:sticky;top:0;z-index:20;background:var(--night);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;padding:12px max(4vw,20px);color:var(--page)}
@@ -60,6 +60,9 @@ h2{font-size:clamp(54px,6.4vw,88px);color:var(--vi)}
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.2 -.5'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.2 -.5'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
 #shows>.wrap{position:relative;z-index:2}
+.paper::before{opacity:.75}
+.paper.shows{background-image:linear-gradient(rgb(244 230 204 / .62),rgb(244 230 204 / .62)),url(papel-envelhecido.jpg)}
+.paper.shows::before{opacity:.45}
 /* abertura curta: chama para a história */
 .hero .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;column-gap:clamp(30px,5vw,70px);row-gap:clamp(18px,2vw,30px);padding:clamp(40px,5vw,70px) max(5vw,20px) clamp(10px,1.5vw,24px)}
 .hero .txt{min-width:0}
