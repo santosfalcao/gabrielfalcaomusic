@@ -10,7 +10,7 @@
 <style>
 /* PRÉVIA v2 (branch visual-festival): papel de café queimado nos fundos claros, abertura curta em storytelling,
    polaroid com fundo vinho, zigue-zague de ponta a ponta, letras andando em Shows, baixar só no hover. */
-:root{--night:#3a1520;--deep:#4a0f1f;--vi:#6e1f33;--n:#8a3a4f;--rose:#e2c2cb;--paper:#f4e6cc;--page:#fbf1e1;--sage:#c9dccd;--ink:#3a1520;--mute:#5e4038;--line:#dcc39c;--coffee:110 62 28}
+:root{--night:#3a1520;--deep:#4a0f1f;--vi:#6e1f33;--n:#8a3a4f;--rose:#e2c2cb;--paper:#ecd9ae;--page:#fbf1e1;--sage:#c9dccd;--ink:#3a1520;--mute:#5e4038;--line:#dcc39c;--coffee:110 62 28}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--night);color:var(--ink);font:300 18px/1.65 "Josefin Sans",system-ui,sans-serif;overflow-x:clip}
@@ -26,16 +26,10 @@ h2{font-size:clamp(54px,6.4vw,88px);color:var(--vi)}
 .dark :focus-visible{outline-color:var(--page)}
 
 /* papel antigo manchado de café */
-.paper{position:relative;background-color:var(--paper);
-  background-image:
-    radial-gradient(ellipse 38% 30% at 8% 12%,rgb(var(--coffee) / .2),transparent 70%),
-    radial-gradient(ellipse 30% 26% at 94% 22%,rgb(var(--coffee) / .16),transparent 70%),
-    radial-gradient(ellipse 34% 28% at 78% 92%,rgb(var(--coffee) / .18),transparent 70%),
-    radial-gradient(ellipse 22% 18% at 30% 80%,rgb(var(--coffee) / .09),transparent 70%),
-    radial-gradient(circle at 86% 64%,transparent 64px,rgb(var(--coffee) / .15) 66px,rgb(var(--coffee) / .05) 72px,transparent 76px),
-    radial-gradient(circle at 14% 58%,transparent 44px,rgb(var(--coffee) / .11) 46px,transparent 52px),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .43 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  box-shadow:inset 0 0 140px rgb(var(--coffee) / .24)}
+.paper{position:relative;background-color:#ecd9ae;background-image:
+    radial-gradient(circle at 86% 64%,transparent 64px,rgb(var(--coffee) / .16) 66px,rgb(var(--coffee) / .05) 72px,transparent 76px),
+    radial-gradient(circle at 12% 30%,transparent 44px,rgb(var(--coffee) / .12) 46px,transparent 52px),
+    url("papel.jpg");background-size:auto,auto,900px auto}
 
 /* header */
 .top{position:sticky;top:0;z-index:20;background:var(--night);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;padding:12px max(4vw,20px);color:var(--page)}
@@ -76,6 +70,7 @@ h2{font-size:clamp(54px,6.4vw,88px);color:var(--vi)}
 .waves{display:block;position:relative;z-index:1;width:100%;height:clamp(200px,26vw,400px);margin:-20px 0 calc(-1 * clamp(40px,5vw,80px))}
 #hello{border-top:0}
 /* zigue-zague: sempre 100% da largura, sem folga */
+.edge{position:absolute;left:0;width:100%;height:40px;z-index:2;display:block}.edge.et{top:0}.edge.eb{bottom:0}
 .torn{display:block;width:100%;height:40px;margin:-1px 0}
 
 /* hello */
@@ -111,7 +106,8 @@ h2{font-size:clamp(54px,6.4vw,88px);color:var(--vi)}
 .vid .th::after{content:"▶";position:absolute;left:50%;top:55%;translate:-50% -50%;width:60px;height:60px;border-radius:50%;background:var(--page);color:var(--vi);display:grid;place-items:center;font-size:18px;padding-left:4px}
 .vid b{display:block;margin-top:16px;font:700 36px/1 "Amatic SC",cursive;text-align:center}
 .vid small{display:block;text-align:center;color:var(--rose);font-size:15px}
-.player{margin-top:60px;background:var(--deep);border-radius:16px;padding:12px}
+.orn{display:flex;align-items:center;gap:16px;max-width:700px;margin:64px auto 0}.orn span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--n),transparent)}.orn svg{width:34px;height:34px;opacity:.8}
+.player{margin-top:44px;background:var(--deep);border-radius:16px;padding:12px}
 .player iframe{display:block;width:100%;height:352px;border:0;border-radius:12px}
 .reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:820px;margin:0 auto}
 .reel{text-decoration:none;color:var(--page);text-align:center}
@@ -120,7 +116,7 @@ h2{font-size:clamp(54px,6.4vw,88px);color:var(--vi)}
 .reel:nth-child(even):hover img{transform:translateY(-10px) scale(1.04) rotate(1deg)}
 .reel b{display:block;margin-top:12px;font:700 32px/1 "Amatic SC",cursive}
 .reel span{font-size:14px;color:var(--rose)}
-.h3{font:700 clamp(40px,4.5vw,58px)/1 "Amatic SC",cursive;margin:80px 0 4px}
+.h3{font:700 clamp(40px,4.5vw,58px)/1 "Amatic SC",cursive;margin:44px 0 4px}
 
 /* galeria: baixar só aparece no hover */
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -259,7 +255,9 @@ ul.clean{list-style:none;padding:0;margin:16px 0 0;font-size:16px}ul.clean li{pa
       <a target="_blank" rel="noopener" class="vid" href="https://www.youtube.com/watch?v=sbFgXCAFQzE"><div class="th"><img src="live-banda.jpg" alt=""></div><b>Ágape — live at BOTA</b><small>Live · 4:08</small></a>
       <a target="_blank" rel="noopener" class="vid" href="https://www.youtube.com/watch?v=eTuzyPM6Owo"><div class="th"><img src="palmas.jpg" alt=""></div><b>A tua voz</b><small>Session · short</small></a>
     </div>
+    <div class="orn" aria-hidden="true"><span></span><svg viewBox="0 0 64 64" fill="none" stroke="#e2c2cb" stroke-width="2"><circle cx="32" cy="32" r="7"/><path d="M32 6c6 8 6 14 0 19-6-5-6-11 0-19zM32 58c6-8 6-14 0-19-6 5-6 11 0 19zM6 32c8-6 14-6 19 0-5 6-11 6-19 0zM58 32c-8-6-14-6-19 0 5 6 11 6 19 0z"/></svg><span></span></div>
     <div class="player"><iframe src="https://open.spotify.com/embed/artist/5NsGzDu4CmYGCzJfWEt3hy?theme=0" title="Gabriel Falcão on Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+    <div class="orn" aria-hidden="true"><span></span><svg viewBox="0 0 64 64" fill="none" stroke="#e2c2cb" stroke-width="2"><circle cx="32" cy="32" r="7"/><path d="M32 6c6 8 6 14 0 19-6-5-6-11 0-19zM32 58c6-8 6-14 0-19-6 5-6 11 0 19zM6 32c8-6 14-6 19 0-5 6-11 6-19 0zM58 32c-8-6-14-6-19 0 5 6 11 6 19 0z"/></svg><span></span></div>
     <h3 class="h3 center">Most watched reels</h3>
     <p class="note center">what people keep coming back to</p>
     <div class="reels">
@@ -267,6 +265,7 @@ ul.clean{list-style:none;padding:0;margin:16px 0 0;font-size:16px}ul.clean li{pa
       <a target="_blank" rel="noopener" class="reel" href="https://www.instagram.com/reel/DfzvBkdDmBj/"><img src="natureza.jpg" alt="" style="object-position:62% 30%"><b>Coragem</b><span>12.5K views · original</span></a>
       <a target="_blank" rel="noopener" class="reel" href="https://www.instagram.com/reel/Dg0Glb4sQRI/"><img src="good-company.jpg" alt="" style="object-position:50% 30%"><b>Higher</b><span>11.2K views · original</span></a>
     </div>
+    <div class="orn" aria-hidden="true"><span></span><svg viewBox="0 0 64 64" fill="none" stroke="#e2c2cb" stroke-width="2"><circle cx="32" cy="32" r="7"/><path d="M32 6c6 8 6 14 0 19-6-5-6-11 0-19zM32 58c6-8 6-14 0-19-6 5-6 11 0 19zM6 32c8-6 14-6 19 0-5 6-11 6-19 0zM58 32c-8-6-14-6-19 0 5 6 11 6 19 0z"/></svg><span></span></div>
     <h3 class="h3 center">Gallery</h3>
     <p class="note center">from the road · hover a photo to download</p>
     <div class="gal">
@@ -280,9 +279,10 @@ ul.clean{list-style:none;padding:0;margin:16px 0 0;font-size:16px}ul.clean li{pa
   </div>
 </section>
 
-<svg class="torn" viewBox="0 0 1440 40" preserveAspectRatio="none" style="background:#3a1520" aria-hidden="true"><path d="M0 40 V22 L36 24 L68 14 L103 21 L159 21 L211 12 L245 21 L274 18 L329 25 L357 28 L413 14 L455 24 L489 16 L518 6 L547 26 L575 18 L616 19 L645 22 L687 20 L746 23 L788 17 L830 27 L872 20 L918 6 L972 23 L1006 11 L1052 9 L1101 28 L1161 19 L1221 27 L1261 15 L1307 24 L1366 22 L1419 24 L1440 21 V40 Z" fill="#f4e6cc"/></svg>
 
 <section class="paper pad shows" id="shows">
+  <svg class="edge et" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 V22 L36 24 L68 14 L103 21 L159 21 L211 12 L245 21 L274 18 L329 25 L357 28 L413 14 L455 24 L489 16 L518 6 L547 26 L575 18 L616 19 L645 22 L687 20 L746 23 L788 17 L830 27 L872 20 L918 6 L972 23 L1006 11 L1052 9 L1101 28 L1161 19 L1221 27 L1261 15 L1307 24 L1366 22 L1419 24 L1440 21 V40 Z" fill="#3a1520" transform="matrix(1 0 0 -1 0 40)"/></svg>
+  <svg class="edge eb" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 V22 L31 8 L64 17 L102 27 L149 14 L190 25 L220 24 L258 19 L311 22 L362 23 L418 22 L463 7 L492 17 L549 16 L601 19 L639 23 L678 13 L720 6 L759 16 L798 10 L858 22 L909 22 L948 20 L1002 22 L1053 24 L1103 17 L1159 11 L1212 28 L1269 26 L1312 21 L1357 21 L1417 22 L1440 27 V40 Z" fill="#3a1520"/></svg>
   <svg class="letras" aria-hidden="true"><g id="letras-g"></g></svg>
   <div class="wrap">
     <h2>Shows</h2>
@@ -313,7 +313,6 @@ ul.clean{list-style:none;padding:0;margin:16px 0 0;font-size:16px}ul.clean li{pa
   </div>
 </section>
 
-<svg class="torn" viewBox="0 0 1440 40" preserveAspectRatio="none" style="background:#f4e6cc" aria-hidden="true"><path d="M0 40 V22 L31 8 L64 17 L102 27 L149 14 L190 25 L220 24 L258 19 L311 22 L362 23 L418 22 L463 7 L492 17 L549 16 L601 19 L639 23 L678 13 L720 6 L759 16 L798 10 L858 22 L909 22 L948 20 L1002 22 L1053 24 L1103 17 L1159 11 L1212 28 L1269 26 L1312 21 L1357 21 L1417 22 L1440 27 V40 Z" fill="#3a1520"/></svg>
 
 <section class="dark pad" id="rider">
   <div class="wrap two" style="align-items:start">
