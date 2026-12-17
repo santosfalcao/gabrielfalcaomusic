@@ -53,6 +53,7 @@ h2{font-size:clamp(54px,6.4vw,88px);color:var(--vi)}
 .lang span{opacity:.55;position:relative}
 .lang span.on{opacity:1}
 .lang span.on::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-3px;height:5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 6'%3E%3Cpath d='M1 4c6-3 12 1 19-1s13-2 19 0' fill='none' stroke='%23e2c2cb' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.rf{margin-top:34px}.rf h3{font:400 clamp(28px,3vw,36px) 'Amatic SC',cursive;font-weight:700;color:var(--rose);margin:0 0 6px}.rf p{margin:6px 0 0}
 /* abertura curta: chama para a história */
 .hero .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;column-gap:clamp(30px,5vw,70px);row-gap:clamp(18px,2vw,30px);padding:clamp(40px,5vw,70px) max(5vw,20px) clamp(10px,1.5vw,24px)}
 .hero .txt{min-width:0}
@@ -268,11 +269,11 @@ ul.clean{list-style:none;padding:0;margin:16px 0 0;font-size:18px}ul.clean li{pa
       <h2 data-pt="Olá">Hello</h2>
       <p class="note" data-pt="bem-vindo ao céu interior dele ✦">welcome to his inner sky ✦</p>
       <p data-pt="Gabriel Falcão é um cantor e compositor brasileiro radicado em Portugal. Cresceu na percussão e cantou em coros por mais de 15 anos; formou-se em engenharia aeroespacial até a música o puxar de volta de vez.">Gabriel Falcão is a Brazilian singer-songwriter based in Portugal. He grew up on percussion and sang in choirs for more than 15 years, then trained as an aerospace engineer before music pulled him back for good.</p>
-      <p data-pt="Os shows dele são sobre intenção: estar inteiro na cena, viver cada música com emoção. Entre uma canção e outra ele fala do mundo, de questões sociais e do coletivo, sempre ligando a conversa à música, e o que era só um show vira um encontro. Às vezes é só a voz e o violão de nylon; às vezes entram loops e batidas. A dança faz parte.">His shows are about intention: being fully present, living every song with emotion. Between songs he talks about the world, social issues and what we share, always tied back to the music, so a concert turns into a gathering. Sometimes it is just his voice and the nylon guitar; sometimes loops and beats join in. Dance is part of it.</p>
+      <p data-pt="Os shows dele são sobre intenção: estar inteiro na cena, viver cada música com emoção. Entre uma canção e outra ele fala do mundo, de questões sociais e do coletivo, sempre ligando a conversa à música, e o que era só um show vira um encontro. A dança faz parte.">His shows are about intention: being fully present, living every song with emotion. Between songs he talks about the world, social issues and what we share, always tied back to the music, so a concert turns into a gathering. Dance is part of it.</p>
       <div class="facts">
         <div><b>30+</b><span data-pt="músicas autorais">original songs</span></div>
         <div><b>2 h</b><span data-pt="de autorais">of originals</span></div>
-        <div><b>1 + loops</b><span data-pt="soa como banda">sounds like a band</span></div>
+        <div><b data-pt="1 voz">1 voice</b><span data-pt="e um violão de nylon">and a nylon guitar</span></div>
         <div><b>PT · FR</b><span data-pt="palcos">stages played</span></div>
       </div>
     </div>
@@ -288,7 +289,7 @@ ul.clean{list-style:none;padding:0;margin:16px 0 0;font-size:18px}ul.clean li{pa
   <svg class="stars" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><g fill="#fbf1e1" opacity=".45"><circle cx="90" cy="40" r="2"/><circle cx="300" cy="160" r="1.6"/><circle cx="520" cy="30" r="2.2"/><circle cx="770" cy="120" r="1.5"/><circle cx="1010" cy="60" r="2"/><circle cx="1260" cy="170" r="1.8"/><circle cx="1380" cy="40" r="2"/><circle cx="660" cy="420" r="1.6"/><circle cx="180" cy="560" r="1.8"/><circle cx="1300" cy="620" r="2"/><circle cx="880" cy="800" r="1.6"/></g></svg>
   <div class="wrap" style="position:relative">
     <p class="kick" data-pt="✦ comece aqui ✦">✦ start here ✦</p>
-    <h2 class="center" data-pt="Veja &amp;amp; ouça">Watch &amp; listen</h2>
+    <h2 class="center" data-pt="Veja &amp; ouça">Watch &amp; listen</h2>
     <p class="note center" data-pt="o primeiro vídeo é o show inteiro em 4 minutos">the first video is the whole show in 4 minutes</p>
     <div class="vids">
       <a target="_blank" rel="noopener" class="vid" href="https://www.youtube.com/watch?v=lCI3Y_tTMHk"><div class="th"><img src="live-canto.jpg" alt=""></div><b data-pt="Ágape — show de lançamento">Ágape — release concert</b><small data-pt="Ao vivo · 4:22">Live · 4:22</small></a>
@@ -326,10 +327,9 @@ ul.clean{list-style:none;padding:0;margin:16px 0 0;font-size:18px}ul.clean li{pa
   <svg class="letras" aria-hidden="true"><g id="letras-g"></g></svg>
   <div class="wrap">
     <h2>Shows</h2>
-    <p class="note" data-pt="três formatos para levar a música ao teu palco">three ways to bring the music to your stage</p>
+    <p class="note" data-pt="dois formatos para levar a música ao teu palco">two ways to bring the music to your stage</p>
     <div class="cards">
-      <div class="card"><h3 data-pt="Voz &amp;amp; violão">Voice &amp; guitar</h3><p data-pt="Só a voz e o violão de nylon. Uma viagem íntima pelas canções dele, para salas de escuta e espaços culturais.">Just his voice and the nylon guitar. An intimate journey through his own songs, for listening rooms and cultural venues.</p><small>45 min → 2 h</small></div>
-      <div class="card"><h3 data-pt="Voz, violão &amp;amp; loops">Voice, guitar &amp; loops</h3><p data-pt="O formato solo completo: loop station e eletrônicos constroem ao vivo o ritmo, o baixo e as vozes. Para festivais e pistas de dança.">The full solo setup: loop station and electronics build the rhythm, the bass and the voices live. For festivals and dance floors.</p><small>45 min → 2 h</small></div>
+      <div class="card"><h3 data-pt="Voz &amp; violão">Voice &amp; guitar</h3><p data-pt="A voz, o violão de nylon e conversa sobre o mundo entre as canções. Para salas de escuta, espaços culturais e festivais.">His voice, the nylon guitar and talk about the world between the songs. For listening rooms, cultural venues and festivals.</p><small>45 min → 2 h</small></div>
       <div class="card"><h3 data-pt="Com banda">With band</h3><p data-pt="As canções com banda, para palcos maiores e festivais.">The songs with a band, for bigger stages and festivals.</p><small data-pt="sob consulta">on request</small></div>
     </div>
     <p class="extra" data-pt="Também disponível: &lt;b&gt;Breath of Sound&lt;/b&gt;, respiração guiada, voz e loops acústicos ao vivo para relaxamento profundo (60 → 90 min).">Also available: <b>Breath of Sound</b>, guided breathing, voice and live acoustic loops for deep relaxation (60 → 90 min).</p>
@@ -358,20 +358,41 @@ ul.clean{list-style:none;padding:0;margin:16px 0 0;font-size:18px}ul.clean li{pa
   <div class="wrap two" style="align-items:start">
     <div>
       <h2>Rider</h2>
-      <p class="note" data-pt="simples: 3 canais e uma cadeira">simple: 3 channels and a chair</p>
-      <table>
-        <thead><tr><th>Ch</th><th data-pt="Fonte">Source</th><th data-pt="Ligação">Connection</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td data-pt="Voz principal">Lead vocal</td><td data-pt="SM58 ou similar, pedestal girafa">SM58 or similar, boom stand</td></tr>
-          <tr><td>2</td><td>Loop station L</td><td data-pt="DI / linha balanceada">DI / balanced line</td></tr>
-          <tr><td>3</td><td>Loop station R</td><td data-pt="DI / linha balanceada">DI / balanced line</td></tr>
-        </tbody>
-      </table>
-      <ul class="clean">
-        <li data-pt="&lt;b&gt;O artista leva:&lt;/b&gt; violão, BOSS RC-600, Mooer GE1000, Maschine MK3, pedais, DI próprio"><b>Artist brings:</b> guitar, BOSS RC-600, Mooer GE1000, Maschine MK3, pedals, own DI</li>
-        <li data-pt="&lt;b&gt;A casa:&lt;/b&gt; 1 retorno, cadeira sem braço, uma mesinha para o equipamento (formato completo), 230 V no palco, 2 × 2 m"><b>Venue:</b> 1 wedge, armless chair, a small table for the gear (full setup), 230 V on stage, 2 × 2 m</li>
-        <li data-pt="&lt;b&gt;Passagem de som:&lt;/b&gt; 1 h"><b>Sound check:</b> 1 h</li>
-      </ul>
+      <p class="note" data-pt="por formato de show">by show format</p>
+      <div class="rf">
+        <h3 data-pt="Voz &amp; violão">Voice &amp; guitar</h3>
+        <table>
+          <thead><tr><th>Ch</th><th data-pt="Fonte">Source</th><th data-pt="Ligação">Connection</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td data-pt="Voz principal">Lead vocal</td><td data-pt="SM58 ou similar, pedestal girafa">SM58 or similar, boom stand</td></tr>
+            <tr><td>2</td><td data-pt="Violão de nylon">Nylon guitar</td><td data-pt="DI / linha balanceada">DI / balanced line</td></tr>
+          </tbody>
+        </table>
+        <ul class="clean">
+          <li data-pt="&lt;b&gt;A casa:&lt;/b&gt; 1 retorno, cadeira sem braço, 230 V no palco"><b>Venue:</b> 1 wedge, armless chair, 230 V on stage</li>
+          <li data-pt="&lt;b&gt;Passagem de som:&lt;/b&gt; 30 min"><b>Sound check:</b> 30 min</li>
+        </ul>
+      </div>
+      <div class="rf">
+        <h3 data-pt="Voz, violão &amp; equipamento completo">Voice, guitar &amp; full gear</h3>
+        <table>
+          <thead><tr><th>Ch</th><th data-pt="Fonte">Source</th><th data-pt="Ligação">Connection</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td data-pt="Voz principal">Lead vocal</td><td data-pt="SM58 ou similar, pedestal girafa">SM58 or similar, boom stand</td></tr>
+            <tr><td>2</td><td data-pt="Saída L">Stereo out L</td><td data-pt="DI / linha balanceada">DI / balanced line</td></tr>
+            <tr><td>3</td><td data-pt="Saída R">Stereo out R</td><td data-pt="DI / linha balanceada">DI / balanced line</td></tr>
+          </tbody>
+        </table>
+        <ul class="clean">
+          <li data-pt="&lt;b&gt;O artista leva:&lt;/b&gt; violão, BOSS RC-600, Mooer GE1000, Maschine MK3, pedais, DI próprio"><b>Artist brings:</b> guitar, BOSS RC-600, Mooer GE1000, Maschine MK3, pedals, own DI</li>
+          <li data-pt="&lt;b&gt;A casa:&lt;/b&gt; 1 retorno, cadeira sem braço, uma mesinha para o equipamento, 230 V no palco, 2 × 2 m"><b>Venue:</b> 1 wedge, armless chair, a small table for the gear, 230 V on stage, 2 × 2 m</li>
+          <li data-pt="&lt;b&gt;Passagem de som:&lt;/b&gt; 1 h"><b>Sound check:</b> 1 h</li>
+        </ul>
+      </div>
+      <div class="rf">
+        <h3 data-pt="Com banda">With band</h3>
+        <p data-pt="Rider enviado sob consulta, conforme a formação.">Rider sent on request, depending on the line-up.</p>
+      </div>
     </div>
     <div id="booking">
       <h2 data-pt="Contratar">Booking</h2>
