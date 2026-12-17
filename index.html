@@ -56,7 +56,8 @@ h2{font-size:clamp(54px,6.4vw,88px);color:var(--vi)}
 /* abertura curta: chama para a história */
 .hero .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(30px,5vw,70px);padding:clamp(40px,5vw,70px) max(5vw,20px) clamp(40px,5vw,60px)}
 .hero .txt{min-width:0}
-.hero .kick{color:var(--vi);text-align:center}
+.hero .kick{color:var(--vi);text-align:center;line-height:1.6}
+.hero .kick .city{display:block;margin-top:8px;letter-spacing:.5em}
 .hero h1{font-size:clamp(66px,11vw,160px);color:var(--night)}
 .hero .motto{font:700 clamp(28px,3vw,40px)/1.1 Caveat,cursive;color:var(--n);margin:10px 0 0}
 .hero .tag{font:300 clamp(19px,1.9vw,22px)/1.55 "Josefin Sans",sans-serif;max-width:40ch;margin:18px 0 26px}
@@ -209,7 +210,7 @@ ul.clean{list-style:none;padding:0;margin:16px 0 0;font-size:16px}ul.clean li{pa
 <section class="hero paper">
   <div class="in wrap">
     <div class="txt">
-      <p class="kick" data-pt="Cantor e compositor brasileiro · Lisboa">Brazilian roots singer-songwriter · Lisbon</p>
+      <p class="kick" data-pt="Cantor e compositor brasileiro&lt;span class=&quot;city&quot;&gt;Lisboa&lt;/span&gt;">Brazilian roots singer-songwriter<span class="city">Lisbon</span></p>
       <h1>Gabriel Falcão</h1>
       <p class="motto">seja no teu céu interior ✦</p>
       <p class="tag" data-pt="Uma voz, um violão de nylon e canções sobre o amor e o mundo que dividimos. Começa baixinho. Depois a sala inteira dança.">A voice, a nylon guitar and songs about love and the world we share. Quiet at first. Then the whole room dances.</p>
