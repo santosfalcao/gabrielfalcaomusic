@@ -175,7 +175,7 @@ ul.clean{list-style:none;padding:0;margin:16px 0 0;font-size:16px}ul.clean li{pa
 .contact a:hover{border-color:var(--page)}
 .contact b{display:block;color:var(--rose);font-weight:600;margin-bottom:4px;letter-spacing:.06em}
 .sign{font:700 clamp(32px,3.4vw,42px) Caveat,cursive;color:var(--rose);margin:26px 0 0;text-align:right}
-.credit{font-size:14px;color:var(--rose);opacity:.8}
+.credit{list-style:none;padding:0;margin:14px 0 0;font-size:14px;color:var(--rose);opacity:.85}.credit li{position:relative;padding:3px 0 3px 16px}.credit li::before{content:"";position:absolute;left:2px;top:.75em;width:6px;height:6px;border-radius:50%;background:var(--rose)}
 .foot{background:var(--night);color:var(--rose);text-align:center;padding:10px 20px 40px;font-size:14px;letter-spacing:.14em}
 .foot .fn{font:700 44px "Amatic SC",cursive;color:var(--page);letter-spacing:.06em;margin:0}
 .foot p{margin:4px 0}
@@ -361,7 +361,11 @@ ul.clean{list-style:none;padding:0;margin:16px 0 0;font-size:16px}ul.clean li{pa
         <a href="GabrielFalcao-OneSheet.pdf" data-pt="&lt;b&gt;One-sheet&lt;/b&gt;PDF de 1 página"><b>One-sheet</b>1-page PDF</a>
       </div>
       <p class="sign" data-pt="com música, Gabriel">with music, Gabriel</p>
-      <p class="credit" data-pt="Foto na The Good Company, Lisboa: Lauren Pérez. Foto da floresta (camisa verde): Joe. Foto “From the heart” no BOTA, Lisboa: Douglas Cestari.">Photo at The Good Company, Lisbon: Lauren Pérez. Forest photo (green shirt): Joe. “From the heart” photo at BOTA, Lisbon: Douglas Cestari.</p>
+      <ul class="credit">
+        <li data-pt="Foto na The Good Company, Lisboa: Lauren Pérez">Photo at The Good Company, Lisbon: Lauren Pérez</li>
+        <li data-pt="Foto da floresta (camisa verde): Joe">Forest photo (green shirt): Joe</li>
+        <li data-pt="Foto “From the heart” no BOTA, Lisboa: Douglas Cestari">“From the heart” photo at BOTA, Lisbon: Douglas Cestari</li>
+      </ul>
     </div>
   </div>
 </section>
