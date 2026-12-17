@@ -185,25 +185,6 @@ ul.clean{list-style:none;padding:0;margin:16px 0 0;font-size:18px}ul.clean li{pa
 .foot .rule svg{width:30px;height:30px}
 
 @media(max-width:900px){.vids,.cards{grid-template-columns:1fr}.vids{max-width:420px;margin:auto}.facts{grid-template-columns:1fr 1fr}.pa{grid-template-columns:1fr}.top nav{gap:0 16px;font-size:12px}}
-/* desktop a 100%: abertura inteira (texto, foto, botões e ondas) cabe na primeira tela */
-@media(min-width:900px) and (orientation:landscape){
-.hero{min-height:calc(100svh - var(--toph,79px) - clamp(18px,2.6vh,40px) - 14px);display:flex;flex-direction:column}
-.hero .in{flex:1;align-content:center;row-gap:clamp(10px,2.4vh,30px);padding-top:clamp(14px,3vh,40px);padding-bottom:clamp(8px,1.5vh,20px)}
-.hero h1{font-size:min(11vw,13vh)}
-.hero .motto{font-size:min(3vw,4.4vh);margin-top:.5vh}
-.hero .tag{font-size:min(2.1vw,2.9vh);margin:1.8vh 0 1.6vh}
-.hero .kick{font-size:min(14px,2vh)}
-.hero .down{font-size:min(30px,4vh);margin-top:1vh}
-}
-@media(min-width:900px) and (orientation:landscape) and (max-height:700px){
-.hero .down{display:none}
-.pol{max-width:none;width:auto;justify-self:center;padding:12px 12px 52px}
-.pol img{height:min(34vh,520px);width:auto;max-width:100%}
-.cta .big .btn{min-height:min(60px,7.4vh)}
-.cta .streams a{min-height:min(56px,6.6vh)}
-.cta .streams .ic{width:min(38px,4.6vh);height:min(38px,4.6vh)}
-.hero .waves{height:clamp(100px,16vh,230px);margin:0 0 calc(-1 * clamp(18px,2.6vh,40px))}
-}
 @media(max-width:560px){.hero .in{grid-template-columns:1fr}.pol{max-width:340px}}
 @media(max-width:600px){.gal,.reels{grid-template-columns:repeat(2,minmax(0,1fr))}.contact{grid-template-columns:1fr}.player iframe{height:380px}.top nav .hide{display:none}.btn{min-height:54px;padding:0 22px;font-size:15px}}
 </style>
