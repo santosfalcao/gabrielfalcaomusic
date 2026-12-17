@@ -47,11 +47,18 @@ h2{font-size:clamp(54px,6.4vw,88px);color:var(--vi)}
 .top nav a:hover{color:var(--rose)}
 .top nav .pill{padding:0 18px;border:1.5px solid var(--page);border-radius:99px}
 
+.lang{font:700 22px/1 Caveat,cursive;color:var(--page);background:none;cursor:pointer;min-height:44px;padding:4px 14px;margin-left:6px;border:2px solid var(--page);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;rotate:-2deg;display:inline-flex;gap:6px;align-items:center;transition:rotate .2s}
+.lang:hover{rotate:2deg}
+.lang i{font-style:normal;opacity:.6}
+.lang span{opacity:.55;position:relative}
+.lang span.on{opacity:1}
+.lang span.on::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-3px;height:5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 6'%3E%3Cpath d='M1 4c6-3 12 1 19-1s13-2 19 0' fill='none' stroke='%23e2c2cb' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 /* abertura curta: chama para a história */
 .hero .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(30px,5vw,70px);padding:clamp(40px,5vw,70px) max(5vw,20px) clamp(40px,5vw,60px)}
 .hero .txt{min-width:0}
 .hero .kick{color:var(--vi)}
-.hero h1{font-size:clamp(52px,9vw,132px);color:var(--night)}
+.hero h1{font-size:clamp(66px,11vw,160px);color:var(--night)}
+.hero .motto{font:700 clamp(28px,3vw,40px)/1.1 Caveat,cursive;color:var(--n);margin:10px 0 0}
 .hero .tag{font:300 clamp(19px,1.9vw,22px)/1.55 "Josefin Sans",sans-serif;max-width:40ch;margin:18px 0 26px}
 .cta{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:6px}
 .cta .streams{justify-content:center}
@@ -76,7 +83,7 @@ h2{font-size:clamp(54px,6.4vw,88px);color:var(--vi)}
 #hello{border-top:0}
 /* zigue-zague: sempre 100% da largura, sem folga */
 .edge{position:absolute;left:0;width:100%;height:40px;z-index:2;display:block}.edge.et{top:0}.edge.eb{bottom:0}
-#rider{margin-top:-3px}#shows{margin-top:-3px}
+
 .torn{display:block;width:100%;height:40px;margin:-1px 0}
 
 /* hello */
@@ -92,7 +99,7 @@ h2{font-size:clamp(54px,6.4vw,88px);color:var(--vi)}
 .facts span{font-size:14px;color:var(--mute)}
 
 /* faixa de letras */
-.lyr{background:var(--rose);padding:46px 0;overflow:hidden}
+.lyr{background:#d6b48a;padding:46px 0;overflow:hidden}
 .lyr p{margin:0;white-space:nowrap;font:400 clamp(40px,5vw,70px)/1.1 "Sue Ellen Francisco",cursive;text-transform:uppercase;color:var(--vi)}
 .lyr p+p{color:var(--n);margin-left:-900px;opacity:.75}
 @media(prefers-reduced-motion:no-preference){.lyr p{animation:slide 40s linear infinite alternate}.lyr p+p{animation-direction:alternate-reverse}@keyframes slide{to{transform:translateX(-18%)}}}
@@ -138,7 +145,11 @@ h2{font-size:clamp(54px,6.4vw,88px);color:var(--vi)}
 @media(hover:none){.gal .dl{opacity:.9;transform:none}}
 
 /* shows: o fundo de letras do site (letras.js), visto só nesta seção */
-.shows{clip-path:inset(0)}
+/* letras só aparecem em Shows: as outras seções ficam por cima delas */
+main>section:not(#shows),main>.lyr,main>.waves,.foot{position:relative;z-index:3}
+.letras{z-index:1}
+.shows .wrap{z-index:2}
+main>.hero{z-index:4}
 .letras{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;font-family:'Sue Ellen Francisco',cursive;text-transform:uppercase;opacity:.16}
 .shows .wrap{position:relative}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -182,14 +193,15 @@ ul.clean{list-style:none;padding:0;margin:16px 0 0;font-size:16px}ul.clean li{pa
 <header class="top">
   <a class="logo" href="#top" aria-label="Gabriel Falcão, home">
     <svg viewBox="0 0 64 64" fill="none" stroke="#fbf1e1" stroke-width="2" aria-hidden="true"><circle cx="32" cy="32" r="7"/><path d="M32 6c6 8 6 14 0 19-6-5-6-11 0-19zM32 58c6-8 6-14 0-19-6 5-6 11 0 19zM6 32c8-6 14-6 19 0-5 6-11 6-19 0zM58 32c-8-6-14-6-19 0 5 6 11 6 19 0z"/><path d="M14 14c9 2 13 6 13 13-7 0-11-4-13-13zM50 50c-9-2-13-6-13-13 7 0 11 4 13 13zM50 14c-2 9-6 13-13 13 0-7 4-11 13-13zM14 50c2-9 6-13 13-13 0 7-4 11-13 13z"/></svg>
-    <span><b>Gabriel Falcão</b><small>Brazilian roots · Lisbon</small></span>
+    <span><b>Gabriel Falcão</b><small data-pt="raízes brasileiras · Lisboa">Brazilian roots · Lisbon</small></span>
   </a>
   <nav aria-label="Main">
-    <a href="#hello" class="hide">Story</a>
-    <a href="#watch">Watch</a>
+    <a href="#hello" class="hide" data-pt="História">Story</a>
+    <a href="#watch" data-pt="Vídeos">Watch</a>
     <a href="#shows">Shows</a>
     <a href="#rider" class="hide">Rider</a>
-    <a href="#booking" class="pill">Booking</a>
+    <a href="#booking" class="pill" data-pt="Contratar">Booking</a>
+    <button class="lang" type="button" aria-label="Mudar idioma / Change language"><span data-l="en">EN</span><i>/</i><span data-l="pt">PT</span></button>
   </nav>
 </header>
 
@@ -197,16 +209,17 @@ ul.clean{list-style:none;padding:0;margin:16px 0 0;font-size:16px}ul.clean li{pa
 <section class="hero paper">
   <div class="in wrap">
     <div class="txt">
-      <p class="kick">Brazilian roots singer-songwriter · Lisbon</p>
-      <h1>Seja no teu<br>céu interior</h1>
-      <p class="tag">A voice, a nylon guitar and songs about love and the world we share. Quiet at first. Then the whole room dances.</p>
-      <a class="down" href="#hello">his story <span aria-hidden="true">↓</span></a>
+      <p class="kick" data-pt="Cantor e compositor brasileiro · Lisboa">Brazilian roots singer-songwriter · Lisbon</p>
+      <h1>Gabriel Falcão</h1>
+      <p class="motto">seja no teu céu interior ✦</p>
+      <p class="tag" data-pt="Uma voz, um violão de nylon e canções sobre o amor e o mundo que dividimos. Começa baixinho. Depois a sala inteira dança.">A voice, a nylon guitar and songs about love and the world we share. Quiet at first. Then the whole room dances.</p>
+      <a class="down" href="#hello" data-pt="a história &lt;span aria-hidden=&quot;true&quot;&gt;↓&lt;/span&gt;">his story <span aria-hidden="true">↓</span></a>
     </div>
-    <figure class="pol"><span class="tape"></span><img src="live-riso-vinho.jpg" alt="Gabriel laughing on stage with his nylon guitar"><figcaption>inner sky ✦</figcaption></figure>
+    <figure class="pol"><span class="tape"></span><img src="live-riso-vinho.jpg" alt="Gabriel laughing on stage with his nylon guitar"><figcaption data-pt="céu interior ✦">inner sky ✦</figcaption></figure>
     <div class="cta">
         <div class="big">
-          <a target="_blank" rel="noopener" class="btn" href="https://www.youtube.com/watch?v=lCI3Y_tTMHk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>Watch live</a>
-          <a class="btn o" href="#booking">Book a show</a>
+          <a target="_blank" rel="noopener" class="btn" href="https://www.youtube.com/watch?v=lCI3Y_tTMHk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span data-pt="Ver ao vivo">Watch live</span></a>
+          <a class="btn o" href="#booking"><span data-pt="Contratar show">Book a show</span></a>
         </div>
         <nav class="streams" aria-label="Listen and follow">
           <a target="_blank" rel="noopener" href="https://open.spotify.com/artist/5NsGzDu4CmYGCzJfWEt3hy"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9.3c3.8-1.1 7.8-.8 11 1M7.2 12.6c3.1-.8 6.3-.5 8.9.9M7.9 15.6c2.4-.6 4.7-.4 6.7.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>Spotify</a>
@@ -231,15 +244,15 @@ ul.clean{list-style:none;padding:0;margin:16px 0 0;font-size:16px}ul.clean li{pa
   <div class="wrap two">
     <div class="arch"><img src="natureza.jpg" alt="Smiling at the mic, green shirt, forest behind" style="object-position:62% 30%"></div>
     <div>
-      <h2>Hello</h2>
-      <p class="note">welcome to his inner sky ✦</p>
-      <p>Gabriel Falcão is a Brazilian singer-songwriter based in Lisbon. He grew up on percussion and sang in choirs for more than 15 years, then trained as an aerospace engineer before music pulled him back for good.</p>
-      <p>On stage he is alone with a nylon guitar and a loop station, building the rhythm, the bass and the voices live until the room hears a full band. Reggae meets forró, baião and Brazilian roots, with songs about love, the collective and the world we share. Dance is part of the show.</p>
+      <h2 data-pt="Olá">Hello</h2>
+      <p class="note" data-pt="bem-vindo ao céu interior dele ✦">welcome to his inner sky ✦</p>
+      <p data-pt="Gabriel Falcão é um cantor e compositor brasileiro radicado em Lisboa. Cresceu na percussão e cantou em coros por mais de 15 anos; formou-se em engenharia aeroespacial até a música o puxar de volta de vez.">Gabriel Falcão is a Brazilian singer-songwriter based in Lisbon. He grew up on percussion and sang in choirs for more than 15 years, then trained as an aerospace engineer before music pulled him back for good.</p>
+      <p data-pt="No palco ele está sozinho com um violão de nylon e uma loop station, construindo ao vivo o ritmo, o baixo e as vozes até a sala ouvir uma banda inteira. Reggae encontra forró, baião e raízes brasileiras, com canções sobre o amor, o coletivo e o mundo que dividimos. A dança faz parte do show.">On stage he is alone with a nylon guitar and a loop station, building the rhythm, the bass and the voices live until the room hears a full band. Reggae meets forró, baião and Brazilian roots, with songs about love, the collective and the world we share. Dance is part of the show.</p>
       <div class="facts">
-        <div><b>30+</b><span>original songs</span></div>
-        <div><b>2 h</b><span>of originals</span></div>
-        <div><b>1 + loops</b><span>sounds like a band</span></div>
-        <div><b>PT · FR</b><span>stages played</span></div>
+        <div><b>30+</b><span data-pt="músicas autorais">original songs</span></div>
+        <div><b>2 h</b><span data-pt="de autorais">of originals</span></div>
+        <div><b>1 + loops</b><span data-pt="soa como banda">sounds like a band</span></div>
+        <div><b>PT · FR</b><span data-pt="palcos">stages played</span></div>
       </div>
     </div>
   </div>
@@ -253,34 +266,34 @@ ul.clean{list-style:none;padding:0;margin:16px 0 0;font-size:16px}ul.clean li{pa
 <section class="dark pad" id="watch">
   <svg class="stars" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><g fill="#fbf1e1" opacity=".45"><circle cx="90" cy="40" r="2"/><circle cx="300" cy="160" r="1.6"/><circle cx="520" cy="30" r="2.2"/><circle cx="770" cy="120" r="1.5"/><circle cx="1010" cy="60" r="2"/><circle cx="1260" cy="170" r="1.8"/><circle cx="1380" cy="40" r="2"/><circle cx="660" cy="420" r="1.6"/><circle cx="180" cy="560" r="1.8"/><circle cx="1300" cy="620" r="2"/><circle cx="880" cy="800" r="1.6"/></g></svg>
   <div class="wrap" style="position:relative">
-    <p class="kick">✦ start here ✦</p>
-    <h2 class="center">Watch &amp; listen</h2>
-    <p class="note center">the first video is the whole show in 4 minutes</p>
+    <p class="kick" data-pt="✦ comece aqui ✦">✦ start here ✦</p>
+    <h2 class="center" data-pt="Veja &amp;amp; ouça">Watch &amp; listen</h2>
+    <p class="note center" data-pt="o primeiro vídeo é o show inteiro em 4 minutos">the first video is the whole show in 4 minutes</p>
     <div class="vids">
-      <a target="_blank" rel="noopener" class="vid" href="https://www.youtube.com/watch?v=lCI3Y_tTMHk"><div class="th"><img src="live-canto.jpg" alt=""></div><b>Ágape — release concert</b><small>Live · 4:22</small></a>
-      <a target="_blank" rel="noopener" class="vid" href="https://www.youtube.com/watch?v=sbFgXCAFQzE"><div class="th"><img src="live-banda.jpg" alt=""></div><b>Ágape — live at BOTA</b><small>Live · 4:08</small></a>
-      <a target="_blank" rel="noopener" class="vid" href="https://www.youtube.com/watch?v=eTuzyPM6Owo"><div class="th"><img src="palmas.jpg" alt=""></div><b>A tua voz</b><small>Session · short</small></a>
+      <a target="_blank" rel="noopener" class="vid" href="https://www.youtube.com/watch?v=lCI3Y_tTMHk"><div class="th"><img src="live-canto.jpg" alt=""></div><b data-pt="Ágape — show de lançamento">Ágape — release concert</b><small data-pt="Ao vivo · 4:22">Live · 4:22</small></a>
+      <a target="_blank" rel="noopener" class="vid" href="https://www.youtube.com/watch?v=sbFgXCAFQzE"><div class="th"><img src="live-banda.jpg" alt=""></div><b data-pt="Ágape — ao vivo no BOTA">Ágape — live at BOTA</b><small data-pt="Ao vivo · 4:08">Live · 4:08</small></a>
+      <a target="_blank" rel="noopener" class="vid" href="https://www.youtube.com/watch?v=eTuzyPM6Owo"><div class="th"><img src="palmas.jpg" alt=""></div><b>A tua voz</b><small data-pt="Sessão · curto">Session · short</small></a>
     </div>
     <div class="orn" aria-hidden="true"><span></span><svg viewBox="0 0 64 64" fill="none" stroke="#e2c2cb" stroke-width="2"><circle cx="32" cy="32" r="7"/><path d="M32 6c6 8 6 14 0 19-6-5-6-11 0-19zM32 58c6-8 6-14 0-19-6 5-6 11 0 19zM6 32c8-6 14-6 19 0-5 6-11 6-19 0zM58 32c-8-6-14-6-19 0 5 6 11 6 19 0z"/></svg><span></span></div>
     <div class="player"><iframe src="https://open.spotify.com/embed/artist/5NsGzDu4CmYGCzJfWEt3hy?theme=0" title="Gabriel Falcão on Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
     <div class="orn" aria-hidden="true"><span></span><svg viewBox="0 0 64 64" fill="none" stroke="#e2c2cb" stroke-width="2"><circle cx="32" cy="32" r="7"/><path d="M32 6c6 8 6 14 0 19-6-5-6-11 0-19zM32 58c6-8 6-14 0-19-6 5-6 11 0 19zM6 32c8-6 14-6 19 0-5 6-11 6-19 0zM58 32c-8-6-14-6-19 0 5 6 11 6 19 0z"/></svg><span></span></div>
-    <h3 class="h3 center">Most watched reels</h3>
-    <p class="note center">what people keep coming back to</p>
+    <h3 class="h3 center" data-pt="Reels mais vistos">Most watched reels</h3>
+    <p class="note center" data-pt="o que o pessoal volta pra ver">what people keep coming back to</p>
     <div class="reels">
-      <a target="_blank" rel="noopener" class="reel" href="https://www.instagram.com/reel/DgVireytT4C/"><img src="live-riso.jpg" alt="" style="object-position:40% 50%"><b>Ponta de Areia</b><span>16.6K views · with Guidda and Tomé</span></a>
-      <a target="_blank" rel="noopener" class="reel" href="https://www.instagram.com/reel/DfzvBkdDmBj/"><img src="natureza.jpg" alt="" style="object-position:62% 30%"><b>Coragem</b><span>12.5K views · original</span></a>
-      <a target="_blank" rel="noopener" class="reel" href="https://www.instagram.com/reel/Dg0Glb4sQRI/"><img src="good-company.jpg" alt="" style="object-position:50% 30%"><b>Higher</b><span>11.2K views · original</span></a>
+      <a target="_blank" rel="noopener" class="reel" href="https://www.instagram.com/reel/DgVireytT4C/"><img src="live-riso.jpg" alt="" style="object-position:40% 50%"><b>Ponta de Areia</b><span data-pt="16,6 mil views · com Guidda e Tomé">16.6K views · with Guidda and Tomé</span></a>
+      <a target="_blank" rel="noopener" class="reel" href="https://www.instagram.com/reel/DfzvBkdDmBj/"><img src="natureza.jpg" alt="" style="object-position:62% 30%"><b>Coragem</b><span data-pt="12,5 mil views · autoral">12.5K views · original</span></a>
+      <a target="_blank" rel="noopener" class="reel" href="https://www.instagram.com/reel/Dg0Glb4sQRI/"><img src="good-company.jpg" alt="" style="object-position:50% 30%"><b>Higher</b><span data-pt="11,2 mil views · autoral">11.2K views · original</span></a>
     </div>
     <div class="orn" aria-hidden="true"><span></span><svg viewBox="0 0 64 64" fill="none" stroke="#e2c2cb" stroke-width="2"><circle cx="32" cy="32" r="7"/><path d="M32 6c6 8 6 14 0 19-6-5-6-11 0-19zM32 58c6-8 6-14 0-19-6 5-6 11 0 19zM6 32c8-6 14-6 19 0-5 6-11 6-19 0zM58 32c-8-6-14-6-19 0 5 6 11 6 19 0z"/></svg><span></span></div>
-    <h3 class="h3 center">Gallery</h3>
-    <p class="note center">from the road · hover a photo to download</p>
+    <h3 class="h3 center" data-pt="Galeria">Gallery</h3>
+    <p class="note center" data-pt="da estrada · passe o mouse na foto para baixar">from the road · hover a photo to download</p>
     <div class="gal">
-      <figure><img src="pb.jpg" alt="" loading="lazy"><figcaption>quiet rooms</figcaption><a class="dl" href="pb.jpg" download aria-label="Download photo: quiet rooms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure>
-      <figure><img src="live-canto.jpg" alt="" loading="lazy"><figcaption>release concert</figcaption><a class="dl" href="live-canto.jpg" download aria-label="Download photo: release concert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure>
-      <figure><img src="azul.jpg" alt="" loading="lazy"><figcaption>live, Lisbon</figcaption><a class="dl" href="azul.jpg" download aria-label="Download photo: live, Lisbon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure>
+      <figure><img src="pb.jpg" alt="" loading="lazy"><figcaption data-pt="salas em silêncio">quiet rooms</figcaption><a class="dl" href="pb.jpg" download aria-label="Download photo: quiet rooms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure>
+      <figure><img src="live-canto.jpg" alt="" loading="lazy"><figcaption data-pt="show de lançamento">release concert</figcaption><a class="dl" href="live-canto.jpg" download aria-label="Download photo: release concert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure>
+      <figure><img src="azul.jpg" alt="" loading="lazy"><figcaption data-pt="ao vivo, Lisboa">live, Lisbon</figcaption><a class="dl" href="azul.jpg" download aria-label="Download photo: live, Lisbon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure>
       <figure><img src="ceu-interior-0602.jpg" alt="" loading="lazy"><figcaption>Céu Interior, BOTA</figcaption><a class="dl" href="ceu-interior-0602.jpg" download aria-label="Download photo: Céu Interior, BOTA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure>
       <figure><img src="good-company.jpg" alt="" loading="lazy"><figcaption>Good Company</figcaption><a class="dl" href="good-company.jpg" download aria-label="Download photo: Good Company"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure>
-      <figure><img src="live-banda.jpg" alt="" loading="lazy"><figcaption>with band</figcaption><a class="dl" href="live-banda.jpg" download aria-label="Download photo: with band"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure>
+      <figure><img src="live-banda.jpg" alt="" loading="lazy"><figcaption data-pt="com banda">with band</figcaption><a class="dl" href="live-banda.jpg" download aria-label="Download photo: with band"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure>
     </div>
   </div>
 </section>
@@ -292,28 +305,28 @@ ul.clean{list-style:none;padding:0;margin:16px 0 0;font-size:16px}ul.clean li{pa
   <svg class="letras" aria-hidden="true"><g id="letras-g"></g></svg>
   <div class="wrap">
     <h2>Shows</h2>
-    <p class="note">three ways to bring the music to your stage</p>
+    <p class="note" data-pt="três formatos para levar a música ao teu palco">three ways to bring the music to your stage</p>
     <div class="cards">
-      <div class="card"><h3>Voice &amp; guitar</h3><p>Just his voice and the nylon guitar. An intimate journey through his own songs, for listening rooms and cultural venues.</p><small>45 min → 2 h</small></div>
-      <div class="card"><h3>Voice, guitar &amp; loops</h3><p>The full solo setup: loop station and electronics build the rhythm, the bass and the voices live. For festivals and dance floors.</p><small>45 min → 2 h</small></div>
-      <div class="card"><h3>With band</h3><p>The songs with a band, for bigger stages and festivals.</p><small>on request</small></div>
+      <div class="card"><h3 data-pt="Voz &amp;amp; violão">Voice &amp; guitar</h3><p data-pt="Só a voz e o violão de nylon. Uma viagem íntima pelas canções dele, para salas de escuta e espaços culturais.">Just his voice and the nylon guitar. An intimate journey through his own songs, for listening rooms and cultural venues.</p><small>45 min → 2 h</small></div>
+      <div class="card"><h3 data-pt="Voz, violão &amp;amp; loops">Voice, guitar &amp; loops</h3><p data-pt="O formato solo completo: loop station e eletrônicos constroem ao vivo o ritmo, o baixo e as vozes. Para festivais e pistas de dança.">The full solo setup: loop station and electronics build the rhythm, the bass and the voices live. For festivals and dance floors.</p><small>45 min → 2 h</small></div>
+      <div class="card"><h3 data-pt="Com banda">With band</h3><p data-pt="As canções com banda, para palcos maiores e festivais.">The songs with a band, for bigger stages and festivals.</p><small data-pt="sob consulta">on request</small></div>
     </div>
-    <p class="extra">Also available: <b>Breath of Sound</b>, guided breathing, voice and live acoustic loops for deep relaxation (60 → 90 min).</p>
-    <h3 class="h3" style="color:var(--vi);margin-top:60px">Played at</h3>
+    <p class="extra" data-pt="Também disponível: &lt;b&gt;Breath of Sound&lt;/b&gt;, respiração guiada, voz e loops acústicos ao vivo para relaxamento profundo (60 → 90 min).">Also available: <b>Breath of Sound</b>, guided breathing, voice and live acoustic loops for deep relaxation (60 → 90 min).</p>
+    <h3 class="h3" style="color:var(--vi);margin-top:60px" data-pt="Já tocou em">Played at</h3>
     <ul class="pa">
-      <li><b>Opened for Paul Isaac</b><span>House of the Rising Mojo, Ericeira, 2026</span></li>
-      <li><b>The Good Company bookstore</b><span>Lisbon, 2026</span></li>
-      <li><b>Les Jouissives festival</b><span>Château de Villette, Orléans, France, 2025</span></li>
-      <li><b>Sacred Soul Fest</b><span>Portugal, 2025 · same lineup as Alex Serra</span></li>
+      <li><b data-pt="Abriu para Paul Isaac">Opened for Paul Isaac</b><span>House of the Rising Mojo, Ericeira, 2026</span></li>
+      <li><b data-pt="Livraria The Good Company">The Good Company bookstore</b><span data-pt="Lisboa, 2026">Lisbon, 2026</span></li>
+      <li><b>Les Jouissives festival</b><span data-pt="Château de Villette, Orléans, França, 2025">Château de Villette, Orléans, France, 2025</span></li>
+      <li><b>Sacred Soul Fest</b><span data-pt="Portugal, 2025 · no mesmo line-up que Alex Serra">Portugal, 2025 · same lineup as Alex Serra</span></li>
       <li><b>Surf Farm Festival</b><span>Portugal, 2024–25 · 3×</span></li>
-      <li><b>Coração de Cacau festival</b><span>Lisbon, 2026</span></li>
+      <li><b>Coração de Cacau festival</b><span data-pt="Lisboa, 2026">Lisbon, 2026</span></li>
       <li><b>Time for Humanity</b><span>Ericeira, 2025</span></li>
       <li><b>Sofar Sounds</b><span>Algarve, 2026</span></li>
       <li><b>Secret Sundown Session</b><span>Shareland, 2025</span></li>
-      <li><b>1399</b><span>Lisbon, 2025 · release concerts for “Ágape” and “Mensageiro”</span></li>
-      <li><b>Cozy Concerts</b><span>Lisbon, 2025</span></li>
-      <li><b>Inner Spaces</b><span>Biblioteca de Alcântara, Lisbon</span></li>
-      <li><b>BOTA · Casa do Comum · Isolab · Honey Sessions</b><span>Lisbon</span></li>
+      <li><b>1399</b><span data-pt="Lisboa, 2025 · shows de lançamento de “Ágape” e “Mensageiro”">Lisbon, 2025 · release concerts for “Ágape” and “Mensageiro”</span></li>
+      <li><b>Cozy Concerts</b><span data-pt="Lisboa, 2025">Lisbon, 2025</span></li>
+      <li><b>Inner Spaces</b><span data-pt="Biblioteca de Alcântara, Lisboa">Biblioteca de Alcântara, Lisbon</span></li>
+      <li><b>BOTA · Casa do Comum · Isolab · Honey Sessions</b><span data-pt="Lisboa">Lisbon</span></li>
       <li><b>NECA cave concerts</b><span>2024–26 · 4×</span></li>
     </ul>
   </div>
@@ -324,31 +337,31 @@ ul.clean{list-style:none;padding:0;margin:16px 0 0;font-size:16px}ul.clean li{pa
   <div class="wrap two" style="align-items:start">
     <div>
       <h2>Rider</h2>
-      <p class="note">simple: 3 channels and a chair</p>
+      <p class="note" data-pt="simples: 3 canais e uma cadeira">simple: 3 channels and a chair</p>
       <table>
-        <thead><tr><th>Ch</th><th>Source</th><th>Connection</th></tr></thead>
+        <thead><tr><th>Ch</th><th data-pt="Fonte">Source</th><th data-pt="Ligação">Connection</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>Lead vocal</td><td>SM58 or similar, boom stand</td></tr>
-          <tr><td>2</td><td>Loop station L</td><td>DI / balanced line</td></tr>
-          <tr><td>3</td><td>Loop station R</td><td>DI / balanced line</td></tr>
+          <tr><td>1</td><td data-pt="Voz principal">Lead vocal</td><td data-pt="SM58 ou similar, pedestal girafa">SM58 or similar, boom stand</td></tr>
+          <tr><td>2</td><td>Loop station L</td><td data-pt="DI / linha balanceada">DI / balanced line</td></tr>
+          <tr><td>3</td><td>Loop station R</td><td data-pt="DI / linha balanceada">DI / balanced line</td></tr>
         </tbody>
       </table>
       <ul class="clean">
-        <li><b>Artist brings:</b> guitar, BOSS RC-600, Mooer GE1000, Maschine MK3, pedals, own DI</li>
-        <li><b>Venue:</b> 1 wedge, armless chair, a small table for the gear (full setup), 230 V on stage, 2 × 2 m</li>
-        <li><b>Sound check:</b> 1 h</li>
+        <li data-pt="&lt;b&gt;O artista leva:&lt;/b&gt; violão, BOSS RC-600, Mooer GE1000, Maschine MK3, pedais, DI próprio"><b>Artist brings:</b> guitar, BOSS RC-600, Mooer GE1000, Maschine MK3, pedals, own DI</li>
+        <li data-pt="&lt;b&gt;A casa:&lt;/b&gt; 1 retorno, cadeira sem braço, uma mesinha para o equipamento (formato completo), 230 V no palco, 2 × 2 m"><b>Venue:</b> 1 wedge, armless chair, a small table for the gear (full setup), 230 V on stage, 2 × 2 m</li>
+        <li data-pt="&lt;b&gt;Passagem de som:&lt;/b&gt; 1 h"><b>Sound check:</b> 1 h</li>
       </ul>
     </div>
     <div id="booking">
-      <h2>Booking</h2>
-      <p class="note">let's make it happen</p>
+      <h2 data-pt="Contratar">Booking</h2>
+      <p class="note" data-pt="bora fazer acontecer">let's make it happen</p>
       <div class="contact">
         <a href="mailto:gabrielfalcaomusic@gmail.com"><b>Email</b>gabrielfalcaomusic<wbr>@gmail.com</a>
-        <a target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1EukIVmKevo2VK7CjyG4Lf76ua8T052v8"><b>Press photos</b>High-res download</a>
-        <a href="GabrielFalcao-OneSheet.pdf"><b>One-sheet</b>1-page PDF</a>
+        <a target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1EukIVmKevo2VK7CjyG4Lf76ua8T052v8" data-pt="&lt;b&gt;Fotos de imprensa&lt;/b&gt;Download em alta"><b>Press photos</b>High-res download</a>
+        <a href="GabrielFalcao-OneSheet.pdf" data-pt="&lt;b&gt;One-sheet&lt;/b&gt;PDF de 1 página"><b>One-sheet</b>1-page PDF</a>
       </div>
-      <p class="sign">with music, Gabriel</p>
-      <p class="credit">Photo at The Good Company, Lisbon: Lauren Pérez. Forest photo (green shirt): Joe. “From the heart” photo at BOTA, Lisbon: Douglas Cestari.</p>
+      <p class="sign" data-pt="com música, Gabriel">with music, Gabriel</p>
+      <p class="credit" data-pt="Foto na The Good Company, Lisboa: Lauren Pérez. Foto da floresta (camisa verde): Joe. Foto “From the heart” no BOTA, Lisboa: Douglas Cestari.">Photo at The Good Company, Lisbon: Lauren Pérez. Forest photo (green shirt): Joe. “From the heart” photo at BOTA, Lisbon: Douglas Cestari.</p>
     </div>
   </div>
 </section>
@@ -357,9 +370,17 @@ ul.clean{list-style:none;padding:0;margin:16px 0 0;font-size:16px}ul.clean li{pa
 <footer class="foot">
   <div class="rule"><span></span><svg viewBox="0 0 64 64" fill="none" stroke="#e2c2cb" stroke-width="2" aria-hidden="true"><circle cx="32" cy="32" r="7"/><path d="M32 6c6 8 6 14 0 19-6-5-6-11 0-19zM32 58c6-8 6-14 0-19-6 5-6 11 0 19zM6 32c8-6 14-6 19 0-5 6-11 6-19 0zM58 32c-8-6-14-6-19 0 5 6 11 6 19 0z"/></svg><span></span></div>
   <p class="fn">Gabriel Falcão</p>
-  <p>Brazilian roots singer-songwriter · Lisbon</p>
+  <p data-pt="Cantor e compositor brasileiro · Lisboa">Brazilian roots singer-songwriter · Lisbon</p>
   <p>© 2026 Gabriel Falcão · <a href="mailto:gabrielfalcaomusic@gmail.com">gabrielfalcaomusic@gmail.com</a></p>
 </footer>
 <script src="letras.js?v=6" defer></script>
+<script>
+(function(){var els=[].slice.call(document.querySelectorAll('[data-pt]'));els.forEach(function(e){e.dataset.en=e.innerHTML});
+var b=document.querySelector('.lang');
+function set(l){els.forEach(function(e){e.innerHTML=l==='pt'?e.dataset.pt:e.dataset.en});document.documentElement.lang=l==='pt'?'pt-BR':'en';
+ b.querySelectorAll('span').forEach(function(x){x.classList.toggle('on',x.dataset.l===l)});try{localStorage.setItem('gf-lang',l)}catch(e){}}
+var l='en';try{l=localStorage.getItem('gf-lang')||l}catch(e){}
+set(l);b.addEventListener('click',function(){set(document.documentElement.lang==='en'?'pt':'en')});})();
+</script>
 </body>
 </html>
