@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logo, rodada 4: o galho que vira G</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#3a1520;--vi:#6e1f33;--n:#8a3a4f;--rose:#e2c2cb;--page:#fbf1e1;--paper:#f4e6cc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--night);font:300 17px/1.5 "Josefin Sans",sans-serif;padding:40px max(4vw,16px) 80px}
+h1{font:700 clamp(44px,6vw,72px)/1 "Amatic SC",cursive;margin:0 0 6px}
+.lead{margin:0 0 30px;max-width:80ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:22px}
+figure{margin:0;border-radius:18px;overflow:hidden;background:var(--page);box-shadow:0 2px 0 rgb(58 21 32 / .12)}
+.art{aspect-ratio:2/1.1;display:grid;place-items:center;padding:10px}
+.dk .art{background:var(--night)}.vn .art{background:var(--vi)}.cr .art{background:var(--page)}
+svg{width:100%;height:100%;overflow:visible}
+figcaption{padding:12px 16px 16px;font-size:15px}
+figcaption b{font:700 26px/1 "Amatic SC",cursive;margin-right:8px}
+.big{margin:0 0 26px;background:var(--page);border-radius:18px;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+.big p{margin:0}
+@media(max-width:800px){.big{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<h1>Logo, rodada 4: o galho que vira G</h1>
+<div class="big">
+<svg viewBox="0 0 120 120" style="max-height:300px" aria-label="Como o G se forma"><g id="demo"></g></svg>
+<p>O G é <b>um galho só</b>, não a árvore inteira: ele nasce em cima à direita, desce curvando até encostar no tronco no meio (o horizonte), continua como raiz pra baixo à direita e, na ponta, sobe e entra pra dentro: é a perninha do G. Em vinho forte, o traço do G; em rosa claro, o resto da árvore (galhos e raízes do lado esquerdo, mais curtos). Traço à mão, tremido.</p>
+</div>
+<div class="grid" id="g"></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+<filter id="mao" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+</defs></svg>
+<script>
+var cream='#fbf1e1',rose='#e2c2cb',wine='#6e1f33',night='#3a1520',n='#8a3a4f';
+var A="font-family:'Amatic SC';font-weight:700";
+// o galho-G: começa em cima à direita, encosta no tronco no horizonte, desce à direita e sobe com a perninha
+var GG='M101 23 C90 17.5 74 21 66.5 33 C61.5 41 60 51 60 61 C60.5 73 63 84 71 92 C80 100.5 94 100 101.5 91 C104.5 86 104.6 77 103.5 70 L103 63.5 M103.2 63 C97 62.6 90 63.2 83 62.6';
+// tronco curto + galhos e raízes do lado esquerdo (e um ou dois pequenos pra dentro)
+var TRONCO='M60.2 30 C59.6 40 60.6 50 60 61 C59.5 71 60.4 81 60 92';
+var GAL='M60 44 C53 37 44 33 33 29 C27 27 23 23 20.5 17 M60.2 36 C56 30 50 26 43 20.5 M60 52 C52 49 41 49 28 46 M33 29 C30.5 24 31 20 33.5 15.5 M60.1 31 C58 26 56 22 53 17.5';
+var RAIZ='M60 78 C53 85 44 89 33 93 C27 95 23 99 20.5 104 M60.2 86 C56 92 50 96 43 101.5 M60 70 C52 73 41 73 28 76 M33 93 C30.5 98 31 102 33.5 106.5';
+var DENTRO='M60.3 48 C66 44 71 42 77 41.5 M60.3 74 C66 78 70 80 75 80.5';
+function folhas(c){var h='';[[20.5,17],[43,20.5],[28,46],[33.5,15.5],[53,17.5],[77,41.5],[101,23]].forEach(function(p,i){h+='<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="2.8" ry="1.6" transform="rotate('+(i*41%90-45)+' '+p[0]+' '+p[1]+')" fill="'+c+'"/>'});return h}
+function logo(gc,tc,o){o=o||{};var w=o.w||2;var h='<g filter="url(#mao)" fill="none" stroke-linecap="round" stroke-linejoin="round">';
+ h+='<path d="'+TRONCO+'" stroke="'+tc+'" stroke-width="'+(w*1.1)+'"/>';
+ h+='<path d="'+GAL+'" stroke="'+tc+'" stroke-width="'+(w*0.85)+'"/><path d="'+RAIZ+'" stroke="'+tc+'" stroke-width="'+(w*0.8)+'"/>';
+ if(o.dentro)h+='<path d="'+DENTRO+'" stroke="'+tc+'" stroke-width="'+(w*0.75)+'"/>';
+ h+='<path d="'+GG+'" stroke="'+gc+'" stroke-width="'+(w*1.7)+'"/>';
+ if(o.folhas)h+='<g stroke="none">'+folhas(tc)+'</g>';
+ return h+'</g>'}
+function name(x,y,c,size,anchor){return '<text x="'+x+'" y="'+y+'" fill="'+c+'" style="'+A+';font-size:'+size+'px" text-anchor="'+(anchor||'start')+'">Gabriel Falcão</text>'}
+document.getElementById('demo').outerHTML=logo(wine,'#c9a3ae',{w:2.2,dentro:true});
+var L=[
+['cr','Galho-G','O G em vinho, a árvore em rosa: dá pra ver o G, mas lendo como árvore.','<g transform="translate(20 25) scale(1.5)">'+logo(wine,'#c49aa6')+'</g>'+name(215,132,night,46)],
+['cr','Tudo numa cor','Mesmo desenho, tudo em vinho: mais discreto, o G aparece aos poucos.','<g transform="translate(20 25) scale(1.5)">'+logo(wine,wine,{dentro:true})+'</g>'+name(215,132,night,46)],
+['dk','Noite','Creme sobre vinho escuro, com folhinhas nas pontas.','<g transform="translate(20 25) scale(1.5)">'+logo(cream,rose,{folhas:true})+'</g>'+name(215,132,cream,46)],
+['vn','Vinho com folhas','G creme, árvore rosa, com folhas e galhinhos pra dentro.','<g transform="translate(20 25) scale(1.5)">'+logo(cream,rose,{folhas:true,dentro:true})+'</g>'+name(215,132,cream,46)],
+['cr','Empilhado','Símbolo em cima, nome embaixo: avatar, capa, carimbo.','<g transform="translate(120 2) scale(1.45)">'+logo(wine,'#c49aa6',{folhas:true})+'</g>'+name(210,205,night,42,'middle')],
+['cr','Só o símbolo','Pra favicon, ícone do Instagram, estampa.','<g transform="translate(110 -2) scale(1.8)">'+logo(wine,'#c49aa6',{w:1.8})+'</g>']
+];
+var g=document.getElementById('g');
+L.forEach(function(l,i){var fg=document.createElement('figure');fg.className=l[0];
+ fg.innerHTML='<div class="art"><svg viewBox="0 0 420 230" role="img" aria-label="Opção '+(37+i)+'">'+l[3]+'</svg></div><figcaption><b>'+(37+i)+'. '+l[1]+'</b>'+l[2]+'</figcaption>';g.appendChild(fg)});
+</script>
+</body>
+</html>
