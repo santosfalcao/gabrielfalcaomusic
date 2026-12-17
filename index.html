@@ -185,10 +185,25 @@ ul.clean{list-style:none;padding:0;margin:16px 0 0;font-size:18px}ul.clean li{pa
 .foot .rule svg{width:30px;height:30px}
 
 @media(max-width:900px){.vids,.cards{grid-template-columns:1fr}.vids{max-width:420px;margin:auto}.facts{grid-template-columns:1fr 1fr}.pa{grid-template-columns:1fr}.top nav{gap:0 16px;font-size:12px}}
-/* ondas responsivas: em qualquer tela a linha das ondas fica no fim da primeira tela (telas grandes ganham espaço; telas pequenas rolam normal) */
+/* abertura responsiva: ocupa exatamente a primeira tela; tudo escala pela altura da tela e as ondas encaixam no fundo */
 @media(min-width:561px){
-.hero{min-height:calc(100svh - var(--toph,79px) - clamp(40px,5vw,80px) - 8px);display:flex;flex-direction:column}
-.hero .in{flex:1;align-content:center}
+.hero{height:calc(100svh - var(--toph,79px));min-height:540px;display:flex;flex-direction:column}
+.hero .in{flex:1 1 auto;min-height:0;align-content:center;row-gap:2.2vh;padding-top:2vh;padding-bottom:0}
+.hero h1{font-size:min(7.4vw,11.5vh,128px)}
+.hero .kick{font-size:min(14px,1.9vh)}
+.hero .motto{font-size:min(40px,4.2vh);margin-top:.4vh}
+.hero .tag{font-size:min(22px,2.5vh);margin:1.6vh 0 1.2vh}
+.hero .down{font-size:min(28px,3.3vh);margin-top:.6vh}
+.pol{max-width:none;width:auto;padding:min(14px,1.4vh) min(14px,1.4vh) min(60px,6vh)}
+.pol figcaption{font-size:min(30px,3.4vh);bottom:1.2vh}
+.pol img{height:min(40vh,540px);width:auto;max-width:100%}
+.cta{gap:.8vh}
+.cta .big .btn{min-height:min(60px,6.4vh)}
+.cta .streams a{min-height:min(56px,5.8vh)}
+.cta .streams .ic{width:min(38px,4.2vh);height:min(38px,4.2vh)}
+.cta .streams{gap:min(10px,1vh) min(10px,.7vw)}
+.cta .streams a{font-size:max(13px,min(16px,2.3vh,1.15vw));padding-right:max(12px,min(20px,1.3vw))}
+.hero .waves{flex:none;height:min(26vw,24vh);margin:-3vh 0 calc(-.2 * min(26vw,24vh))}
 }
 @media(max-width:560px){.hero .in{grid-template-columns:1fr}.pol{max-width:340px}}
 @media(max-width:600px){.gal,.reels{grid-template-columns:repeat(2,minmax(0,1fr))}.contact{grid-template-columns:1fr}.player iframe{height:380px}.top nav .hide{display:none}.btn{min-height:54px;padding:0 22px;font-size:15px}}
@@ -392,6 +407,6 @@ function set(l){els.forEach(function(e){e.innerHTML=l==='pt'?e.dataset.pt:e.data
 var l='en';try{l=localStorage.getItem('gf-lang')||l}catch(e){}
 set(l);b.addEventListener('click',function(){set(document.documentElement.lang==='en'?'pt':'en')});})();
 </script>
-<script>(function(){var t=document.querySelector(".top");function f(){document.documentElement.style.setProperty("--toph",t.offsetHeight+"px")}f();addEventListener("resize",f)})();</script>
+<script>(function(){var t=document.querySelector(".top");function f(){document.documentElement.style.setProperty("--toph",t.offsetHeight+"px")}f();addEventListener("resize",f);addEventListener("load",f);if(window.ResizeObserver)new ResizeObserver(f).observe(t)})();</script>
 </body>
 </html>
