@@ -185,6 +185,11 @@ ul.clean{list-style:none;padding:0;margin:16px 0 0;font-size:18px}ul.clean li{pa
 .foot .rule svg{width:30px;height:30px}
 
 @media(max-width:900px){.vids,.cards{grid-template-columns:1fr}.vids{max-width:420px;margin:auto}.facts{grid-template-columns:1fr 1fr}.pa{grid-template-columns:1fr}.top nav{gap:0 16px;font-size:12px}}
+/* ondas responsivas: em qualquer tela a linha das ondas fica no fim da primeira tela (telas grandes ganham espaço; telas pequenas rolam normal) */
+@media(min-width:561px){
+.hero{min-height:calc(100svh - var(--toph,79px) - clamp(40px,5vw,80px) - 8px);display:flex;flex-direction:column}
+.hero .in{flex:1;align-content:center}
+}
 @media(max-width:560px){.hero .in{grid-template-columns:1fr}.pol{max-width:340px}}
 @media(max-width:600px){.gal,.reels{grid-template-columns:repeat(2,minmax(0,1fr))}.contact{grid-template-columns:1fr}.player iframe{height:380px}.top nav .hide{display:none}.btn{min-height:54px;padding:0 22px;font-size:15px}}
 </style>
@@ -387,5 +392,6 @@ function set(l){els.forEach(function(e){e.innerHTML=l==='pt'?e.dataset.pt:e.data
 var l='en';try{l=localStorage.getItem('gf-lang')||l}catch(e){}
 set(l);b.addEventListener('click',function(){set(document.documentElement.lang==='en'?'pt':'en')});})();
 </script>
+<script>(function(){var t=document.querySelector(".top");function f(){document.documentElement.style.setProperty("--toph",t.offsetHeight+"px")}f();addEventListener("resize",f)})();</script>
 </body>
 </html>
